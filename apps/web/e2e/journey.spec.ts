@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 	await page.evaluate(
 		() =>
 			new Promise((r) => {
-				const req = indexedDB.deleteDatabase('sqwer');
+				const req = indexedDB.deleteDatabase('squirble');
 				req.onsuccess = req.onerror = req.onblocked = () => r(null);
 			})
 	);
@@ -89,7 +89,7 @@ async function seedFingerMap(page: Page, map: [string, string][]) {
 			[0, 1, 2].map((n) => ({ code, prev: null, next: null, finger, at: i * 10 + n + 1 }))
 		);
 		await new Promise((resolve, reject) => {
-			const open = indexedDB.open('sqwer', 1);
+			const open = indexedDB.open('squirble', 1);
 			open.onupgradeneeded = () => open.result.createObjectStore('kv');
 			open.onsuccess = () => {
 				const tx = open.result.transaction('kv', 'readwrite');

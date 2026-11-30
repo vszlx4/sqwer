@@ -3,7 +3,7 @@
 	import Seo from '#lib/site/Seo.svelte';
 	import { LEGAL_DOCUMENTS } from '#lib/site/legal.ts';
 	import { CONTACT_EMAIL, LEGAL } from '#lib/site/links.ts';
-	import { LIST_LEVELS, MONKEYTYPE, WORD_LISTS } from '@sqwer/content';
+	import { LIST_LEVELS, MONKEYTYPE, WORD_LISTS } from '@squirble/content';
 	import { formatNumber } from '#lib/i18n/format.ts';
 
 	const doc = LEGAL_DOCUMENTS.copyright;
@@ -22,18 +22,18 @@
 		{ id: 'counter', label: 'Counter-notices' },
 		{ id: 'repeat', label: 'Repeat infringement and misuse' },
 		{ id: 'other', label: 'Other unlawful content' },
-		{ id: 'sqwer', label: 'sqwer’s own materials' },
-		{ id: 'third', label: 'Third-party materials in sqwer' },
+		{ id: 'squirble', label: 'squirble’s own materials' },
+		{ id: 'third', label: 'Third-party materials in squirble' },
 		{ id: 'word-lists', label: 'Word lists and mature words' }
 	];
 </script>
 
-<Seo title={doc.title} description="Rules for profile pictures and other content you provide on sqwer, and how to report copyright infringement." />
+<Seo title={doc.title} description="Rules for profile pictures and other content you provide on squirble, and how to report copyright infringement." />
 
 <Prose
 	kicker="Legal"
 	title={doc.title}
-	lede="This policy sets out what you may upload to sqwer, the rights you must hold in it, and the procedure for reporting content that infringes copyright or other rights, including counter-notices and the handling of repeat infringement."
+	lede="This policy sets out what you may upload to squirble, the rights you must hold in it, and the procedure for reporting content that infringes copyright or other rights, including counter-notices and the handling of repeat infringement."
 	crumbs={[{ href: '/legal', label: 'Legal center' }, { href: doc.href, label: doc.title }]}
 	{doc}
 	{toc}
@@ -52,7 +52,7 @@
 	<h2 id="scope">1. Purpose and scope</h2>
 	<p>
 		1.1. This policy forms part of the <a href="/terms">Terms and Conditions</a> and applies to all content that users
-		provide to sqwer (“Your Content”). It also describes how anyone, whether or not they use sqwer, can report content
+		provide to squirble (“Your Content”). It also describes how anyone, whether or not they use squirble, can report content
 		they believe infringes their rights.
 	</p>
 	<p>
@@ -63,7 +63,7 @@
 	</p>
 
 	<h2 id="content">2. Content you can provide</h2>
-	<p>2.1. sqwer accepts only the following content from users:</p>
+	<p>2.1. squirble accepts only the following content from users:</p>
 	<div class="table-wrap">
 		<table>
 			<thead>
@@ -80,7 +80,7 @@
 
 	<h2 id="rights">3. Your rights and warranties</h2>
 	<p>
-		3.1. You keep ownership of Your Content. You grant sqwer only the limited license described in clause 8.2 of the
+		3.1. You keep ownership of Your Content. You grant squirble only the limited license described in clause 8.2 of the
 		Terms: to store and display Your Content for the purpose of providing the service to you and, if you choose, on your
 		public profile.
 	</p>
@@ -101,7 +101,7 @@
 				<tr><td>A photograph you took of yourself</td><td>A photograph of a celebrity or another person</td></tr>
 				<tr><td>A drawing or design you made</td><td>A character, logo or artwork owned by someone else</td></tr>
 				<tr><td>An image under a license that permits this use, such as some Creative Commons licenses, with any required attribution</td><td>An image copied from a search engine, social network or stock library</td></tr>
-				<tr><td>Your initials, which sqwer shows when no picture is uploaded</td><td>A still from a film, series, game or broadcast</td></tr>
+				<tr><td>Your initials, which squirble shows when no picture is uploaded</td><td>A still from a film, series, game or broadcast</td></tr>
 			</tbody>
 		</table>
 	</div>
@@ -133,7 +133,7 @@
 
 	<h2 id="notice">6. Reporting infringement</h2>
 	<p>
-		6.1. If you believe content on sqwer infringes your copyright or other rights, send a notice to
+		6.1. If you believe content on squirble infringes your copyright or other rights, send a notice to
 		<a href={notice}>{CONTACT_EMAIL}</a> with the subject “Copyright notice”. To be acted upon, the notice must include:
 	</p>
 	<ol>
@@ -194,24 +194,24 @@
 		be passed to the competent authorities.
 	</p>
 
-	<h2 id="sqwer">11. sqwer’s own materials</h2>
+	<h2 id="squirble">11. squirble’s own materials</h2>
 	<p>
-		11.1. The sqwer name and logo, design, illustrations, hand and keyboard artwork, Course Materials and text are
-		protected by intellectual property law. You may use sqwer for your own learning and for teaching. Any other
+		11.1. The squirble name and logo, design, illustrations, hand and keyboard artwork, Course Materials and text are
+		protected by intellectual property law. You may use squirble for your own learning and for teaching. Any other
 		reproduction, republication or commercial use requires prior written permission. Requests may be sent to
 		<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
 	</p>
 	<p>
-		11.2. If you believe material in sqwer itself infringes your rights, please use the procedure in section 6; we will
+		11.2. If you believe material in squirble itself infringes your rights, please use the procedure in section 6; we will
 		apply the same standards to ourselves.
 	</p>
 
-	<h2 id="third">12. Third-party materials in sqwer</h2>
+	<h2 id="third">12. Third-party materials in squirble</h2>
 	<ul>
 		<li><strong>Typefaces:</strong> GitLab Sans, by GitLab, Atkinson Hyperlegible Next, by the Braille Institute, and Geist Mono, by Vercel, are used under the SIL Open Font License 1.1.</li>
-		<li><strong>Software:</strong> sqwer is built with open-source software, including Svelte and SvelteKit (MIT), Tailwind CSS (MIT), Drizzle ORM (Apache 2.0), node-postgres (MIT) and the ALTCHA library (MIT), each used under its license.</li>
-		<li><strong>Word lists and course texts:</strong> the lessons and leveled practice words are written or compiled for sqwer from common vocabulary and English word-frequency data. The exam list and the selectable word lists come from <a href={MONKEYTYPE.url} rel="noopener">Monkeytype</a>, used under the GNU General Public License version 3; each list and its author are credited in section 13.6. Individual words are not protected works.</li>
-		<li><strong>Illustrations:</strong> the hand and keyboard illustrations were created for sqwer.</li>
+		<li><strong>Software:</strong> squirble is built with open-source software, including Svelte and SvelteKit (MIT), Tailwind CSS (MIT), Drizzle ORM (Apache 2.0), node-postgres (MIT) and the ALTCHA library (MIT), each used under its license.</li>
+		<li><strong>Word lists and course texts:</strong> the lessons and leveled practice words are written or compiled for squirble from common vocabulary and English word-frequency data. The exam list and the selectable word lists come from <a href={MONKEYTYPE.url} rel="noopener">Monkeytype</a>, used under the GNU General Public License version 3; each list and its author are credited in section 13.6. Individual words are not protected works.</li>
+		<li><strong>Illustrations:</strong> the hand and keyboard illustrations were created for squirble.</li>
 	</ul>
 
 	<h2 id="word-lists">13. Word lists and mature words</h2>
@@ -243,7 +243,7 @@
 	<p>
 		13.6. Every list comes from the <a href={MONKEYTYPE.url} rel="noopener">Monkeytype</a> project and is used under the
 		GNU General Public License version 3. We thank the people who compiled them, named below by the Monkeytype file
-		they first added, and the Monkeytype contributors who improved them since. For sqwer, each list is written one
+		they first added, and the Monkeytype contributors who improved them since. For squirble, each list is written one
 		word per line, entries joined by commas or spaces are split, duplicates are removed, and the Old English letters
 		æ, þ and ð are written ae, th and th.
 	</p>

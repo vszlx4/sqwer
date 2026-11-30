@@ -1,5 +1,5 @@
 # Audit, type check, unit tests and build on main, dev and their pull requests. E2E runs locally.
-# SQWER_VOICE=skip: no voice model is downloaded and no clips are made.
+# SQUIRBLE_VOICE=skip: no voice model is downloaded and no clips are made.
 name: CI
 
 on:
@@ -31,7 +31,7 @@ jobs:
           cache: npm
       - run: npm ci
         env:
-          SQWER_VOICE: skip
+          SQUIRBLE_VOICE: skip
       # Moderate and above fail, apart from the reviewed exceptions in scripts/audit.mjs.
       - name: Audit production dependencies
         run: node scripts/audit.mjs
@@ -42,5 +42,5 @@ jobs:
       - name: Production build
         run: npm run build -w web
         env:
-          PUBLIC_SITE_URL: https://sqwer.invalid
-          SQWER_VOICE: skip
+          PUBLIC_SITE_URL: https://squirble.invalid
+          SQUIRBLE_VOICE: skip

@@ -9,7 +9,7 @@ const [have, need] = [toParts(process.versions.node), toParts(required)];
 const diff = have.map((n, i) => n - need[i]).find((d) => d !== 0) ?? 0;
 
 if (diff < 0) {
-	console.error(`sqwer needs Node.js ${required} or later (security release); this is ${process.versions.node}.`);
+	console.error(`squirble needs Node.js ${required} or later (security release); this is ${process.versions.node}.`);
 	console.error('Update from https://nodejs.org/en/download or run `nvm install`.');
 	process.exit(1);
 }

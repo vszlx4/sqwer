@@ -6,7 +6,7 @@
 	let { data, form }: PageProps = $props();
 </script>
 
-<Seo title="Set up your profile" description="Set up your sqwer typing profile." noindex />
+<Seo title="Set up your profile" description="Set up your squirble typing profile." noindex />
 
 <div class="setup">
 	<header>

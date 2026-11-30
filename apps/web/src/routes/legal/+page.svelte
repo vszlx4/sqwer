@@ -14,7 +14,7 @@
 		where: { href: string; label: string };
 	}
 
-	/** International standards used as references. sqwer is not certified against any of them. */
+	/** International standards used as references. squirble is not certified against any of them. */
 	const ISO: Standard[] = [
 		{ id: 'ISO/IEC 27001', title: 'Information security management systems: requirements', use: 'Risk-based approach to managing the security of the service and its data.', where: { href: '/security#governance', label: 'Security policy, section 2' } },
 		{ id: 'ISO/IEC 27002', title: 'Information security controls', use: 'Selection of controls: cryptography, secure authentication, access control, logging, backup, secure development and vulnerability management.', where: { href: '/security#measures', label: 'Security policy, section 3' } },
@@ -41,7 +41,7 @@
 		{ id: 'EN 301 549', title: 'Accessibility requirements for ICT products and services', use: 'European standard incorporating WCAG for web content.', where: { href: '/accessibility#standard', label: 'Accessibility Statement' } },
 		{ id: 'RFC 9116', title: 'A file format to aid in security vulnerability disclosure', use: 'Security contact published at /.well-known/security.txt.', where: { href: '/.well-known/security.txt', label: 'security.txt' } },
 		{ id: 'RFC 6265', title: 'HTTP state management mechanism (cookies)', use: 'The session cookie, with HttpOnly, Secure and SameSite attributes.', where: { href: '/cookies#cookie', label: 'Cookie and Storage Policy' } },
-		{ id: 'RFC 8446', title: 'Transport Layer Security 1.3', use: 'Encryption between sqwer’s server and the database, with certificate verification.', where: { href: '/security#measures', label: 'Security policy, section 3' } },
+		{ id: 'RFC 8446', title: 'Transport Layer Security 1.3', use: 'Encryption between squirble’s server and the database, with certificate verification.', where: { href: '/security#measures', label: 'Security policy, section 3' } },
 		{ id: 'NIST SP 800-63B', title: 'Digital identity guidelines: authentication', use: 'Password rules: a minimum length rather than composition rules, long passwords allowed, throttling of failed attempts.', where: { href: '/security#measures', label: 'Security policy, section 3' } },
 		{ id: 'OWASP ASVS', title: 'Application Security Verification Standard', use: 'Checklist for session management, input validation and security headers.', where: { href: '/security#measures', label: 'Security policy, section 3' } },
 		{ id: 'FIRST CVSS', title: 'Common Vulnerability Scoring System', use: 'Severity rating of reported vulnerabilities.', where: { href: '/security#handling', label: 'Security policy, section 10' } }
@@ -68,12 +68,12 @@
 	];
 </script>
 
-<Seo title="Legal center" description="Every legal and policy document of sqwer, with versions and effective dates, and the standards they follow." />
+<Seo title="Legal center" description="Every legal and policy document of squirble, with versions and effective dates, and the standards they follow." />
 
 <Prose
 	kicker="Legal"
 	title="Legal center"
-	lede="All of sqwer’s legal and policy documents in one place, with their reference, version and effective date, together with the international standards and laws they follow."
+	lede="All of squirble’s legal and policy documents in one place, with their reference, version and effective date, together with the international standards and laws they follow."
 	updated={formatDay(LEGAL_UPDATED)}
 	crumbs={[{ href: '/legal', label: 'Legal center' }]}
 	{toc}
@@ -83,7 +83,7 @@
 		<dt>Operator</dt>
 		<dd>{LEGAL.operatorName}</dd>
 		<dt>Status</dt>
-		<dd>Private individual operating a free educational project. sqwer is not a company.</dd>
+		<dd>Private individual operating a free educational project. squirble is not a company.</dd>
 		<dt>Country</dt>
 		<dd>{LEGAL.operatorCountry}</dd>
 		<dt>Contact</dt>
@@ -118,7 +118,7 @@
 
 	<h2 id="standards">3. International standards</h2>
 	<p class="callout">
-		The standards below are used as references for designing and operating sqwer. sqwer has <strong>not</strong> been
+		The standards below are used as references for designing and operating squirble. squirble has <strong>not</strong> been
 		audited or certified against them, and no certification is claimed. Where a standard is listed, the column on the
 		right shows where it is applied.
 	</p>
@@ -160,7 +160,7 @@
 	</div>
 
 	<h2 id="laws">5. Laws considered</h2>
-	<p>The documents have been prepared with regard to the following laws. Where a law applies to you, its mandatory protections prevail over anything in sqwer’s documents.</p>
+	<p>The documents have been prepared with regard to the following laws. Where a law applies to you, its mandatory protections prevail over anything in squirble’s documents.</p>
 	<ul>
 		{#each LAWS as law (law.name)}
 			<li><strong>{law.name}.</strong> {law.note}</li>

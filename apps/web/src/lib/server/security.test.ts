@@ -31,7 +31,7 @@ describe('safeRedirect', () => {
 		}
 		expect(safeRedirect('/account/admin/analytics?range=7d#top', '/x')).toBe('/account/admin/analytics?range=7d#top');
 		expect(safeRedirect('/%09/evil.example', '/x')).toBe('/%09/evil.example');
-		expect(new URL(safeRedirect('/%09/evil.example', '/x'), 'https://sqwer.example').host).toBe('sqwer.example');
+		expect(new URL(safeRedirect('/%09/evil.example', '/x'), 'https://squirble.example').host).toBe('squirble.example');
 	});
 });
 

@@ -46,7 +46,7 @@ test.describe('consent', () => {
 	test('collects nothing until the visitor allows it', async ({ page }) => {
 		const sent = watchAnalytics(page);
 		await page.goto('/');
-		const banner = page.getByRole('region', { name: 'Can sqwer count your visit?' });
+		const banner = page.getByRole('region', { name: 'Can squirble count your visit?' });
 		await expect(banner).toBeVisible();
 		const axe = await new AxeBuilder({ page }).include('.consent').analyze();
 		expect(axe.violations).toEqual([]);
@@ -54,17 +54,17 @@ test.describe('consent', () => {
 		await page.goto('/learn');
 		await page.waitForTimeout(2500);
 		expect(sent).toEqual([]);
-		expect(await page.evaluate(() => localStorage.getItem('sqwer:analytics-id'))).toBeNull();
+		expect(await page.evaluate(() => localStorage.getItem('squirble:analytics-id'))).toBeNull();
 
 		await Promise.all([page.waitForRequest((r) => r.url().endsWith('/api/analytics')), banner.getByRole('button', { name: 'Allow' }).click()]);
 		await expect(banner).toBeHidden();
 		expect(sent.some((e) => e.type === 'pageview' && e.path === '/learn')).toBe(true);
-		expect(await page.evaluate(() => localStorage.getItem('sqwer:analytics-id'))).toMatch(/^[0-9a-f-]{36}$/);
+		expect(await page.evaluate(() => localStorage.getItem('squirble:analytics-id'))).toMatch(/^[0-9a-f-]{36}$/);
 
 		// Withdrawing consent from the footer deletes the identifier and stops collection.
 		await page.getByRole('button', { name: 'Analytics preferences' }).click();
 		await banner.getByRole('button', { name: 'No, thanks' }).click();
-		expect(await page.evaluate(() => localStorage.getItem('sqwer:analytics-id'))).toBeNull();
+		expect(await page.evaluate(() => localStorage.getItem('squirble:analytics-id'))).toBeNull();
 		const views = () => sent.filter((e) => e.type === 'pageview').length;
 		const before = views();
 		await page.getByRole('link', { name: 'Practice', exact: true }).first().click();
@@ -78,7 +78,7 @@ test.describe('consent', () => {
 		const sent = watchAnalytics(page);
 		await page.goto('/');
 		await page.waitForTimeout(1500);
-		await expect(page.getByRole('region', { name: 'Can sqwer count your visit?' })).toBeHidden();
+		await expect(page.getByRole('region', { name: 'Can squirble count your visit?' })).toBeHidden();
 		expect(sent).toEqual([]);
 	});
 
@@ -189,7 +189,7 @@ test.describe.serial('administrator', () => {
 	test('suspends an account, which is signed out at once and cannot sign in until restored', async ({ browser, page }) => {
 		const SUSPEND = { email: 'suspend@e2e.test', password: 'E2e-suspend-pass-2026' };
 		// The member, signed in in another browser.
-		const member = await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': '10.20.0.7' }, storageState: { cookies: [], origins: [{ origin: 'http://localhost:4321', localStorage: [{ name: 'sqwer:analytics-consent', value: '{"v":1,"choice":"denied","at":"2026-01-01T00:00:00.000Z"}' }] }] } });
+		const member = await browser.newContext({ extraHTTPHeaders: { 'x-forwarded-for': '10.20.0.7' }, storageState: { cookies: [], origins: [{ origin: 'http://localhost:4321', localStorage: [{ name: 'squirble:analytics-consent', value: '{"v":1,"choice":"denied","at":"2026-01-01T00:00:00.000Z"}' }] }] } });
 		const mp = await member.newPage();
 		await signIn(mp, SUSPEND);
 		await expect(mp).toHaveURL(/\/account\/setup$/);

@@ -1,4 +1,4 @@
-import type { KeyboardLayout } from '@sqwer/layouts';
+import type { KeyboardLayout } from '@squirble/layouts';
 
 const NAMES: Record<string, string> = {
 	Space: 'Space',

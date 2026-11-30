@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { qwertyAnsi } from '@sqwer/layouts';
+	import { qwertyAnsi } from '@squirble/layouts';
 	import Keyboard from '#lib/keyboard/Keyboard.svelte';
 	import Prose from '#lib/site/Prose.svelte';
 	import Seo from '#lib/site/Seo.svelte';
@@ -7,12 +7,12 @@
 	const layout = qwertyAnsi('mac');
 </script>
 
-<Seo title="How it works" description="How the sqwer keyboard guide, finger mapping and test metrics work." />
+<Seo title="How it works" description="How the squirble keyboard guide, finger mapping and test metrics work." />
 
 <Prose
 	kicker="How it works"
 	title="Built around your hands, not a textbook"
-	lede="sqwer is a place to learn and practice typing: a course of short lessons and games, examinations that measure your progress, and a finger map of your own technique. This page explains how each part works, how results are calculated and how your data is handled."
+	lede="squirble is a place to learn and practice typing: a course of short lessons and games, examinations that measure your progress, and a finger map of your own technique. This page explains how each part works, how results are calculated and how your data is handled."
 	crumbs={[{ href: '/how-it-works', label: 'How it works' }]}
 >
 	<h2>The course</h2>
@@ -53,11 +53,11 @@
 			After each keystroke, you indicate the finger you used by selecting it, or by pressing <kbd>1</kbd>–<kbd>5</kbd> for
 			the left hand (little finger to thumb) and <kbd>6</kbd>–<kbd>0</kbd> for the right hand (thumb to little finger).
 		</li>
-		<li>For capital letters, sqwer detects which Shift key was pressed and asks which finger held it.</li>
+		<li>For capital letters, squirble detects which Shift key was pressed and asks which finger held it.</li>
 		<li>A key is considered mapped after three entries. The color becomes stronger as your entries agree.</li>
 	</ul>
 	<p>
-		Each entry records the neighboring keys, which allows sqwer to detect <strong>context habits</strong>: for example,
+		Each entry records the neighboring keys, which allows squirble to detect <strong>context habits</strong>: for example,
 		pressing <kbd>E</kbd> with the middle finger in most cases but with the index finger immediately after <kbd>R</kbd>.
 		Once enough keys are mapped, the <a href="/practice/finger-speed">finger speed assessment</a> uses your map to measure
 		each finger.

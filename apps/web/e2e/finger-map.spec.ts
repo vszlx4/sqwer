@@ -29,7 +29,7 @@ async function tagChars(page: Page, count: number, digit = '4') {
 
 test.beforeEach(async ({ page }) => {
 	await page.goto('/practice/finger-map');
-	await page.evaluate(() => new Promise((r) => { const req = indexedDB.deleteDatabase('sqwer'); req.onsuccess = req.onerror = req.onblocked = () => r(null); }));
+	await page.evaluate(() => new Promise((r) => { const req = indexedDB.deleteDatabase('squirble'); req.onsuccess = req.onerror = req.onblocked = () => r(null); }));
 	await page.reload();
 });
 
@@ -52,7 +52,7 @@ test('maps fingers, saves them, and exports a valid profile', async ({ page }) =
 	await page.getByRole('button', { name: 'Export profile' }).click();
 	const file = await (await download).path();
 	const json = JSON.parse(await readFile(file, 'utf8'));
-	expect(json.format).toBe('sqwer-fingers');
+	expect(json.format).toBe('squirble-fingers');
 	expect(json.observations.length).toBeGreaterThanOrEqual(12);
 });
 

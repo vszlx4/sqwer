@@ -128,12 +128,12 @@
 	);
 </script>
 
-<Seo title="Analytics" description="Site analytics for sqwer administrators." noindex />
+<Seo title="Analytics" description="Site analytics for squirble administrators." noindex />
 
 <header class="head">
 	<div>
 		<h1>Analytics</h1>
-		<p>How people found and used sqwer during {periodLabel}{filtered ? ', with the filters below' : ''}.</p>
+		<p>How people found and used squirble during {periodLabel}{filtered ? ', with the filters below' : ''}.</p>
 	</div>
 	<a class="btn" href={events({})}>Browse events</a>
 </header>

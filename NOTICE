@@ -1,11 +1,11 @@
-sqwer
+squirble
 Copyright (C) 2026 Ahmed Mughram
 
 The source code is licensed under the GNU General Public License, version 3 only (GPL-3.0-only). See LICENSE.
 
 The following are not covered by that licence. All rights reserved:
 
-- The sqwer name, logo and brand marks, including apps/web/src/lib/brand/ and apps/web/static/favicon.svg.
+- The squirble name, logo and brand marks, including apps/web/src/lib/brand/ and apps/web/static/favicon.svg.
 - Illustrations and images: apps/web/src/lib/hands/assets/ and apps/web/static/og.png.
 - Course and word content: the lessons, word lists, exam sets and practice sets in packages/content/src/, except the
   Monkeytype material listed below.
@@ -33,11 +33,11 @@ Third-party material:
   english_450k.json by GFruit; english_doubleletter.json by QuackerDeezles; english_contractions.json by monners;
   english_shakespearean.json by risograph; english_commonly_misspelled.json by ssantichaivekin;
   english_legal.json by pprestwood-collab; english_medical.json by aarnav593; english_old.json by kjvlbu; with
-  later changes by other Monkeytype contributors. Changes for sqwer: one word per line, joined entries split,
+  later changes by other Monkeytype contributors. Changes for squirble: one word per line, joined entries split,
   duplicates removed, æ written ae and þ or ð written th. Per-list details are in packages/content/src/lists.ts.
 - British spellings in packages/content/src/heard/data/ (the "variants" pairs), taken from Wiktionary
   (https://en.wiktionary.org) by its contributors, licensed under CC BY-SA 4.0
-  (https://creativecommons.org/licenses/by-sa/4.0/). Changes for sqwer: pairs read from "standard spelling of"
+  (https://creativecommons.org/licenses/by-sa/4.0/). Changes for squirble: pairs read from "standard spelling of"
   definitions, reviewed, and split per word list. The sound-alike groups beside them are made from espeak-ng phonemes
   (GPL-3.0) by apps/web/scripts/heard.ts.
 - The Kokoro-82M voice model (https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX), licensed under

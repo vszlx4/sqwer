@@ -21,7 +21,7 @@ describe('clip ratings', () => {
 
 	it('reads unreadable storage as unrated', () => {
 		const s = fakeStore();
-		s.setItem('sqwer:clip-ratings', '{oops');
+		s.setItem('squirble:clip-ratings', '{oops');
 		expect(ratingOf('cat', s)).toBe(0);
 	});
 });

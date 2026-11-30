@@ -78,7 +78,7 @@ async function start() {
 	const [cmd, args] = runCommand(file, settings.mode);
 	child = spawn(cmd, args, {
 		cwd: path.dirname(path.dirname(file)),
-		env: { ...process.env, SQWER_DATA_DIR: DATA_DIR },
+		env: { ...process.env, SQUIRBLE_DATA_DIR: DATA_DIR },
 		stdio: ['ignore', 'ignore', 'inherit']
 	});
 	if (rendering) hold(child, true);

@@ -2,8 +2,8 @@
 import { randomBytes, randomUUID, scryptSync } from 'node:crypto';
 import { open } from './lib/db.mjs';
 
-if (process.env.SQWER_ENV_FILE !== 'none' || !process.env.SQWER_DATA_DIR || process.env.DATABASE_URL) {
-	console.error('seed-e2e only runs against a local test database (SQWER_ENV_FILE=none, SQWER_DATA_DIR set, no DATABASE_URL).');
+if (process.env.SQUIRBLE_ENV_FILE !== 'none' || !process.env.SQUIRBLE_DATA_DIR || process.env.DATABASE_URL) {
+	console.error('seed-e2e only runs against a local test database (SQUIRBLE_ENV_FILE=none, SQUIRBLE_DATA_DIR set, no DATABASE_URL).');
 	process.exit(2);
 }
 

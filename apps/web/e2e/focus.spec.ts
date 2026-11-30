@@ -79,5 +79,5 @@ test('on ordinary pages Space does not scroll, but still presses a focused butto
 	// A focused button still works with Space.
 	await page.getByRole('button', { name: 'Analytics preferences' }).focus();
 	await page.keyboard.press('Space');
-	await expect(page.getByRole('region', { name: 'Can sqwer count your visit?' })).toBeVisible();
+	await expect(page.getByRole('region', { name: 'Can squirble count your visit?' })).toBeVisible();
 });

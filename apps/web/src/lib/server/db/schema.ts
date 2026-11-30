@@ -1,5 +1,5 @@
 import { boolean, date, index, integer, jsonb, pgTable, primaryKey, real, serial, text, timestamp } from 'drizzle-orm/pg-core';
-import type { FingerObservation } from '@sqwer/fingermap';
+import type { FingerObservation } from '@squirble/fingermap';
 
 /*
  * RLS on every table with no policies: nothing reachable through a provider's data API. The owner

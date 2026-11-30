@@ -1,4 +1,4 @@
-import { FINGERS, pressesFor, qwertyAnsi, type Finger } from '@sqwer/layouts';
+import { FINGERS, pressesFor, qwertyAnsi, type Finger } from '@squirble/layouts';
 import type { ResultRecord } from '#lib/results/types.ts';
 
 /** Fingers that are weakest for most typists, used until there is enough data about the learner. */

@@ -127,7 +127,7 @@
 					aria-label="Distorted characters to type. If you cannot read them, choose “Use a text question”."
 				>
 					{#if challenge?.svg && challenge.kind === 'image'}
-						<!-- Generated on sqwer's server from fixed shapes; it never contains user input. -->
+						<!-- Generated on squirble's server from fixed shapes; it never contains user input. -->
 						{@html challenge.svg}
 					{:else}
 						<span class="placeholder">{status === 'failed' ? 'Not available' : 'Loading…'}</span>
@@ -178,7 +178,7 @@
 	<noscript><p class="error">Verification requires JavaScript. Please enable it to continue.</p></noscript>
 	{#if error}<p class="error" id={`${uid}-error`} role="alert">{error}</p>{/if}
 	<p class="about" id={`${uid}-about`}>
-		{fallback ? 'The usual check could not run, so sqwer is checking this itself.' : 'This check is run by sqwer itself.'} No third party is contacted and no cookie is set.
+		{fallback ? 'The usual check could not run, so squirble is checking this itself.' : 'This check is run by squirble itself.'} No third party is contacted and no cookie is set.
 	</p>
 </fieldset>
 

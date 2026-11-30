@@ -30,7 +30,7 @@ describe('saved records', () => {
 	afterEach(() => store.clear());
 
 	it('carry an old level 1-12 over as the rating at the same difficulty, and old level ids to the new names', () => {
-		store.set('sqwer:endless', JSON.stringify({ listen: { best: 40, level: 8, difficulty: 'expert' }, race: { best: 2, level: 2, difficulty: 'gentle' } }));
+		store.set('squirble:endless', JSON.stringify({ listen: { best: 40, level: 8, difficulty: 'expert' }, race: { best: 2, level: 2, difficulty: 'gentle' } }));
 		const r = loadRecords();
 		expect(r.listen).toMatchObject({ best: 40, difficulty: 'insane' });
 		expect(startDifficulty(r.listen)).toBeCloseTo(8);
@@ -39,7 +39,7 @@ describe('saved records', () => {
 	});
 
 	it('keep new records as saved', () => {
-		store.set('sqwer:endless', JSON.stringify({ echo: { best: 9, rating: ratingOf(13), difficulty: 'expert' } }));
+		store.set('squirble:endless', JSON.stringify({ echo: { best: 9, rating: ratingOf(13), difficulty: 'expert' } }));
 		const r = loadRecords();
 		expect(r.echo?.difficulty).toBe('expert');
 		expect(startDifficulty(r.echo)).toBeCloseTo(13);

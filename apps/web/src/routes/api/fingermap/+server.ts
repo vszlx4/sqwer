@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { cleanObservations } from '@sqwer/fingermap';
+import { cleanObservations } from '@squirble/fingermap';
 import { clearedAt } from '#lib/server/data.ts';
 import { db, schema } from '#lib/server/db/index.ts';
 import { rateLimit } from '#lib/server/rate-limit.ts';

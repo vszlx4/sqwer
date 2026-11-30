@@ -11,7 +11,7 @@
 	const fmt = (iso: string) => formatDateTime(iso, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 </script>
 
-<Seo title="Users" description="Account moderation for sqwer administrators." noindex />
+<Seo title="Users" description="Account moderation for squirble administrators." noindex />
 
 <header class="head">
 	<h1>Users</h1>

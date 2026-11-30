@@ -12,7 +12,7 @@
 	const error = $derived(form && 'error' in form ? form.error : null);
 </script>
 
-<Seo title="Set up your authenticator app" description="Two-factor authentication for sqwer administrators." noindex />
+<Seo title="Set up your authenticator app" description="Two-factor authentication for squirble administrators." noindex />
 
 <section class="setup" aria-labelledby="setup-title">
 	<h1 id="setup-title">Set up your authenticator app</h1>
@@ -34,7 +34,7 @@
 		<ol class="steps">
 			<li>
 				<p>Scan this code with your authenticator app.</p>
-				<img class="qr" src={scan.qr} width="200" height="200" alt="QR code to add sqwer to an authenticator app" />
+				<img class="qr" src={scan.qr} width="200" height="200" alt="QR code to add squirble to an authenticator app" />
 				<p class="manual">Or enter this key by hand: <code data-testid="totp-secret">{scan.secret}</code></p>
 			</li>
 			<li>

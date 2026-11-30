@@ -5,7 +5,7 @@
 	let submitting = $state(false);
 </script>
 
-<Dialog {open} title="Sign out of sqwer?" alert {onclose}>
+<Dialog {open} title="Sign out of squirble?" alert {onclose}>
 	<p>Your results, finger map and statistics are saved to your account. You can sign in again at any time.</p>
 	{#snippet actions()}
 		<button type="button" class="btn" data-autofocus onclick={onclose}>Stay signed in</button>

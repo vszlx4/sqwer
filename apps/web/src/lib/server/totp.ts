@@ -11,7 +11,7 @@ export const STEP_SECONDS = 30;
 const DIGITS = 6;
 /** Steps accepted either side of the current one, for clocks that differ slightly. */
 const DRIFT = 1;
-const ISSUER = 'sqwer';
+const ISSUER = 'squirble';
 
 /* ---------------------------------------------------------------- base32 (RFC 4648) */
 

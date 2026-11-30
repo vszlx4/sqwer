@@ -103,14 +103,14 @@
 
 	const site = $derived(page.data.siteUrl ?? '');
 	const jsonLd = $derived([
-		{ '@context': 'https://schema.org', '@type': 'Organization', name: 'sqwer', url: site, logo: `${site}/favicon.svg`, email: CONTACT_EMAIL },
-		{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'sqwer', url: site },
+		{ '@context': 'https://schema.org', '@type': 'Organization', name: 'squirble', url: site, logo: `${site}/favicon.svg`, email: CONTACT_EMAIL },
+		{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'squirble', url: site },
 		{
 			'@context': 'https://schema.org',
 			'@type': 'Course',
-			name: 'The sqwer typing course',
+			name: 'The squirble typing course',
 			description: `A free touch-typing course of ${LESSONS.length} lessons in ${CHAPTERS.length} chapters, from the home row to fluent typing.`,
-			provider: { '@type': 'Organization', name: 'sqwer', url: site },
+			provider: { '@type': 'Organization', name: 'squirble', url: site },
 			isAccessibleForFree: true
 		}
 	]);

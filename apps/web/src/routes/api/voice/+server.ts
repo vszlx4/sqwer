@@ -63,7 +63,7 @@ function parse(body: unknown): VoiceAction | null {
 /** Changes the voice settings or runs the health check. JSON only, same origin, from the machine running the copy. */
 export const POST: RequestHandler = async (event) => {
 	const { request, url } = event;
-	if (!isLocalRequest(event)) error(403, 'Voice settings can be changed only on the computer running this copy of sqwer.');
+	if (!isLocalRequest(event)) error(403, 'Voice settings can be changed only on the computer running this copy of squirble.');
 	const origin = request.headers.get('origin');
 	if ((origin && origin !== url.origin) || !request.headers.get('content-type')?.startsWith('application/json')) error(403, 'Not allowed.');
 	const action = parse(await request.json().catch(() => null));

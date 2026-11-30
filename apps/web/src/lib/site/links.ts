@@ -6,7 +6,7 @@ export const CONTACT_EMAIL = 'info@mughram.com';
 
 /** Operator legal details for the legal pages. Empty values are omitted. */
 export const LEGAL = {
-	/** The individual who runs sqwer. */
+	/** The individual who runs squirble. */
 	operatorName: 'Ahmed Mughram',
 	operatorCountry: 'the Kingdom of Saudi Arabia',
 	/** Representative in the EU under Article 27 GDPR: name, address and email, once appointed. */

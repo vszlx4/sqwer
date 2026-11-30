@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { qwertyAnsi } from '@sqwer/layouts';
+import { qwertyAnsi } from '@squirble/layouts';
 import { checkHeard, compareLetters, editDistance, loadHeardData, neighbors, soundKey, type HeardData, type HeardKind, type Mistake } from '../index.ts';
 
 const WORDS = new Set(['house', 'horse', 'mouse', 'form', 'from', 'cat', 'cut', 'kite', 'phone', 'circle']);

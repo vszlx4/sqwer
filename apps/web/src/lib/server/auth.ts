@@ -3,6 +3,7 @@ import type { Cookies } from '@sveltejs/kit';
 import { and, eq, gt, isNull, lt, ne, or } from 'drizzle-orm';
 import { SITE_URL } from './config.ts';
 import { db, schema } from './db/index.ts';
+import { LEGACY_SESSION_COOKIES, legacySessionCookie } from './legacy.ts';
 
 const { users, sessions, recoveryCodes } = schema;
 
@@ -43,8 +44,18 @@ export function dummyPasswordHash() {
 
 /** `__Host-` session cookie on HTTPS (Secure, Path=/, no Domain). Plain name on HTTP for local dev. */
 const HTTPS = SITE_URL.startsWith('https:');
-const LEGACY_COOKIE = 'sqwer_session';
-export const SESSION_COOKIE = HTTPS ? '__Host-sqwer_session' : LEGACY_COOKIE;
+/** The plain name: the session cookie on HTTP, never read on HTTPS. */
+export const PLAIN_SESSION_COOKIE = 'squirble_session';
+export const SESSION_COOKIE = HTTPS ? '__Host-squirble_session' : PLAIN_SESSION_COOKIE;
+/** The session cookie an older copy set (before the rename to squirble), read once and moved. */
+export const LEGACY_SESSION_COOKIE = legacySessionCookie(HTTPS);
+
+/** Removes every session cookie an older copy may have left. */
+export function clearLegacySessionCookies(cookies: Cookies) {
+	for (const name of LEGACY_SESSION_COOKIES) {
+		if (cookies.get(name)) cookies.delete(name, { path: '/', secure: name.startsWith('__Host-') });
+	}
+}
 const SESSION_DAYS = 30;
 const RENEW_WHEN_DAYS_LEFT = 15;
 /** Absolute session lifetime from sign-in, regardless of activity. */
@@ -143,8 +154,9 @@ export function setSessionCookie(cookies: Cookies, token: string, expiresAt: Dat
 
 export function clearSessionCookie(cookies: Cookies) {
 	cookies.delete(SESSION_COOKIE, { path: '/', secure: HTTPS });
-	// A cookie from before the prefix was introduced is removed as well.
-	if (HTTPS && cookies.get(LEGACY_COOKIE)) cookies.delete(LEGACY_COOKIE, { path: '/' });
+	// A plain cookie on an HTTPS site, and any older copy's, are removed as well.
+	if (HTTPS && cookies.get(PLAIN_SESSION_COOKIE)) cookies.delete(PLAIN_SESSION_COOKIE, { path: '/' });
+	clearLegacySessionCookies(cookies);
 }
 
 // ---------------------------------------------------------------- users

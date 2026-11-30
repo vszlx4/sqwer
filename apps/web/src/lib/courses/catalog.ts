@@ -5,8 +5,8 @@ import {
 	PRACTICE_SENTENCES,
 	PUNCTUATION_SENTENCES,
 	wordsUsing
-} from '@sqwer/content';
-import { handOf, kindOf, type Finger } from '@sqwer/layouts';
+} from '@squirble/content';
+import { handOf, kindOf, type Finger } from '@squirble/layouts';
 import type { Chapter, DrillSource, Lesson, StepSpec } from './types.ts';
 
 /*
@@ -550,7 +550,7 @@ function build(): Chapter[] {
 	// Chapter 12: symbols.
 	const SYMBOLS = '@#$%&*()[]';
 	add(
-		...symbolLessons('@, # and $', '@#$', 'Shift with 2, 3 and 4. Use the Shift key on the opposite hand.', 12, ['me@home', '#1', '$5', '$20', 'us@work', '#tag', '$99', 'hi@sqwer', '#42', '$1.50'], 0),
+		...symbolLessons('@, # and $', '@#$', 'Shift with 2, 3 and 4. Use the Shift key on the opposite hand.', 12, ['me@home', '#1', '$5', '$20', 'us@work', '#tag', '$99', 'hi@squirble', '#42', '$1.50'], 0),
 		...symbolLessons('%, & and *', '%&*', 'Shift with 5, 7 and 8.', 12, ['50%', 'you & me', '2*3', '100%', 'A&B', '*note', '25%', 'R&D', '3*4', '75%'], 1),
 		...symbolLessons('Brackets', '()[]', 'Round brackets are Shift with 9 and 0; square brackets sit right of P.', 12, ['(yes)', '[1]', '(a)', '[note]', 'f(x)', '(see below)', '[2]', 'g(y)', '(etc)', '[end]'], 2),
 		{

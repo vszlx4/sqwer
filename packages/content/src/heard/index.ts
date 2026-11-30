@@ -4,7 +4,7 @@
  * real word is misheard and scores nothing.
  */
 
-import type { KeyboardLayout } from '@sqwer/layouts';
+import type { KeyboardLayout } from '@squirble/layouts';
 import { compareLetters, type Letter } from './compare.ts';
 import type { HeardData } from './data/index.ts';
 import { slipOf, type Slip } from './keys.ts';

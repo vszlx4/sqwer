@@ -86,7 +86,7 @@
 	const ICON: Record<Check['state'], IconName> = { ok: 'check', warn: 'info', off: 'info' };
 </script>
 
-<Seo title="Account overview" description="Your sqwer account overview." noindex />
+<Seo title="Account overview" description="Your squirble account overview." noindex />
 
 <PageHead title={p.displayName} line={`@${p.username} · Member since ${since}`}>
 	{#snippet action()}
@@ -95,7 +95,7 @@
 </PageHead>
 
 {#if data.welcome}
-	<p class="form-alert success welcome" role="status">Your profile is complete. Welcome to sqwer.</p>
+	<p class="form-alert success welcome" role="status">Your profile is complete. Welcome to squirble.</p>
 {/if}
 
 <dl class="standing">

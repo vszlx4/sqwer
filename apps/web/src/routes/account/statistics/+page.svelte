@@ -52,7 +52,7 @@
 
 </script>
 
-<Seo title="Statistics" description="How you use sqwer: time, tests and typing." noindex />
+<Seo title="Statistics" description="How you use squirble: time, tests and typing." noindex />
 
 <div class="stack">
 	<PageHead title="Statistics" line={`From ${Math.max(1, data.devices)} ${data.devices > 1 ? 'devices' : 'device'} since ${date(u.firstSeen)}. No personal information.`} />
@@ -67,7 +67,7 @@
 	<section aria-labelledby="time-title">
 		<h2 id="time-title">Time</h2>
 		<dl class="tiles three">
-			<div><dt>Active time on sqwer</dt><dd>{dur(u.activeMs)}</dd></div>
+			<div><dt>Active time on squirble</dt><dd>{dur(u.activeMs)}</dd></div>
 			<div><dt>Time typing in tests</dt><dd>{dur(u.tests.ms)}</dd></div>
 			<div><dt>Active days</dt><dd>{activeDays.length}</dd></div>
 			<div><dt>Longest run of consecutive days</dt><dd>{streak}</dd></div>

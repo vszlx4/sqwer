@@ -27,7 +27,7 @@
 	const save = () => formEl?.requestSubmit();
 </script>
 
-<Seo title="Privacy" description="Choose who sees your sqwer profile." noindex />
+<Seo title="Privacy" description="Choose who sees your squirble profile." noindex />
 
 <PageHead title="Privacy" line="Who sees your profile, and what it shows. Changes save at once.">
 	{#snippet action()}

@@ -5,7 +5,7 @@ import type { StepResult } from './types.ts';
  * failures. Browser only.
  */
 
-const KEY = 'sqwer:pace';
+const KEY = 'squirble:pace';
 export const MIN_PACE = 0.7;
 export const MAX_PACE = 1.3;
 const clamp = (n: number) => Math.min(MAX_PACE, Math.max(MIN_PACE, Math.round(n * 100) / 100));

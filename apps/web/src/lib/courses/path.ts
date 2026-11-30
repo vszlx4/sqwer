@@ -46,7 +46,7 @@ export function nextStep(i: PathInput): NextStep {
 		return {
 			stage: 'welcome',
 			title: 'Find your starting point',
-			text: 'Answer one question, and sqwer recommends where to begin.',
+			text: 'Answer one question, and squirble recommends where to begin.',
 			href: '/start',
 			action: 'Get started',
 			lesson: null

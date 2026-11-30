@@ -33,12 +33,12 @@
 	];
 </script>
 
-<Seo title={doc.title} description="What personal data sqwer processes, why, on what legal basis, for how long, who receives it and the rights you have." />
+<Seo title={doc.title} description="What personal data squirble processes, why, on what legal basis, for how long, who receives it and the rights you have." />
 
 <Prose
 	kicker="Legal"
 	title={doc.title}
-	lede="This Privacy Policy explains how personal data is processed when you use sqwer: what is collected, why, on which legal basis, for how long, who receives it, how it is protected, and how you can exercise your rights."
+	lede="This Privacy Policy explains how personal data is processed when you use squirble: what is collected, why, on which legal basis, for how long, who receives it, how it is protected, and how you can exercise your rights."
 	crumbs={[{ href: '/legal', label: 'Legal center' }, { href: doc.href, label: doc.title }]}
 	{doc}
 	{toc}
@@ -48,9 +48,9 @@
 		<ul>
 			<li>You can practice without an account. Without one, your settings and practice data stay in your browser and are not sent to us.</li>
 			<li>With an account, we store only what the registration and profile forms ask for, and the results and progress your practice produces.</li>
-			<li>sqwer is free. We never ask for payment details, use third-party analytics or tracking tools, sell data or share it for marketing.</li>
+			<li>squirble is free. We never ask for payment details, use third-party analytics or tracking tools, sell data or share it for marketing.</li>
 			<li>We count page visits with our own first-party analytics <strong>only if you allow it</strong> in the banner shown on your first visit. You can change your choice at any time under <strong>Analytics preferences</strong> at the foot of every page.</li>
-			<li>Account data is stored in the European Union (Ireland). Only the providers that host sqwer receive it, and only to run the service.</li>
+			<li>Account data is stored in the European Union (Ireland). Only the providers that host squirble receive it, and only to run the service.</li>
 			<li>You can download or delete all of your data at any time from <strong>Account → Your data</strong>, and you may object to processing based on legitimate interests.</li>
 		</ul>
 	</section>
@@ -58,7 +58,7 @@
 	<h2 id="controller">1. Who is responsible</h2>
 	<p>
 		1.1. The controller of the personal data described in this Policy is <strong>{LEGAL.operatorName}</strong>, a private
-		individual resident in {LEGAL.operatorCountry}, who operates sqwer as a free, non-commercial project (“we”, “us”).
+		individual resident in {LEGAL.operatorCountry}, who operates squirble as a free, non-commercial project (“we”, “us”).
 		The controller decides why and how your personal data is processed and is responsible for complying with data
 		protection law.
 	</p>
@@ -81,12 +81,12 @@
 
 	<h2 id="scope">2. Scope and definitions</h2>
 	<p>
-		2.1. This Policy applies to all processing of personal data through the sqwer website: Getting started, the Courses,
+		2.1. This Policy applies to all processing of personal data through the squirble website: Getting started, the Courses,
 		the Examinations, the Finger map, History, accounts and public profiles. It applies wherever you live. Where the law
 		of your country gives you stronger rights, those rights apply in addition.
 	</p>
 	<p>
-		2.2. It does not apply to websites of others that are linked from sqwer, such as the websites of data protection
+		2.2. It does not apply to websites of others that are linked from squirble, such as the websites of data protection
 		authorities, which have their own policies.
 	</p>
 	<p>
@@ -103,7 +103,7 @@
 	<div class="table-wrap">
 		<table>
 			<thead>
-				<tr><th scope="col">Principle</th><th scope="col">How it is applied in sqwer</th></tr>
+				<tr><th scope="col">Principle</th><th scope="col">How it is applied in squirble</th></tr>
 			</thead>
 			<tbody>
 				<tr><th scope="row">Lawfulness, fairness and transparency</th><td>Every purpose has a stated legal basis (section 7); this Policy describes all processing in plain language.</td></tr>
@@ -139,7 +139,7 @@
 		<li><strong>A signed form ticket</strong> issued when the page loads, which shows that the form was opened in a browser and when. It contains a short hash of your browser’s user agent, not the user agent itself.</li>
 		<li><strong>A summary of how the form was filled</strong>: how many keys were pressed (not which keys), whether a pointer was used, how many fields were focused or pasted into, how long the form was open, and whether the browser reports that it is under automation. Nothing you type is included, and the summary is discarded once the request has been checked.</li>
 		<li><strong>Request characteristics</strong> such as the user agent and language headers, and recent failed attempts from your address or network, which together decide whether a verification is needed. Most people sign in without one.</li>
-		<li><strong>A verification</strong>. Where Cloudflare Turnstile is enabled, your browser runs Cloudflare’s check, and our server confirms the result with Cloudflare, sending the verification token and your IP address. Otherwise, or if Cloudflare cannot be reached, sqwer’s own check is used: your browser performs a short computation and you type the characters shown or answer a short text question. sqwer’s own check uses no third party and sets no cookie.</li>
+		<li><strong>A verification</strong>. Where Cloudflare Turnstile is enabled, your browser runs Cloudflare’s check, and our server confirms the result with Cloudflare, sending the verification token and your IP address. Otherwise, or if Cloudflare cannot be reached, squirble’s own check is used: your browser performs a short computation and you type the characters shown or answer a short text question. squirble’s own check uses no third party and sets no cookie.</li>
 	</ul>
 	<p>
 		4.2.1. The legal basis is our legitimate interest in keeping accounts and the service secure (Article 6(1)(f) GDPR),
@@ -149,25 +149,25 @@
 	</p>
 	<h3>Data kept only in your browser</h3>
 	<p>
-		4.3. Without an account, sqwer stores your settings, your finger map, your examination results and your answers in
+		4.3. Without an account, squirble stores your settings, your finger map, your examination results and your answers in
 		Getting started <strong>only in your browser</strong>. This information is not sent to us. Every item is listed in the
 		<a href="/cookies">Cookie and Storage Policy</a>, with instructions for removing it.
 	</p>
 
 	<h3 id="analytics">Usage analytics</h3>
 	<p>
-		4.4. sqwer measures how the website is used with its own analytics system, which runs on our servers alongside the
+		4.4. squirble measures how the website is used with its own analytics system, which runs on our servers alongside the
 		website. No analytics provider, advertising network or other third party receives this data, and it is never used
 		for advertising or sold. Analytics has two parts, which rely on different legal bases.
 	</p>
 	<p>
-		4.4.1. <strong>Visit statistics, only with your consent.</strong> On your first visit a banner asks whether sqwer may
+		4.4.1. <strong>Visit statistics, only with your consent.</strong> On your first visit a banner asks whether squirble may
 		count your visit. Until you select <strong>Allow</strong>, nothing described in this paragraph is collected and no
 		analytics identifier is stored in your browser. If you allow it, your browser sends us, for each page you open:
 	</p>
 	<ul>
 		<li>the page address, without its query string or fragment (except the <code>utm_source</code>, <code>utm_medium</code> and <code>utm_campaign</code> campaign tags), and the date and time;</li>
-		<li>on the first page of a visit only, the name of the website that linked to sqwer (for example, <code>google.com</code>), never the full address of the linking page;</li>
+		<li>on the first page of a visit only, the name of the website that linked to squirble (for example, <code>google.com</code>), never the full address of the linking page;</li>
 		<li>how long the page was visible on your screen;</li>
 		<li>a random visitor identifier stored in your browser’s local storage, and a random visit identifier stored in its session storage that is replaced after 30 minutes without activity. Neither is derived from your device, IP address or any other information about you;</li>
 		<li>whether you were signed in at the time and, if you were, a link to your account.</li>
@@ -183,10 +183,10 @@
 		4.4.3. The legal basis is your consent (Art. 6(1)(a) GDPR). Storing and reading the analytics identifiers in your
 		browser also relies on your consent, as required by Article 5(3) of the ePrivacy Directive (2002/58/EC) and its
 		national implementations, including the UK Privacy and Electronic Communications Regulations 2003. Refusing has no
-		effect on anything else on sqwer. You may withdraw consent at any time under <strong>Analytics preferences</strong> at
+		effect on anything else on squirble. You may withdraw consent at any time under <strong>Analytics preferences</strong> at
 		the foot of every page. Withdrawal deletes both identifiers from your browser at once and stops collection; it does
 		not affect the lawfulness of collection before withdrawal. If your browser sends a Global Privacy Control or Do Not
-		Track signal, sqwer treats it as a refusal and does not ask.
+		Track signal, squirble treats it as a refusal and does not ask.
 	</p>
 	<p>
 		4.4.4. <strong>Account and product events, recorded by our server.</strong> Our server records that certain actions
@@ -196,7 +196,7 @@
 		deletion. Each record holds the type of action, the time, a few details of the action itself (for example, the
 		lesson completed) and, for actions taken while signed in, a link to the account. These records contain no visitor
 		identifier, IP address, user agent or device information. The legal basis is our legitimate interest in
-		understanding how sqwer is used, keeping the service reliable and detecting abuse such as repeated failed sign-ins
+		understanding how squirble is used, keeping the service reliable and detecting abuse such as repeated failed sign-ins
 		(Art. 6(1)(f) GDPR). You may object at any time (section 13).
 	</p>
 	<p>
@@ -216,7 +216,7 @@
 	</p>
 
 	<h2 id="account">5. Data processed with an account</h2>
-	<p>5.1. When you create and use an account, we process the following categories. All of it is provided by you or generated by your use of sqwer; we do not obtain personal data about you from any other source.</p>
+	<p>5.1. When you create and use an account, we process the following categories. All of it is provided by you or generated by your use of squirble; we do not obtain personal data about you from any other source.</p>
 	<div class="table-wrap">
 		<table>
 			<thead>
@@ -300,7 +300,7 @@
 					<td>Your consent (Art. 6(1)(a) GDPR; Art. 5(3) ePrivacy Directive), which you may withdraw at any time</td>
 				</tr>
 				<tr>
-					<td>Understanding how sqwer is used and keeping it reliable: registrations, sign-ins, completed tests and lessons, and other account and product events (paragraph 4.4.4)</td>
+					<td>Understanding how squirble is used and keeping it reliable: registrations, sign-ins, completed tests and lessons, and other account and product events (paragraph 4.4.4)</td>
 					<td>Account and product events</td>
 					<td>Legitimate interest in improving and operating the service and detecting abuse (Art. 6(1)(f) GDPR)</td>
 				</tr>
@@ -341,7 +341,7 @@
 	<h2 id="recipients">8. Recipients and processors</h2>
 	<p>
 		8.1. We do not sell, rent or share personal data for marketing or advertising. Only the following service providers
-		receive personal data, solely to operate sqwer on our behalf, as processors bound by written agreements under Article
+		receive personal data, solely to operate squirble on our behalf, as processors bound by written agreements under Article
 		28 GDPR that require confidentiality, security and deletion at the end of the service:
 	</p>
 	<div class="table-wrap">
@@ -380,13 +380,13 @@
 	</p>
 	<p>
 		8.4. We may disclose personal data where required by law, for example in response to a binding order of a court or
-		public authority, and then only to the extent required. If sqwer were transferred to another operator, your data
+		public authority, and then only to the extent required. If squirble were transferred to another operator, your data
 		would pass to them only under this Policy, and you would be informed in advance on the website.
 	</p>
 
 	<h2 id="transfers">9. International transfers</h2>
 	<p>
-		9.1. sqwer is used worldwide and operated from {LEGAL.operatorCountry}. Account data is stored in the European Union
+		9.1. squirble is used worldwide and operated from {LEGAL.operatorCountry}. Account data is stored in the European Union
 		and the website is served from {LEGAL.webHostLocation}. Your data may therefore be processed outside your own
 		country, subject to the following safeguards:
 	</p>
@@ -529,10 +529,10 @@
 	</p>
 	<h3>United States</h3>
 	<p>
-		sqwer is non-commercial and does not meet the thresholds of state consumer privacy laws such as the California
+		squirble is non-commercial and does not meet the thresholds of state consumer privacy laws such as the California
 		Consumer Privacy Act. Nevertheless: we do not sell or share personal information for cross-context behavioral
 		advertising, do not use sensitive personal information, and honor the rights in section 13 for all users. A Global
-		Privacy Control or Do Not Track signal from your browser is honored as a refusal of analytics. sqwer is
+		Privacy Control or Do Not Track signal from your browser is honored as a refusal of analytics. squirble is
 		not directed at children under 13 (Children’s Online Privacy Protection Act).
 	</p>
 	<h3>Other countries</h3>
@@ -550,7 +550,7 @@
 
 	<h2 id="automated">16. Automated decisions and profiling</h2>
 	<p>
-		16.1. sqwer calculates your results, stars, points and rank automatically, and may recommend where to begin the
+		16.1. squirble calculates your results, stars, points and rank automatically, and may recommend where to begin the
 		Courses based on your placement activity. These are suggestions about your own practice. They have no legal or
 		similarly significant effect, you may always choose any chapter yourself, and no decision about you is based solely on
 		automated processing within the meaning of Article 22 GDPR. We do not profile users for marketing or any other
@@ -594,13 +594,13 @@
 
 	<h2 id="cookies">19. Cookies, storage and voice recordings</h2>
 	<p>
-		19.1. sqwer sets one strictly necessary cookie to keep you signed in, and stores your settings and practice data in
+		19.1. squirble sets one strictly necessary cookie to keep you signed in, and stores your settings and practice data in
 		your browser. With your consent only, it also stores two analytics identifiers in your browser (paragraph 4.4). Nothing
-		is used for advertising or cross-site tracking, and no third party sets cookies through sqwer. Details are in the
+		is used for advertising or cross-site tracking, and no third party sets cookies through squirble. Details are in the
 		<a href="/cookies">Cookie and Storage Policy</a>.
 	</p>
 	<p>
-		19.2. The listening exercises play a recording of each word, made on sqwer's own server from sqwer's word lists by
+		19.2. The listening exercises play a recording of each word, made on squirble's own server from squirble's word lists by
 		one of two open speech models: Kokoro for the Standard voice, the default, or Supertonic for the Enhanced voice. Fetching a recording sends only the word,
 		the voice and the speed, which are not linked to you or your account, and nothing is sent to any speech service.
 		When a recording cannot be played, the word is shown on screen instead; no voice built into your device is used.
@@ -608,7 +608,7 @@
 	<p>
 		19.3. The words you heard in Listen and type, how each answer went and when each word is due again, and the stars
 		you give a recording for clarity, are kept in your browser only and never sent to us. Clearing your learning path
-		data also removes them from that browser. On a copy of sqwer running on your own computer, a word rated one or two
+		data also removes them from that browser. On a copy of squirble running on your own computer, a word rated one or two
 		stars is also listed on that copy's Voice page, so that its pronunciation can be corrected there.
 	</p>
 
@@ -628,7 +628,7 @@
 				<tr><td>2.8</td><td>{formatDay('2026-11-14')}</td><td>Listening exercises: two voices, the word shown instead of a device voice, and word memory and clarity ratings kept in your browser.</td></tr>
 				<tr><td>2.7</td><td>{formatDay('2026-11-08')}</td><td>Finished tests count toward the streak, as lessons do.</td></tr>
 				<tr><td>2.6</td><td>{formatDay('2026-11-03')}</td><td>Summary wording updated.</td></tr>
-				<tr><td>2.5</td><td>{formatDay('2026-11-03')}</td><td>Listening exercises play recordings of each word made on sqwer's own server.</td></tr>
+				<tr><td>2.5</td><td>{formatDay('2026-11-03')}</td><td>Listening exercises play recordings of each word made on squirble's own server.</td></tr>
 				<tr><td>2.4</td><td>{formatDay('2026-10-18')}</td><td>Signed-in devices end at most 90 days after signing in; downloads of your data appear in your security activity.</td></tr>
 				<tr><td>2.3</td><td>{formatDay('2026-10-18')}</td><td>First-party usage analytics: visit statistics with consent, account and product events, administrator access, 13-month retention and the consent banner.</td></tr>
 				<tr><td>2.2</td><td>{formatDay('2026-10-16')}</td><td>Experience and levels, competitive results and their checks, leaderboards, and the adaptive pace of the Courses.</td></tr>

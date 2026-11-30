@@ -81,7 +81,7 @@ describe('traffic sources', () => {
 
 	it('keeps only the host of other sites', () => {
 		expect(referrerHost('https://www.Google.com/search?q=private')).toBe('google.com');
-		expect(referrerHost('https://sqwer.example/learn')).toBeNull();
+		expect(referrerHost('https://squirble.example/learn')).toBeNull();
 		expect(referrerHost('http://localhost:3000/')).toBeNull();
 		expect(referrerHost('not a url')).toBeNull();
 		expect(referrerHost(undefined)).toBeNull();
@@ -322,7 +322,7 @@ describe('dashboard parameters', () => {
 });
 
 describe('administrator access', () => {
-	const url = new URL('https://sqwer.example/account/admin/analytics?range=7d');
+	const url = new URL('https://squirble.example/account/admin/analytics?range=7d');
 	const as = (role: string | null, mfa: { enabled?: boolean; verifiedAgoMs?: number } = { enabled: true, verifiedAgoMs: 0 }) =>
 		({
 			user: role ? { id: 'u', email: 'a@b.c', role, totpEnabledAt: mfa.enabled ? new Date() : null } : null,

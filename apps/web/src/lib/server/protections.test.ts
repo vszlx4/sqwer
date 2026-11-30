@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { computeStats, TypingSession } from '@sqwer/engine';
+import { computeStats, TypingSession } from '@squirble/engine';
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import { toDetail } from '#lib/results/detail.ts';
@@ -167,7 +167,7 @@ describe('result checks', () => {
 /* ---------------------------------------------------------------- body limits */
 
 describe('request body limits', () => {
-	const url = (path: string) => new URL(`https://sqwer.example${path}`);
+	const url = (path: string) => new URL(`https://squirble.example${path}`);
 	const headers = (h: Record<string, string>) => new Headers(h);
 
 	it('keeps forms small and allows large bodies only where needed', () => {
@@ -203,7 +203,7 @@ describe('analytics tokens', () => {
 
 describe('session cookie', () => {
 	it('uses the __Host- prefix on an HTTPS site', () => {
-		// The unit tests run with PUBLIC_SITE_URL=https://sqwer.example.
-		expect(SESSION_COOKIE).toBe('__Host-sqwer_session');
+		// The unit tests run with PUBLIC_SITE_URL=https://squirble.example.
+		expect(SESSION_COOKIE).toBe('__Host-squirble_session');
 	});
 });

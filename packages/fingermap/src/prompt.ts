@@ -1,4 +1,4 @@
-import type { KeyboardLayout } from '@sqwer/layouts';
+import type { KeyboardLayout } from '@squirble/layouts';
 import { keyNeed, type FingerProfile } from './profile.ts';
 
 export interface PromptOptions {

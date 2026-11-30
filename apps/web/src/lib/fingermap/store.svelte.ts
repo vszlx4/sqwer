@@ -1,4 +1,4 @@
-import { mergeObservations, type FingerObservation } from '@sqwer/fingermap';
+import { mergeObservations, type FingerObservation } from '@squirble/fingermap';
 import { idbDelete, idbGet, idbSet } from '#lib/storage/idb.ts';
 
 const KEY = 'finger-observations';

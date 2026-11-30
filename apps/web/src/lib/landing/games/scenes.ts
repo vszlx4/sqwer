@@ -1,4 +1,4 @@
-import { kindOf, qwertyAnsi, type FingerKind } from '@sqwer/layouts';
+import { kindOf, qwertyAnsi, type FingerKind } from '@squirble/layouts';
 import { bezier, EASES, type EaseName } from '#lib/motion/tokens.ts';
 
 /*

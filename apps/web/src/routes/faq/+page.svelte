@@ -5,8 +5,8 @@
 
 	const FAQS = [
 		{
-			q: 'Is sqwer free to use?',
-			a: 'Yes. sqwer is free: the Courses, the Examinations, the Finger map and accounts cost nothing, and sqwer never asks for payment details.'
+			q: 'Is squirble free to use?',
+			a: 'Yes. squirble is free: the Courses, the Examinations, the Finger map and accounts cost nothing, and squirble never asks for payment details.'
 		},
 		{
 			q: 'Do I need an account?',
@@ -22,7 +22,7 @@
 		},
 		{
 			q: 'What is a finger map?',
-			a: 'A record of which finger you actually use for each key. You type short prompts and indicate the finger used after each keystroke. sqwer then shows where your technique differs from standard touch typing.'
+			a: 'A record of which finger you actually use for each key. You type short prompts and indicate the finger used after each keystroke. squirble then shows where your technique differs from standard touch typing.'
 		},
 		{
 			q: 'How long does finger mapping take?',
@@ -41,20 +41,20 @@
 			a: 'The QWERTY layout with ANSI key positions, in Mac and PC variants. You can switch between them below the typing test.'
 		},
 		{
-			q: 'Can I use sqwer on a phone or tablet?',
+			q: 'Can I use squirble on a phone or tablet?',
 			a: 'The website works on phones and tablets, but typing practice and finger mapping are intended for a physical keyboard.'
 		},
 		{
 			q: 'How do I reset my password?',
-			a: 'Use one of the recovery codes provided when you created your account on the password reset page. sqwer does not send email, so recovery codes are the only way to reset a password.'
+			a: 'Use one of the recovery codes provided when you created your account on the password reset page. squirble does not send email, so recovery codes are the only way to reset a password.'
 		},
 		{
 			q: 'What happens to my data if I delete my account?',
 			a: 'Your account and everything stored with it are deleted immediately: profile, profile picture, examination results, course progress, finger map, usage statistics, recovery codes, signed-in devices and security activity. Copies in backups disappear within 14 days. Data kept only in your browser is not affected; you can clear it in your browser settings.'
 		},
 		{
-			q: 'Does sqwer use cookies or tracking?',
-			a: 'sqwer sets one strictly necessary cookie to keep you signed in, and stores your settings and practice data in your browser. It does not use cross-site tracking or third-party analytics. With your permission only, its own analytics counts which pages are visited; you can change your choice under Analytics preferences at the foot of every page. The Cookie and Storage Policy lists everything.'
+			q: 'Does squirble use cookies or tracking?',
+			a: 'squirble sets one strictly necessary cookie to keep you signed in, and stores your settings and practice data in your browser. It does not use cross-site tracking or third-party analytics. With your permission only, its own analytics counts which pages are visited; you can change your choice under Analytics preferences at the foot of every page. The Cookie and Storage Policy lists everything.'
 		},
 		{
 			q: 'Where is my data stored?',
@@ -62,7 +62,7 @@
 		},
 		{
 			q: 'Why do account forms ask me to type characters?',
-			a: 'It is a verification check that keeps automated sign-ups and password guessing away. sqwer runs it itself: no third party is involved and no cookie is set. If you cannot read the characters, choose “Use a text question” to answer a short question instead.'
+			a: 'It is a verification check that keeps automated sign-ups and password guessing away. squirble runs it itself: no third party is involved and no cookie is set. If you cannot read the characters, choose “Use a text question” to answer a short question instead.'
 		},
 		{
 			q: 'Which pictures can I use for my profile?',
@@ -81,7 +81,7 @@
 	};
 </script>
 
-<Seo title="Frequently asked questions" description="Answers to common questions about the sqwer typing test, finger mapping and accounts." {jsonLd} />
+<Seo title="Frequently asked questions" description="Answers to common questions about the squirble typing test, finger mapping and accounts." {jsonLd} />
 
 <Prose
 	kicker="Help"
