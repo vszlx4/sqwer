@@ -39,7 +39,7 @@
 		<div class="arena-grid">
 			<div class="intro">
 				<p class="kicker"><span class="live-dot" aria-hidden="true"></span> Ranked</p>
-				<h1 id="arena-title">One minute.<br />Your best speed.</h1>
+				<h1 id="arena-title">One minute<br />Your best speed</h1>
 				<p class="lede">
 					Sixty seconds of the most common, fastest-flowing words. Your best result with at least {MIN_ACCURACY}% accuracy sets
 					your rank, from Silver to Zenith at {ZENITH_WPM} WPM.

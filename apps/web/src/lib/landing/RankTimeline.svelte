@@ -114,7 +114,8 @@
 		--diamond: var(--diamond-on-light);
 		margin-top: var(--space-48);
 	}
-	:global(:root[data-theme='dark']) .ranks-graph {
+	:global(:root[data-theme='dark']) .ranks-graph,
+	:global(.theme-dark) .ranks-graph {
 		--bronze: var(--bronze-on-dark);
 		--silver: var(--silver-on-dark);
 		--gold: var(--gold-on-dark);

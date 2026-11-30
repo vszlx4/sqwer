@@ -11,7 +11,7 @@
 
 <Prose
 	kicker="How it works"
-	title="Built around your hands, not a textbook."
+	title="Built around your hands, not a textbook"
 	lede="sqwer is a place to learn and practice typing: a course of short lessons and games, examinations that measure your progress, and a finger map of your own technique. This page explains how each part works, how results are calculated and how your data is handled."
 	crumbs={[{ href: '/how-it-works', label: 'How it works' }]}
 >

@@ -14,6 +14,7 @@
 	import ListenPreview from '#lib/landing/games/ListenPreview.svelte';
 	import RacePreview from '#lib/landing/games/RacePreview.svelte';
 	import MapPreview from '#lib/landing/MapPreview.svelte';
+	import PixelField from '#lib/landing/PixelField.svelte';
 	import { partKeys, partLessons, ROWS } from '#lib/landing/partKeys.ts';
 	import RankTimeline from '#lib/landing/RankTimeline.svelte';
 	import { parallax, reveal, stagger } from '#lib/motion/actions.ts';
@@ -123,7 +124,7 @@
 <div class="landing">
 	<!-- Hero: always dark, whatever the theme, filling the first screen. The slogan over a grayscale dither field, laid
 	     on three columns, with two stepped tiles at the bottom; the banner of short lines waits below the fold. -->
-	<section class="hero theme-dark" aria-labelledby="hero-title" data-hero>
+	<section class="hero theme-dark" aria-labelledby="hero-title" data-surface="dark">
 		<div class="hero-stage band">
 			<div class="hero-field">
 				{#if Dither}
@@ -132,8 +133,8 @@
 			</div>
 			<div class="hero-columns" aria-hidden="true"><span></span><span></span><span></span></div>
 			<div class="hero-copy" bind:this={heroCopy}>
-				<h1 id="hero-title"><span>Speed with confidence,</span> <span>without looking down.</span></h1>
-				<p class="lede">Touch typing, from zero to fluent.</p>
+				<h1 id="hero-title"><span>Speed with confidence,</span> <span>without looking down</span></h1>
+				<p class="lede">Learn touch typing step by step from your very first key to fluent speed</p>
 				<a class="btn-gradient hero-cta" href={cta.href}>
 					<span class="cta-text">
 						{#if returning && next}<small>{next.title}</small>{/if}
@@ -156,127 +157,136 @@
 		<Marquee class="hero-banner" items={DRIFT} />
 	</section>
 
-	<!-- The course road: one window per course part; idle windows take turns at the front. -->
-	<section id="road" class="road band on-band" data-area="learn" aria-labelledby="road-title">
-		<div class="road-stage">
-			<header class="section-head" use:stagger>
-				<h2 id="road-title">One long road, {CHAPTERS.length} chapters, {LESSONS.length} lessons.</h2>
-				<p class="road-lede">
-					Four parts, each built on the one before. Start at the beginning, or let a one-minute test find your chapter.
-				</p>
-				<div class="road-progress">
-					<span class="count" aria-hidden="true">{String(part + 1).padStart(2, '0')} / {String(PARTS.length).padStart(2, '0')}</span>
-					<span class="ticks" aria-hidden="true">
-						{#each PARTS as q, i (q.id)}
-							<span class:done={i < part} class:on={i === part} style:--part="var(--{q.colour})" style:--fill={i === part ? wait : 0}></span>
-						{/each}
-					</span>
+	<!-- Lessons and games: always light, on one field of big pixels. -->
+	<div class="pixel-zone theme-light" data-surface="light">
+		<PixelField class="zone-field" />
+
+		<!-- The course road: one window per course part; idle windows take turns at the front. -->
+		<section id="road" class="road band on-band" data-area="learn" aria-labelledby="road-title">
+			<div class="road-stage">
+				<header class="section-head" use:stagger>
+					<h2 id="road-title">One long road, {CHAPTERS.length} chapters, {LESSONS.length} lessons</h2>
+					<p class="road-lede">
+						Four parts, each built on the one before. Start at the beginning, or let a one-minute test find your chapter.
+					</p>
+					<div class="road-progress">
+						<span class="count" aria-hidden="true">{String(part + 1).padStart(2, '0')} / {String(PARTS.length).padStart(2, '0')}</span>
+						<span class="ticks" aria-hidden="true">
+							{#each PARTS as q, i (q.id)}
+								<span class:done={i < part} class:on={i === part} style:--part="var(--{q.colour})" style:--fill={i === part ? wait : 0}></span>
+							{/each}
+						</span>
+					</div>
+					<p class="road-end"><a class="link-arrow" href="/learn">Open the full roadmap <Icon name="arrow" size={16} /></a></p>
+				</header>
+				<div class="road-deck" use:reveal={{ y: 40 }}>
+					<div class="deck-anchor">
+						<CardSwap
+							items={[...PARTS]}
+							bind:current={part}
+							bind:wait
+							width="var(--card-w)"
+							height="var(--card-h)"
+							spreadX={0.06}
+							spreadY={0.11}
+							rotateX={6}
+							rotateY={10}
+							perspective={2400}
+							interval={6}
+							label="Course parts"
+						>
+							{#snippet card(q, i)}
+								<div class="window" style:--part="var(--{q.colour})" style:--part-ink="var(--{q.colour}-ink)">
+									<div class="window-bar">
+										<span class="shapes" aria-hidden="true">
+											{#each PARTS as _, j (j)}
+												<svg class="shape" class:lit={j <= i} viewBox="0 0 12 12">{@html SHAPES[j]}</svg>
+											{/each}
+										</span>
+										<h3>{q.title}</h3>
+									</div>
+									<div class="window-body">
+										<div class="w-head">
+											<span class="w-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+											<p class="window-summary">{q.summary}</p>
+										</div>
+										<p class="w-type" aria-hidden="true"><span class="typed">{SAMPLES[q.id][0]}</span><span class="caret"></span><span class="ahead">{SAMPLES[q.id][1]}</span></p>
+										<div class="w-board" aria-hidden="true">
+											{#each ROWS as row, r (r)}
+												<div class="w-row" style:--indent={r}>
+													{#each row as k (k)}
+														<span class="w-key {KEYS[i]!.get(k)}" class:wide={k.startsWith('shift')}>{KEY_LABEL[k] ?? k}</span>
+													{/each}
+												</div>
+											{/each}
+										</div>
+										<dl class="w-stats">
+											<div><dt>Chapters</dt><dd>{q.chapters.length}</dd></div>
+											<div><dt>Lessons</dt><dd>{partLessons(q)}</dd></div>
+											<div><dt>Course time</dt><dd>{roughTime(partLessons(q) * LESSON_MINUTES)}</dd></div>
+										</dl>
+									</div>
+								</div>
+							{/snippet}
+						</CardSwap>
+					</div>
+					<GradualBlur position="bottom" height="var(--drop)" strength={2.4} divCount={4} curve="bezier" zIndex={20} />
 				</div>
-				<p class="road-end"><a class="link-arrow" href="/learn">Open the full roadmap <Icon name="arrow" size={16} /></a></p>
+			</div>
+		</section>
+
+		<!-- Games: a band with live previews. -->
+		<section class="games band on-band" data-area="games" aria-labelledby="games-title">
+			<header class="section-head" use:reveal>
+				<h2 id="games-title">Practice that feels like a game</h2>
+				<p>Every lesson mixes short drills with games, so repetition never feels like repetition.</p>
 			</header>
-			<div class="road-deck" use:reveal={{ y: 40 }}>
-				<div class="deck-anchor">
-					<CardSwap
-						items={[...PARTS]}
-						bind:current={part}
-						bind:wait
-						width="var(--card-w)"
-						height="var(--card-h)"
-						spreadX={0.06}
-						spreadY={0.11}
-						rotateX={6}
-						rotateY={10}
-						perspective={2400}
-						interval={6}
-						label="Course parts"
-					>
-						{#snippet card(q, i)}
-							<div class="window" style:--part="var(--{q.colour})" style:--part-ink="var(--{q.colour}-ink)">
-								<div class="window-bar">
-									<span class="shapes" aria-hidden="true">
-										{#each PARTS as _, j (j)}
-											<svg class="shape" class:lit={j <= i} viewBox="0 0 12 12">{@html SHAPES[j]}</svg>
-										{/each}
-									</span>
-									<h3>{q.title}</h3>
-								</div>
-								<div class="window-body">
-									<div class="w-head">
-										<span class="w-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-										<p class="window-summary">{q.summary}</p>
-									</div>
-									<p class="w-type" aria-hidden="true"><span class="typed">{SAMPLES[q.id][0]}</span><span class="caret"></span><span class="ahead">{SAMPLES[q.id][1]}</span></p>
-									<div class="w-board" aria-hidden="true">
-										{#each ROWS as row, r (r)}
-											<div class="w-row" style:--indent={r}>
-												{#each row as k (k)}
-													<span class="w-key {KEYS[i]!.get(k)}" class:wide={k.startsWith('shift')}>{KEY_LABEL[k] ?? k}</span>
-												{/each}
-											</div>
-										{/each}
-									</div>
-									<dl class="w-stats">
-										<div><dt>Chapters</dt><dd>{q.chapters.length}</dd></div>
-										<div><dt>Lessons</dt><dd>{partLessons(q)}</dd></div>
-										<div><dt>Course time</dt><dd>{roughTime(partLessons(q) * LESSON_MINUTES)}</dd></div>
-									</dl>
-								</div>
-							</div>
-						{/snippet}
-					</CardSwap>
+			<div class="game-grid">
+				{#each GAMES as g, i (g.kind)}
+					<!-- Stagger per row of three; each card triggers on its own, so phones never wait. -->
+					<article class="game" use:reveal={{ delay: (i % 3) * STAGGER.base }}>
+						<div class="preview" aria-hidden="true"><g.Preview /></div>
+						<h3>{g.title}</h3>
+						<p>{g.body}</p>
+					</article>
+				{/each}
+			</div>
+		</section>
+
+	</div>
+
+	<!-- Levels and the keyboard: always dark, on the hero's charcoal. -->
+	<div class="dark-zone theme-dark" data-surface="dark">
+		<!-- Ranks: motivation without competition. -->
+		<section class="ranks band" data-area="competitive" aria-labelledby="ranks-title">
+			<header class="section-head center" use:reveal>
+				<h2 id="ranks-title">Watch yourself grow</h2>
+				<p>Earn stars in every lesson and climb ten ranks, from Novice to Legend. Your progress is measured against yourself, never against others.</p>
+			</header>
+			<RankTimeline />
+		</section>
+
+		<!-- For typists who already type. -->
+		<section class="split band technique" data-area="map" aria-labelledby="map-title">
+			<div class="copy" use:reveal>
+				<h2 id="map-title">See how your hands really type</h2>
+				<p>
+					Self-taught typists often use their own fingering. The finger map records which finger you use for every key, and
+					the finger speed assessment measures each finger, so you know exactly what to retrain.
+				</p>
+				<ul class="checks">
+					<li><Icon name="check" size={18} /> Keys you type with a non-standard finger</li>
+					<li><Icon name="check" size={18} /> Habits that depend on the neighboring key</li>
+					<li><Icon name="check" size={18} /> The speed and accuracy of each finger</li>
+				</ul>
+			</div>
+			<div class="visual" use:parallax={{ distance: -40 }}>
+				<div class="card" use:reveal={{ delay: STAGGER.base }}>
+					<MapPreview />
 				</div>
-				<GradualBlur position="bottom" height="var(--drop)" strength={2.4} divCount={4} curve="bezier" zIndex={20} />
 			</div>
-		</div>
-	</section>
-
-	<!-- Games: a band with live previews. -->
-	<section class="games band on-band" data-area="games" aria-labelledby="games-title">
-		<header class="section-head" use:reveal>
-			<h2 id="games-title">Practice that feels like a game.</h2>
-			<p>Every lesson mixes short drills with games, so repetition never feels like repetition.</p>
-		</header>
-		<div class="game-grid">
-			{#each GAMES as g, i (g.kind)}
-				<!-- Stagger per row of three; each card triggers on its own, so phones never wait. -->
-				<article class="game" use:reveal={{ delay: (i % 3) * STAGGER.base }}>
-					<div class="preview" aria-hidden="true"><g.Preview /></div>
-					<h3>{g.title}</h3>
-					<p>{g.body}</p>
-				</article>
-			{/each}
-		</div>
-	</section>
-
-	<!-- Ranks: motivation without competition. -->
-	<section class="ranks band" data-area="competitive" aria-labelledby="ranks-title">
-		<header class="section-head center" use:reveal>
-			<h2 id="ranks-title">Watch yourself grow.</h2>
-			<p>Earn stars in every lesson and climb ten ranks, from Novice to Legend. Your progress is measured against yourself, never against others.</p>
-		</header>
-		<RankTimeline />
-	</section>
-
-	<!-- For typists who already type. -->
-	<section class="split band technique" data-area="map" aria-labelledby="map-title">
-		<div class="copy" use:reveal>
-			<h2 id="map-title">See how your hands really type.</h2>
-			<p>
-				Self-taught typists often use their own fingering. The finger map records which finger you use for every key, and
-				the finger speed assessment measures each finger, so you know exactly what to retrain.
-			</p>
-			<ul class="checks">
-				<li><Icon name="check" size={18} /> Keys you type with a non-standard finger</li>
-				<li><Icon name="check" size={18} /> Habits that depend on the neighboring key</li>
-				<li><Icon name="check" size={18} /> The speed and accuracy of each finger</li>
-			</ul>
-		</div>
-		<div class="visual" use:parallax={{ distance: -40 }}>
-			<div class="card" use:reveal={{ delay: STAGGER.base }}>
-				<MapPreview />
-			</div>
-		</div>
-	</section>
+		</section>
+	</div>
 </div>
 
 <style>
@@ -453,11 +463,11 @@
 		font-size: var(--fs-12);
 		letter-spacing: var(--tr-wide);
 		text-transform: uppercase;
-		color: var(--hero-ink-3);
+		color: var(--hero-tile-ink);
 	}
 	.tile-label.version {
 		text-transform: none;
-		color: var(--violet);
+		color: var(--hero-tile-accent);
 	}
 	.tile-title {
 		font-size: clamp(16px, 1.25vw, 22px); /* off-scale: follows the window */
@@ -487,10 +497,51 @@
 		}
 	}
 
+	/* ---------- Lessons and games: light in either theme, on one field of big pixels ---------- */
+	.pixel-zone {
+		position: relative;
+		isolation: isolate;
+		color: var(--ink);
+	}
+	.pixel-zone :global(.zone-field) {
+		position: absolute;
+		inset: 0 calc(50% - 50vw);
+		z-index: -1;
+	}
+	/* The sections sit straight on the field. */
+	.pixel-zone .band::before {
+		background: none;
+	}
+
+	/* ---------- Levels and the keyboard: dark in either theme, on the hero's charcoal ---------- */
+	.dark-zone {
+		--bg: var(--hero-bg);
+		--line: var(--hero-line);
+		--ink: var(--hero-ink);
+		--ink-2: var(--hero-ink-2);
+		position: relative;
+		isolation: isolate;
+		color: var(--ink);
+	}
+	.dark-zone::before {
+		content: '';
+		position: absolute;
+		inset: 0 calc(50% - 50vw);
+		z-index: -1;
+		background: var(--bg);
+	}
+	/* One continuous charcoal from Levels into the keyboard: no band, no line between them. */
+	.dark-zone .technique {
+		--band: transparent;
+	}
+	.dark-zone .technique::before {
+		border-top: none;
+	}
+
 	/* ---------- The road ---------- */
 	/* A band. Its top padding fades in from the page, so the hero runs into it without a seam. */
 	.road {
-		padding-top: 28svh;
+		padding-top: clamp(var(--space-64), 9vw, var(--space-96));
 		color: var(--band-ink);
 	}
 	.road::before {
@@ -656,7 +707,8 @@
 		font-family: var(--font-mono);
 		font-size: var(--fs-18);
 		white-space: nowrap;
-		color: var(--band-ink-3);
+		/* The text still ahead: lighter than the typed run, 4.5:1 on the part's tint. */
+		color: var(--band-ink-2);
 	}
 	.w-type .typed {
 		color: var(--band-ink);
@@ -694,7 +746,8 @@
 		border: 1px solid color-mix(in srgb, var(--band-ink) 14%, transparent);
 		font-family: var(--font-mono);
 		font-size: var(--fs-12);
-		color: color-mix(in srgb, var(--band-ink) 35%, transparent);
+		/* Keys still ahead: told apart from known keys by their outline alone, 4.5:1 on the window. */
+		color: var(--band-ink-2);
 	}
 	.w-key.wide {
 		width: 48px;
@@ -721,7 +774,7 @@
 		font-size: var(--fs-12);
 		letter-spacing: var(--tr-wide);
 		text-transform: uppercase;
-		color: var(--band-ink-3);
+		color: var(--band-ink-2);
 	}
 	.w-stats dd {
 		margin-top: var(--space-4);
@@ -750,19 +803,22 @@
 	.games .section-head > p:last-child {
 		color: var(--band-ink-2);
 	}
+	/* One card for all the games: equal cells split by hairlines (the 1px gap shows the card's line color). */
 	.game-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-16);
+		gap: 1px;
 		margin-top: var(--space-40);
+		overflow: hidden;
+		border: 1px solid var(--band-line);
+		border-radius: var(--radius);
+		background: var(--band-line);
 	}
 	.game {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-8);
-		padding: var(--space-16) var(--space-16) var(--space-20);
-		border-radius: var(--radius);
-		border: 1px solid var(--band-line);
+		padding: var(--space-24);
 		background: var(--band-surface);
 	}
 	.game h3 {

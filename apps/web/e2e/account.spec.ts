@@ -278,7 +278,7 @@ test('a completed course lesson is saved and earns points towards the next rank'
 
 	// Course points count towards the account level, which ranks the level leaderboard.
 	await page.goto('/competitive?by=level');
-	await expect(page.getByRole('heading', { level: 1, name: /One minute\.\s*Your best speed\./ })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /One minute\s*Your best speed/ })).toBeVisible();
 	const entry = page.locator('#leaderboard li', { hasText: 'Test Typist' });
 	await expect(entry).toBeVisible();
 	await expect(entry).toContainText(/Level \d+/);

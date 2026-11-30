@@ -33,7 +33,9 @@
  * Outside app.css only rank-art.ts, areas.ts, theme-color metas and favicon.svg hold literal colors
  * (scripts/colors.test.ts enforces it).
  */
-:root {
+:root,
+/* .theme-light: a part of the page that stays light in either theme (the home's lessons and games). */
+.theme-light {
 	color-scheme: light;
 
 	/* ===== 1. Palette ===== */
@@ -213,6 +215,10 @@
 	--header-shade: 0 1px 0 rgb(20 20 20 / 0.06), 0 6px 14px -10px rgb(20 20 20 / 0.28);
 	--header-solid: var(--white);
 
+	/* Big-pixel field behind light sections (lib/landing/PixelField): the base and the block tone. */
+	--pixel-base: #f8f8f8;
+	--pixel-block: #e8e7ea;
+
 	/* The home hero: neutral near-black in either theme, with its own lines, ink and tiles. The dither's unlit pixels
 	   darken --hero-bg a little further. */
 	--hero-bg: #19191a;
@@ -224,6 +230,9 @@
 	--hero-strip: #18171c;
 	--hero-tile: #36353a;
 	--hero-tile-2: #2f2e34;
+	/* Tile labels: 4.5:1 or more on --hero-tile. */
+	--hero-tile-ink: #b4b3b9;
+	--hero-tile-accent: color-mix(in srgb, var(--violet) 70%, var(--white));
 	/* The header over the hero: frosted, close to black. */
 	--hero-glass: color-mix(in srgb, #0a0a0b 82%, transparent);
 
