@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount, tick } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import LogoMark from '#lib/brand/LogoMark.svelte';
@@ -12,7 +13,36 @@
 	import { NAV_LINKS } from './links.ts';
 
 	let menu: StaggeredMenu | undefined = $state();
-	afterNavigate(() => menu?.close());
+	let bar: HTMLElement;
+	// Frosted over the first section ([data-hero], or the page top), solid once the page scrolls past it. Over the
+	// home hero, which is always dark, the header takes the dark tokens too.
+	let solid = $state(false);
+	// The home page opens on its hero, so the first paint is already dark there.
+	let overHero = $state(page.url.pathname === '/');
+	function measure() {
+		const hero = document.querySelector('[data-hero]');
+		solid = hero ? hero.getBoundingClientRect().bottom <= bar.offsetHeight : window.scrollY > 0;
+		overHero = !!hero && !solid;
+	}
+	onMount(() => {
+		let frame = 0;
+		const onScroll = () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(measure);
+		};
+		measure();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+		return () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+		};
+	});
+	afterNavigate(() => {
+		menu?.close();
+		tick().then(measure);
+	});
 
 	const HELP_LINKS = [
 		{ label: 'How it works', link: '/how-it-works' },
@@ -43,9 +73,9 @@
 	);
 </script>
 
-<header class="site-header">
-	<div class="bar">
-		<a href="/" class="brand" aria-label="sqwer home">
+<header class={['site-header', overHero && 'theme-dark']} data-solid={solid || undefined}>
+	<div class="bar" bind:this={bar}>
+		<a href="/" class="brand" aria-label="squirble home">
 			<LogoWordmark class="wordmark" />
 			<LogoMark class="mark" />
 		</a>
@@ -67,8 +97,8 @@
 			{#if user}
 				<AccountMenu {user} />
 			{:else}
-				<a class="signin" href="/signin">Sign in</a>
 				<a class="cta" href="/signup">Create account</a>
+				<a class="signin" href="/signin">Sign in</a>
 			{/if}
 			<span class="menu-slot" aria-hidden="true"></span>
 		</div>
@@ -78,7 +108,7 @@
 <!-- Outside the header: its view-transition-name would trap a fixed descendant. -->
 <StaggeredMenu
 	bind:this={menu}
-	class="site-menu"
+	class="site-menu {overHero ? 'theme-dark' : ''}"
 	isFixed
 	items={menuItems}
 	socialItems={HELP_LINKS}
@@ -97,48 +127,53 @@
 </StaggeredMenu>
 
 <style>
-	/* Floating solid pill in the theme surface. Takes no room in the flow (negative margin), so pages start under it. */
+	/* Full-width bar across the top of the screen. Takes no room in the flow (negative margin), so pages start under it. */
 	.site-header {
-		--bar-gutter: clamp(10px, 3vw, 24px);
-		--bar-pad: clamp(8px, 1.5vw, 12px);
+		--bar-pad: clamp(16px, 3vw, 32px);
 		position: sticky;
 		top: 0;
 		z-index: var(--z-header);
 		height: var(--header-h);
 		margin-bottom: calc(-1 * var(--header-h));
-		padding: var(--space-12) var(--bar-gutter) 0;
-		pointer-events: none;
 	}
 	.bar {
 		display: flex;
 		align-items: center;
 		gap: var(--space-16);
-		max-width: var(--w-page);
-		height: 56px;
-		margin: 0 auto;
+		height: 100%;
 		padding: 0 var(--bar-pad);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-pill);
-		background: var(--surface);
-		box-shadow: var(--shadow);
-		pointer-events: auto;
+		background: var(--header-glass);
+		box-shadow: var(--header-shade);
+		-webkit-backdrop-filter: blur(16px) saturate(1.4);
+		backdrop-filter: blur(16px) saturate(1.4);
 		view-transition-name: site-header;
+		transition:
+			background-color var(--dur-fast) var(--ease-out),
+			box-shadow var(--dur-fast) var(--ease-out);
+	}
+	/* Over the home hero: frosted in the hero's own charcoal. */
+	.site-header:global(.theme-dark):not([data-solid]) .bar {
+		background: var(--hero-glass);
+	}
+	/* Past the first section: plain solid, nothing else. */
+	[data-solid] .bar {
+		background: var(--header-solid);
+		box-shadow: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
 	}
 	.brand {
 		display: inline-flex;
-		color: var(--logo);
-		border-radius: var(--radius-pill);
-		margin: 0 var(--space-8) 0 var(--space-10);
+		color: var(--ink);
+		margin-right: var(--space-16);
 	}
 	/* Sized to the nav links' visual weight. */
 	.brand :global(.wordmark) {
-		height: 22px;
-		width: auto;
+		height: 26px;
 	}
 	.brand :global(.mark) {
 		display: none;
-		height: 20px;
-		width: 20px;
+		height: 22px;
 	}
 	.desktop {
 		display: flex;
@@ -147,9 +182,9 @@
 	nav a {
 		padding: var(--space-8) var(--space-16);
 		border-radius: var(--radius-pill);
-		font-size: var(--fs-15);
+		font-size: var(--fs-16);
 		font-weight: var(--fw-regular);
-		color: var(--ink-2);
+		color: var(--ink);
 		text-decoration: none;
 		white-space: nowrap;
 		transition:
@@ -157,7 +192,6 @@
 			background-color var(--dur-fast) var(--ease-out);
 	}
 	nav a:hover {
-		color: var(--ink);
 		background: var(--surface-2);
 	}
 	/* Current link in its area's color (data-area sets --accent and --on-accent). */
@@ -195,34 +229,30 @@
 	}
 	.signin {
 		padding: var(--space-8) var(--space-12);
-		font-size: var(--fs-15);
-		font-weight: var(--fw-semibold);
+		font-size: var(--fs-16);
+		font-weight: var(--fw-regular);
 		color: var(--ink);
 		text-decoration: none;
 		white-space: nowrap;
 	}
-	/* Secondary weight: the accent is reserved for the main action of each page. */
+	/* The bar's one button: solid ink with the page color for text (white on the dark hero), square-ish corners. */
 	.cta {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-6);
-		height: 38px;
-		padding: 0 var(--space-16);
-		border-radius: var(--radius-pill);
-		border: 1px solid var(--ink);
-		color: var(--ink);
-		font-size: var(--fs-15);
+		height: 40px;
+		padding: 0 var(--space-20);
+		border-radius: var(--radius);
+		background: var(--ink);
+		color: var(--bg);
+		font-size: var(--fs-16);
 		font-weight: var(--fw-semibold);
 		text-decoration: none;
 		white-space: nowrap;
-		transition:
-			background-color var(--dur-fast) var(--ease-out),
-			color var(--dur-fast) var(--ease-out);
+		transition: filter var(--dur-fast) var(--ease-out);
 	}
 	.cta:hover {
-		background: var(--ink);
-		color: var(--bg);
+		filter: brightness(0.88);
 	}
 	/* Room in the bar for the menu toggle, which lives in the fixed menu layer. */
 	.menu-slot {
@@ -237,10 +267,10 @@
 	}
 	/* Toggle lines up with .menu-slot: same top offset, bar height and inner padding. */
 	:global(.site-menu) {
-		--sm-header-top: 12px;
-		--sm-header-height: 56px;
-		--sm-header-padding: 0 calc(clamp(10px, 3vw, 24px) + clamp(8px, 1.5vw, 12px) + 6px);
-		--sm-panel-top: 96px;
+		--sm-header-top: 0;
+		--sm-header-height: var(--header-h);
+		--sm-header-padding: 0 clamp(16px, 3vw, 32px);
+		--sm-panel-top: calc(var(--header-h) + 12px);
 	}
 	@media (max-width: 1100px) {
 		.resume span {

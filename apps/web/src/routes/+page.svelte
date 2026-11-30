@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { flushSync, onMount, tick } from 'svelte';
-	import { pushState } from '$app/navigation';
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import type { Component } from 'svelte';
 	import { CHAPTERS, LESSONS, PARTS } from '#lib/courses/catalog.ts';
@@ -17,32 +16,18 @@
 	import MapPreview from '#lib/landing/MapPreview.svelte';
 	import { partKeys, partLessons, ROWS } from '#lib/landing/partKeys.ts';
 	import RankTimeline from '#lib/landing/RankTimeline.svelte';
-	import { heroTakeover } from '#lib/landing/takeover.ts';
-	import CurvedLoop from '#lib/bits/CurvedLoop.svelte';
-	import TextPressure from '#lib/bits/TextPressure.svelte';
 	import { parallax, reveal, stagger } from '#lib/motion/actions.ts';
-	import { motion, ScrollTrigger, whenMotion } from '#lib/motion/gsap.ts';
-	import { glideTo, scrollSpeed } from '#lib/motion/smooth-scroll.ts';
+	import { motion, whenMotion } from '#lib/motion/gsap.ts';
 	import { DURATIONS, STAGGER } from '#lib/motion/tokens.ts';
 	import { LESSON_MINUTES, roughTime } from '#lib/courses/journey.ts';
 	import { results } from '#lib/results/store.svelte.ts';
-	import { areaRgb } from '#lib/site/areas.ts';
 	import Seo from '#lib/site/Seo.svelte';
 	import { CONTACT_EMAIL } from '#lib/site/links.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import Marquee from '#lib/ui/Marquee.svelte';
 
 	let ready = $state(false);
-	let hero: HTMLElement;
 	let heroCopy: HTMLElement;
-	// Bound inside {#if}/{#each} blocks, so they are state.
-	let heroButton = $state<HTMLElement>()!;
-	let portal = $state<HTMLElement>()!;
-	let portalLabel = $state<HTMLElement>()!;
-	let portalLine = $state<HTMLElement>()!;
-	let veil = $state<HTMLElement>()!;
-	// The hero becomes a scroll track for the takeover only while motion is allowed; otherwise it stays one screen.
-	let takeover = $state(false);
-	let pressure = $state(0);
 	// The course part at the front of the deck, and the time until the next one comes forward (0 to 1).
 	let part = $state(0);
 	let wait = $state(0);
@@ -52,85 +37,29 @@
 		// three.js loads in its own chunk after the page is up.
 		import('#lib/bits/Dither.svelte').then((m) => (Dither = m.default));
 		const mm = whenMotion(() => {
-			const entrance = enterHero(heroCopy);
-			// The track has to be tall before the timeline measures it.
-			flushSync(() => (takeover = true));
-			const { remeasure, recolor, speed } = heroTakeover({
-				track: hero,
-				button: heroButton,
-				portal,
-				label: portalLabel,
-				line: portalLine,
-				veil,
-				fade: [...heroCopy.querySelectorAll('h1, .lede, .resume, .quiet, .facts')],
-				onPressure: (p) => (pressure = p)
-			});
-			// Every trigger below was measured before the hero grew into a track; measure them again.
-			ScrollTrigger.refresh();
-			// Web fonts move the button once they swap in.
-			document.fonts?.ready.then(() => ScrollTrigger.refresh());
-			// The wheel speeds through the takeover's phases (takeover.ts, PACE).
-			scrollSpeed(speed);
-			// Leaving the hero, the portal takes the button's rect again.
-			const leave = () => {
-				if (window.scrollY > 1) return;
-				// The entrance still lifting the button would offset the portal.
-				entrance?.progress(1);
-				remeasure();
-			};
-			const opts = { capture: true, passive: true } as const;
-			for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.addEventListener(type, leave, opts);
-			// The portal blends resolved colors: take them again when the theme changes.
-			const themed = new MutationObserver(recolor);
-			themed.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-			const scheme = matchMedia('(prefers-color-scheme: dark)');
-			scheme.addEventListener('change', recolor);
-			return () => {
-				themed.disconnect();
-				scheme.removeEventListener('change', recolor);
-				scrollSpeed();
-				for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) window.removeEventListener(type, leave, opts);
-				takeover = false;
-			};
+			enterHero(heroCopy);
 		});
 		return () => mm.revert();
 	});
 
-	// The course link glides down through the takeover instead of jumping.
-	function toCourse(e: MouseEvent) {
-		const road = document.getElementById('road');
-		if (!road || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-		e.preventDefault();
-		pushState('#road', {});
-		glideTo(road);
-	}
-
 	// Hero copy rises in on load. CSS holds it hidden until then; skip if its fallback already showed it.
-	function enterHero(copy: HTMLElement): gsap.core.Tween | undefined {
+	function enterHero(copy: HTMLElement): void {
 		const parts = copy.children;
 		const shown = getComputedStyle(parts[0]).opacity === '1';
 		copy.dataset.entered = '';
 		if (shown) return;
-		return motion().fromTo(
+		motion().fromTo(
 			parts,
 			{ opacity: 0, y: 14 },
 			{ opacity: 1, y: 0, duration: DURATIONS.reveal, ease: 'out-soft', stagger: STAGGER.base, clearProps: 'transform' }
 		);
 	}
-	let Dither = $state<Component<{ waveColors?: [number, number, number][]; colorNum?: number; pixelSize?: number; waveSpeed?: number; waveAmplitude?: number; enableMouseInteraction?: boolean; disableAnimation?: boolean; clouds?: boolean }>>();
+	let Dither = $state<Component<{ waveColors?: [number, number, number][]; colorNum?: number; pixelSize?: number; waveSpeed?: number; waveAmplitude?: number; enableMouseInteraction?: boolean; disableAnimation?: boolean; clouds?: boolean; falloff?: number }>>();
 
 	// Returning learners are offered their next step instead of starting again.
 	const next = $derived(ready && courses.loaded ? learnerNextStep() : null);
 	const returning = $derived(next !== null && next.stage !== 'welcome');
 	const cta = $derived(returning && next ? { href: next.href, label: next.action } : { href: '/start', label: 'Get started' });
-
-	// A returning learner's button changes label and moves down under the resume line once progress loads; the
-	// takeover measures the button, so measure again after that render.
-	$effect(() => {
-		void cta.label;
-		void returning;
-		if (takeover) tick().then(() => ScrollTrigger.refresh());
-	});
 
 	const GAMES = [
 		{ kind: 'falling', Preview: FallingLetters, title: 'Falling letters', body: 'Letters drop from the top. Type each one before it lands.' },
@@ -141,15 +70,17 @@
 		{ kind: 'echo', Preview: EchoPreview, title: 'Echo', body: 'The letters of a word light up one at a time and fade. Type the word from memory.' }
 	] as const;
 
-	// Site colors that pass over a few letters of the journey line.
-	// Ink variants: the line sits on the band, light or dark.
-	const ACCENTS = ['var(--lime-ink)', 'var(--cyan-ink)', 'var(--orange-ink)', 'var(--violet-ink)', 'var(--amber-ink)'];
+	// The hero field in grays only: dark to light steps, blended by the dither.
+	const GRAYS: [number, number, number][] = [
+		[0.22, 0.22, 0.22],
+		[0.24, 0.24, 0.24],
+		[0.26, 0.26, 0.26]
+	];
 
-	// Phrases on the curve, each led by a star with wide gaps either side (the loop trims trailing space).
-	const GAP = '\u00a0'.repeat(4);
-	const DRIFT = ['Your hands already know the way', 'Accuracy first, speed follows', 'A few minutes, every day', 'Eyes on the words, not the keys']
-		.map((w) => `${GAP}✦${GAP}${w}`)
-		.join('');
+	// The release notes for the version this copy runs.
+	const RELEASE_URL = `https://github.com/vszlx4/sqwer/releases/tag/v${__APP_VERSION__}`;
+	// The banner under the hero: short lines of encouragement, drifting on their own.
+	const DRIFT = ['Your hands already know the way', 'Accuracy first, speed follows', 'A few minutes, every day', 'Eyes on the words, not the keys'];
 
 	// What a learner types by the end of each part: the typed run, then what is still ahead of the caret.
 	const SAMPLES: Record<(typeof PARTS)[number]['id'], [string, string]> = {
@@ -190,53 +121,45 @@
 />
 
 <div class="landing">
-	<!-- Hero: centered copy over the dither field. With motion, scrolling grows the button into the road band (takeover.ts). -->
-	<section class="hero" bind:this={hero} data-takeover={takeover || undefined} aria-labelledby="hero-title">
+	<!-- Hero: always dark, whatever the theme, filling the first screen. The slogan over a grayscale dither field, laid
+	     on three columns, with two stepped tiles at the bottom; the banner of short lines waits below the fold. -->
+	<section class="hero theme-dark" aria-labelledby="hero-title" data-hero>
 		<div class="hero-stage band">
 			<div class="hero-field">
 				{#if Dither}
-					<Dither waveColors={areaRgb()} colorNum={4} pixelSize={2} waveSpeed={0.04} waveAmplitude={0.3} clouds={false} enableMouseInteraction={false} />
+					<Dither waveColors={GRAYS} colorNum={6} pixelSize={2} waveSpeed={0.12} waveAmplitude={0.3} clouds={false} falloff={0.4} enableMouseInteraction={false} />
 				{/if}
 			</div>
+			<div class="hero-columns" aria-hidden="true"><span></span><span></span><span></span></div>
 			<div class="hero-copy" bind:this={heroCopy}>
-				<h1 id="hero-title">Stop looking down. Start typing <span class="mark">for real</span>.</h1>
-				<p class="lede">
-					Short lessons, games and a clear road from your first two keys to fluent typing. Built for complete beginners, and
-					for self-taught typists who want to do it right.
-				</p>
-				<div class="hero-action">
-					{#if returning && next}
-						<p class="resume"><Icon name="route" size={16} /> {next.title}</p>
-					{/if}
-					<!-- One button for both states: the takeover holds on to this element, so it must never be swapped. -->
-					<a class="btn btn-primary btn-lg" href={cta.href} bind:this={heroButton}>{cta.label} <Icon name="arrow" size={18} /></a>
-					<a class="link-arrow quiet" href="#road" onclick={toCourse}>See the whole course <Icon name="chevron" size={16} class="down" /></a>
-				</div>
-				<ul class="facts" aria-label="Key facts">
-					<li><Icon name="check" size={16} /> Free</li>
-					<li><Icon name="flag" size={16} /> Starts from zero</li>
-				</ul>
+				<h1 id="hero-title"><span>Speed with confidence,</span> <span>without looking down.</span></h1>
+				<p class="lede">Touch typing, from zero to fluent.</p>
+				<a class="btn-gradient hero-cta" href={cta.href}>
+					<span class="cta-text">
+						{#if returning && next}<small>{next.title}</small>{/if}
+						<span>{cta.label}</span>
+					</span>
+					<Icon name="arrow" size={18} />
+				</a>
 			</div>
-			{#if takeover}
-				<div class="hero-veil" bind:this={veil} aria-hidden="true"></div>
-				<div class="portal" bind:this={portal} aria-hidden="true">
-					<span class="portal-label btn-lg" bind:this={portalLabel}>
-						{cta.label} <Icon name="arrow" size={18} />
-					</span>
-					<span class="portal-line" bind:this={portalLine}>
-						<TextPressure text="Your journey" {pressure} accents={ACCENTS} />
-						<TextPressure text="starts here" pressure={Math.min(1, pressure * 1.15)} accents={ACCENTS.slice(2)} />
-					</span>
-				</div>
-			{/if}
+			<div class="hero-tiles">
+				<a class="tile tile-guide" href="/how-it-works">
+					<span class="tile-label">Guide</span>
+					<span class="tile-title">How squirble teaches touch typing</span>
+				</a>
+				<a class="tile tile-release" href={RELEASE_URL} rel="noopener">
+					<span class="tile-label version" translate="no">v{__APP_VERSION__}</span>
+					<span class="tile-title">What's new in squirble</span>
+				</a>
+			</div>
 		</div>
+		<Marquee class="hero-banner" items={DRIFT} />
 	</section>
 
 	<!-- The course road: one window per course part; idle windows take turns at the front. -->
 	<section id="road" class="road band on-band" data-area="learn" aria-labelledby="road-title">
 		<div class="road-stage">
 			<header class="section-head" use:stagger>
-				<p class="kicker">The course</p>
 				<h2 id="road-title">One long road, {CHAPTERS.length} chapters, {LESSONS.length} lessons.</h2>
 				<p class="road-lede">
 					Four parts, each built on the one before. Start at the beginning, or let a one-minute test find your chapter.
@@ -307,15 +230,9 @@
 		</div>
 	</section>
 
-	<!-- Between the road and the games: a curved line of encouragement, drifting on its own. -->
-	<div class="drift band on-band">
-		<CurvedLoop text={DRIFT} speed={45} curveAmount={-48} interactive={false} />
-	</div>
-
 	<!-- Games: a band with live previews. -->
 	<section class="games band on-band" data-area="games" aria-labelledby="games-title">
 		<header class="section-head" use:reveal>
-			<p class="kicker">Learn by playing</p>
 			<h2 id="games-title">Practice that feels like a game.</h2>
 			<p>Every lesson mixes short drills with games, so repetition never feels like repetition.</p>
 		</header>
@@ -334,7 +251,6 @@
 	<!-- Ranks: motivation without competition. -->
 	<section class="ranks band" data-area="competitive" aria-labelledby="ranks-title">
 		<header class="section-head center" use:reveal>
-			<p class="kicker">Ranks and streaks</p>
 			<h2 id="ranks-title">Watch yourself grow.</h2>
 			<p>Earn stars in every lesson and climb ten ranks, from Novice to Legend. Your progress is measured against yourself, never against others.</p>
 		</header>
@@ -344,7 +260,6 @@
 	<!-- For typists who already type. -->
 	<section class="split band technique" data-area="map" aria-labelledby="map-title">
 		<div class="copy" use:reveal>
-			<p class="kicker">Already type?</p>
 			<h2 id="map-title">See how your hands really type.</h2>
 			<p>
 				Self-taught typists often use their own fingering. The finger map records which finger you use for every key, and
@@ -371,13 +286,6 @@
 		/* The last band runs down to the footer: no strip of page and no second border between them. */
 		margin-bottom: calc(-1 * var(--main-bottom));
 	}
-	.kicker {
-		font-size: var(--fs-13);
-		font-weight: var(--fw-bold);
-		letter-spacing: var(--tr-wide);
-		text-transform: uppercase;
-		color: var(--ink-2);
-	}
 	h2 {
 		margin-top: var(--space-10);
 		font-size: var(--fs-display);
@@ -399,82 +307,37 @@
 	}
 
 	/* ---------- Hero ---------- */
+	/* Always dark (.theme-dark): its own background and ink, whatever the theme. */
 	.hero {
-		/* A soft wash of the page color keeps the copy readable over the field. */
-		--band: radial-gradient(ellipse 46% 52% at 50% 50%, var(--bg) 30%, color-mix(in srgb, var(--bg) 70%, transparent) 60%, transparent 100%);
-		/* Starts at the page top, under the floating header and over main's top padding. */
+		/* The hero palette (app.css) over the dark tokens. */
+		--bg: var(--hero-bg);
+		--line: var(--hero-line);
+		--ink: var(--hero-ink);
+		--ink-2: var(--hero-ink-2);
+		color: var(--ink);
+		/* Starts at the page top, under the header and over main's top padding. */
 		margin-top: calc(-1 * (var(--header-h) + var(--main-top)));
 	}
-	/* The takeover track: the stage holds still for 1.8 screens of scroll while the button grows. */
-	.hero[data-takeover] {
-		height: 280vh;
-		height: 280svh;
-	}
+	/* The whole first screen: the copy at the top, the tiles on the bottom edge. svh keeps it steady while mobile
+	   toolbars move. The columns take 72% of the window, centered, whatever the page width. */
 	.hero-stage {
+		margin-inline: calc(50% - 36vw);
 		display: grid;
-		place-items: center;
-		/* Fills the first screen; svh keeps it steady while mobile toolbars move. */
+		align-content: start;
 		min-height: 100vh;
 		min-height: 100svh;
-		padding: calc(var(--header-h) + clamp(var(--space-48), 10vh, var(--space-96))) 0 clamp(var(--space-48), 10vh, var(--space-96));
+		padding-top: calc(var(--header-h) + clamp(var(--space-48), 14vh, 160px)); /* off-scale: follows the window */
 	}
-	.hero[data-takeover] .hero-stage {
-		position: sticky;
-		top: 0;
-		height: 100vh;
-		height: 100svh;
-	}
-	/* Corners blur and fall into a vignette as the portal opens. */
-	.hero-veil {
-		position: absolute;
-		inset: 0 calc(50% - 50vw);
-		z-index: 1;
-		visibility: hidden;
-		pointer-events: none;
-		background: radial-gradient(ellipse 72% 68% at 50% 50%, transparent 38%, color-mix(in srgb, var(--band-bg) 72%, transparent) 100%);
-		-webkit-backdrop-filter: blur(14px);
-		backdrop-filter: blur(14px);
-		mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, transparent 32%, #000 92%);
-	}
-	/* The band that grows out of the button; GSAP clips it to the button first. */
-	.portal {
-		position: absolute;
-		inset: 0 calc(50% - 50vw);
-		z-index: 2;
-		display: grid;
-		place-items: center;
-		visibility: hidden;
-		pointer-events: none;
-		background: var(--band-bg);
-		color: var(--band-ink);
-	}
-	.portal-label,
-	.portal-line {
-		grid-area: 1 / 1;
-	}
-	.portal-label {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-8);
-		font-weight: var(--fw-semibold);
-		white-space: nowrap;
-	}
-	.portal-line {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		visibility: hidden;
-		line-height: var(--lh-tight);
-		letter-spacing: var(--tr-tight);
-	}
-	/* Full-bleed dither field, under the wash. */
+	/* Full-bleed dither field on the hero's own background. */
 	.hero-field {
 		position: absolute;
 		inset: 0 calc(50% - 50vw);
 		z-index: -2;
 		overflow: hidden;
-		/* Fades out at the bottom so the road band below meets no hard edge. */
-		mask-image: linear-gradient(to bottom, #000 72%, transparent);
+		background: var(--bg);
+	}
+	/* The dots fade in; the background under them is there from the first frame. */
+	.hero-field > :global(*) {
 		animation: field-in 1200ms ease-out both;
 	}
 	@keyframes field-in {
@@ -482,82 +345,134 @@
 			opacity: 0;
 		}
 	}
-	/* The field reads louder on cream than on black. */
-	:global(:root:not([data-theme='dark'])) .hero-field {
-		opacity: 0.7;
+	/* Three equal columns across the page, each edge a hairline from the top of the screen to the bottom. */
+	.hero-columns {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		pointer-events: none;
 	}
-	@media (prefers-color-scheme: dark) {
-		:global(:root:not([data-theme='light'])) .hero-field {
-			opacity: 1;
-		}
+	.hero-columns span {
+		border-left: 1.5px solid var(--line);
 	}
+	.hero-columns span:last-child {
+		border-right: 1.5px solid var(--line);
+	}
+	/* The slogan runs across all three columns; the rest sits in the first. Text starts on the first line and keeps
+	   an inset from the next; only the button fills its column. The container sizes the slogan (--fs-slogan). */
 	.hero-copy {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		text-align: center;
-		max-width: var(--w-wide);
+		--inset: var(--space-32);
+		container-type: inline-size;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		align-content: start;
 	}
-	h1 {
-		font-size: var(--fs-hero);
-		line-height: var(--lh-tight);
-		letter-spacing: var(--tr-tight);
-		max-width: 15ch;
+	.hero-copy > * {
+		grid-column: 1;
 	}
-	/* Emphasis is carried by weight alone. */
-	.mark {
+	.hero-copy > h1 {
+		grid-column: 1 / -1;
+		padding-right: var(--inset);
+		font-family: var(--font-sans);
+		font-size: var(--fs-slogan);
 		font-weight: var(--fw-bold);
+		line-height: var(--lh-tight);
+		letter-spacing: var(--tr-display);
+		text-wrap: wrap;
 	}
+	h1 span {
+		display: block;
+	}
+	/* Sizes below follow the reference's proportions of the window. */
 	.lede {
-		margin-top: var(--space-24);
-		max-width: var(--w-narrow);
-		font-size: var(--fs-18);
-		line-height: var(--lh-body);
+		margin-top: clamp(var(--space-32), 7vh, var(--space-96));
+		padding-right: var(--inset);
+		font-size: clamp(16px, 1.9vw, 30px); /* off-scale: follows the window */
+		font-weight: var(--fw-light);
+		line-height: var(--lh-base);
 		color: var(--ink-2);
 	}
-	.hero-action {
+	.hero-cta {
+		min-height: clamp(48px, 4.6vw, 76px); /* off-scale: follows the window */
+		margin-top: clamp(var(--space-32), 6vh, var(--space-64));
+		padding-inline: clamp(16px, 1.6vw, 32px); /* off-scale: follows the window */
+		font-size: clamp(15px, 1.25vw, 20px); /* off-scale: follows the window */
+	}
+	/* A returning learner's progress line rides in the button, above the action. */
+	.cta-text {
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		gap: var(--space-16);
-		margin-top: var(--space-32);
+		gap: var(--space-2);
 	}
-	.resume {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-6);
-		font-size: var(--fs-15);
-		font-weight: var(--fw-semibold);
-		color: var(--ink-2);
+	.cta-text small {
+		font-size: var(--fs-13);
+		font-weight: var(--fw-regular);
+		opacity: 0.8;
 	}
-	.quiet {
-		font-size: var(--fs-15);
-		color: var(--ink-2);
+	/* Two tiles stepped down the last two columns, resting near the bottom edge beside the copy: the release in the
+	   third, the guide below it in the second. */
+	.hero-tiles {
+		position: absolute;
+		inset-inline: 0;
+		bottom: clamp(var(--space-32), 7vh, var(--space-96));
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		/* The grid spans the empty first column over the button; only the tiles take the pointer. */
+		pointer-events: none;
 	}
-	.quiet:hover {
-		color: var(--ink);
-	}
-	.quiet :global(.down) {
-		transform: rotate(90deg);
-	}
-	.quiet:hover :global(.down) {
-		transform: rotate(90deg) translateX(3px);
-	}
-	.facts {
+	.tile {
+		pointer-events: auto;
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-8) var(--space-20);
-		justify-content: center;
-		margin-top: var(--space-32);
-		padding-top: var(--space-20);
-		border-top: 1px solid var(--line);
-		font-size: var(--fs-14);
-		color: var(--ink-2);
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--space-24);
+		min-height: clamp(96px, 12.5vh, 170px); /* off-scale: follows the window */
+		padding: clamp(16px, 1.6vw, 32px); /* off-scale: follows the window */
+		background: linear-gradient(135deg, var(--hero-tile), var(--hero-tile-2));
+		color: var(--ink);
+		text-decoration: none;
+		transition: filter var(--dur-fast) var(--ease-out);
 	}
-	.facts li {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-8);
+	.tile:hover {
+		filter: brightness(1.12);
+	}
+	.tile:focus-visible {
+		outline: 2px solid var(--ink);
+		outline-offset: -2px;
+	}
+	.tile-release {
+		grid-area: 1 / 3;
+	}
+	.tile-guide {
+		grid-area: 2 / 2;
+	}
+	.tile-label {
+		font-family: var(--font-mono);
+		font-size: var(--fs-12);
+		letter-spacing: var(--tr-wide);
+		text-transform: uppercase;
+		color: var(--hero-ink-3);
+	}
+	.tile-label.version {
+		text-transform: none;
+		color: var(--violet);
+	}
+	.tile-title {
+		font-size: clamp(16px, 1.25vw, 22px); /* off-scale: follows the window */
+		font-weight: var(--fw-semibold);
+		line-height: var(--lh-base);
+	}
+	/* The banner: a darker full-width strip right under the first screen. */
+	.hero :global(.hero-banner) {
+		position: relative;
+		margin-inline: calc(50% - 50vw);
+		padding-block: var(--space-32);
+		background: var(--hero-strip);
+		font-size: var(--fs-20);
+		font-weight: var(--fw-semibold);
+		color: var(--hero-ink-3);
 	}
 	/* Held until enterHero runs; shown anyway after 2s if scripts never do. */
 	@media (prefers-reduced-motion: no-preference) {
@@ -587,18 +502,8 @@
 			var(--band-bg) 28svh
 		);
 	}
-	.road .kicker {
-		color: var(--accent-ink);
-	}
 	.road .link-arrow {
 		color: var(--band-ink);
-	}
-	/* After the takeover the page is already the band: the road starts solid, without the fade from the hero. */
-	.landing:has(.hero[data-takeover]) .road {
-		padding-top: clamp(var(--space-64), 9vw, var(--space-96));
-	}
-	.landing:has(.hero[data-takeover]) .road::before {
-		background: var(--band-bg);
 	}
 	.road-stage {
 		display: grid;
@@ -831,19 +736,6 @@
 
 	/* ---------- Drift ---------- */
 	/* Clear air above and below the curve, so the road and the games each get their own room. */
-	.drift {
-		--band: var(--band-bg);
-		padding: clamp(140px, 18vw, 280px) 0 clamp(120px, 15vw, 240px); /* off-scale: air around the curve */
-		color: var(--band-ink);
-	}
-	.drift :global(.curved) {
-		width: 100vw;
-		margin-inline: calc(50% - 50vw);
-		font-family: var(--font-serif);
-		font-size: var(--fs-32);
-		letter-spacing: normal;
-		color: var(--band-ink-2);
-	}
 
 	/* ---------- Games ---------- */
 	.games {
@@ -854,9 +746,6 @@
 		background:
 			radial-gradient(circle at 1px 1px, var(--band-dot) 1px, transparent 0) 0 0 / 24px 24px,
 			var(--band-bg);
-	}
-	.games .kicker {
-		color: var(--accent-ink);
 	}
 	.games .section-head > p:last-child {
 		color: var(--band-ink-2);
@@ -920,7 +809,7 @@
 		flex-direction: column;
 		gap: var(--space-16);
 	}
-	.copy > p:not(.kicker) {
+	.copy > p {
 		font-size: var(--fs-18);
 		line-height: var(--lh-body);
 		color: var(--ink-2);
@@ -957,8 +846,34 @@
 		}
 	}
 	@media (max-width: 900px) {
-		.hero {
-			--band: radial-gradient(ellipse 95% 48% at 50% 50%, var(--bg) 40%, color-mix(in srgb, var(--bg) 70%, transparent) 70%, transparent 100%);
+		/* One column on narrow screens: the inner edges go, the outer ones stay. */
+		.hero-columns {
+			grid-template-columns: 1fr;
+		}
+		.hero-columns span:not(:first-child) {
+			display: none;
+		}
+		.hero-columns span:first-child {
+			border-right: 1.5px solid var(--line);
+		}
+		.hero-copy > * {
+			grid-column: 1 / -1;
+		}
+		.hero-copy {
+			--inset: var(--space-20);
+		}
+		.hero-tiles {
+			position: static;
+			grid-template-columns: 1fr;
+			gap: var(--space-8);
+			margin-top: var(--space-48);
+		}
+		.hero-stage {
+			margin-inline: 0;
+		}
+		.tile-release,
+		.tile-guide {
+			grid-area: auto;
 		}
 		.split {
 			grid-template-columns: 1fr;
@@ -1020,16 +935,8 @@
 		}
 	}
 	@media (max-width: 560px) {
-		/* The curve scales with the screen; on phones its type needs more viewBox units to stay readable. */
-		.drift :global(.curved) {
-			font-size: 64px; /* off-scale: SVG viewBox units */
-		}
 		.game-grid {
 			grid-template-columns: 1fr;
-		}
-		.hero-action,
-		.hero-action :global(.btn) {
-			width: 100%;
 		}
 	}
 </style>

@@ -57,7 +57,8 @@ test('in the typing test, typing reaches the test after a click anywhere', async
 	await page.goto('/practice/test/timed');
 	const input = page.getByTestId('typing-input');
 	await expect(input).toBeFocused();
-	await page.locator('main').click({ position: { x: 5, y: 5 } });
+	// An empty spot of the page, below the header that spans the full width over main's top.
+	await page.locator('main').click({ position: { x: 5, y: 120 } });
 	await expect(input).toBeFocused();
 	const first = (await page.locator('[data-word]').first().textContent())!;
 	const before = await scrollY(page);

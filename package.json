@@ -13,7 +13,7 @@
 	},
 	"scripts": {
 		"preinstall": "node scripts/check-node.mjs",
-		"postinstall": "node scripts/font-fallback.mjs && npm run voice -w web --silent -- sync --check",
+		"postinstall": "npm run voice -w web --silent -- sync --check",
 		"dev": "npm run dev -w web",
 		"build": "npm run build -w web",
 		"preview": "npm run preview -w web",

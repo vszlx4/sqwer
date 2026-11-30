@@ -21,7 +21,8 @@ Clause License, the licensors of this Program grant you additional permission to
 
 Third-party material:
 
-- Roboto Flex (scripts/fonts/), licensed under the SIL Open Font License 1.1. See scripts/fonts/RobotoFlex-LICENSE.txt.
+- GitLab Sans (@gitlab/fonts), Atkinson Hyperlegible Next and Geist Mono (Fontsource) are npm dependencies under the
+  SIL Open Font License 1.1. They are not included in this repository.
 - Svelte Bits components (apps/web/src/lib/bits/), licensed under MIT + Commons Clause and not covered by the GPL.
   See THIRD_PARTY_NOTICES.
 - GSAP is an npm dependency under the GSAP Standard "No Charge" License (https://gsap.com/standard-license). It is not
