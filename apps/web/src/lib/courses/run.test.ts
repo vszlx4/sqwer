@@ -56,9 +56,9 @@ describe('lesson runs', () => {
 		expect(loadRun('l001', 2)).toEqual([null, null]);
 		saveRun('l001', [ok, null]);
 		expect(loadRun('l001', 3)).toEqual([null, null, null]);
-		localStorage.setItem('sqwer:lesson-runs', '{"l001":[{"x":1},null]}');
+		localStorage.setItem('squirble:lesson-runs', '{"l001":[{"x":1},null]}');
 		expect(loadRun('l001', 2)).toEqual([null, null]);
-		localStorage.setItem('sqwer:lesson-runs', 'not json');
+		localStorage.setItem('squirble:lesson-runs', 'not json');
 		expect(loadRun('l001', 2)).toEqual([null, null]);
 	});
 
@@ -82,6 +82,6 @@ describe('lesson runs', () => {
 		expect(loadRun('l001', 2)).toEqual([null, null]);
 		expect(loadRun('l002', 2)).toEqual([ok, null]);
 		clearRuns();
-		expect(localStorage.getItem('sqwer:lesson-runs')).toBeNull();
+		expect(localStorage.getItem('squirble:lesson-runs')).toBeNull();
 	});
 });

@@ -78,9 +78,9 @@
 	function detail(v: VoiceStatus): string {
 		switch (v.phase) {
 			case 'skip':
-				return 'SQWER_VOICE=skip is set, so Standard is used and nothing is made.';
+				return 'SQUIRBLE_VOICE=skip is set, so Standard is used and nothing is made.';
 			case 'held':
-				return 'SQWER_VOICE=pause is set, so no clips are made until it is removed.';
+				return 'SQUIRBLE_VOICE=pause is set, so no clips are made until it is removed.';
 			case 'downloading':
 				return v.downloading ? `Downloading the model: ${percent(v.downloading.received, v.downloading.total)}% of ${formatBytes(v.downloading.total)}.` : 'Downloading the model.';
 			case 'making': {

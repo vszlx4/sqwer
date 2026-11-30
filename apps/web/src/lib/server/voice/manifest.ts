@@ -6,8 +6,8 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { COURSE_WORDS, EXAM_WORDS, WORD_LISTS, parseWordList, type WordListId } from '@sqwer/content';
-import { WORD_TIERS } from '@sqwer/content/sets';
+import { COURSE_WORDS, EXAM_WORDS, WORD_LISTS, parseWordList, type WordListId } from '@squirble/content';
+import { WORD_TIERS } from '@squirble/content/sets';
 import { isSpeakable } from '#lib/voice/clip.ts';
 
 export interface VoiceSet {

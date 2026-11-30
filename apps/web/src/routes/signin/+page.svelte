@@ -12,7 +12,7 @@
 	const errors = $derived((form?.errors ?? {}) as Record<string, string | undefined>);
 </script>
 
-<Seo title="Sign in" description="Sign in to your sqwer account." />
+<Seo title="Sign in" description="Sign in to your squirble account." />
 
 <AuthShell title="Sign in" lede="Pick up where you left off: your lessons, results and finger map are waiting." mode="signin">
 	{#if data.notice}<p class="form-alert success" role="status">{data.notice}</p>{/if}
@@ -40,7 +40,7 @@
 	</form>
 
 	{#snippet footer()}
-		New to sqwer? <a href="/signup">Create a free account</a>
+		New to squirble? <a href="/signup">Create a free account</a>
 	{/snippet}
 </AuthShell>
 

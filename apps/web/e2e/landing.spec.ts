@@ -50,7 +50,7 @@ test.describe("reduced motion", () => {
   for (const theme of ["light", "dark"]) {
     test(`axe finds nothing in the ${theme} theme`, async ({ page }) => {
       await page.addInitScript(
-        (t) => localStorage.setItem("sqwer:theme", t),
+        (t) => localStorage.setItem("squirble:theme", t),
         theme,
       );
       await page.goto("/");

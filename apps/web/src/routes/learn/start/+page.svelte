@@ -22,7 +22,7 @@
 	}
 </script>
 
-<Seo title="Choose where to start" description="Start the sqwer course from the beginning, choose a chapter that suits you, or let a placement test decide." />
+<Seo title="Choose where to start" description="Start the squirble course from the beginning, choose a chapter that suits you, or let a placement test decide." />
 
 <Breadcrumbs items={[{ href: '/learn', label: 'Learning path' }, { href: '/learn/start', label: 'Choose where to start' }]} />
 

@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 const LEVELS = ['info', 'low', 'moderate', 'high', 'critical'];
 const FAIL_AT = LEVELS.indexOf('moderate');
 
-/** Advisory id → why it can't reach sqwer, and the day to look again. */
+/** Advisory id → why it can't reach squirble, and the day to look again. */
 const ACCEPTED = {
 	'GHSA-fc5q-39xc-vjpf': {
 		why: 'picomatch ReDoS: only the build tools (Vite, tinyglobby, fdir) match globs, from patterns in this repository; the built server never loads it. No fixed release yet.',

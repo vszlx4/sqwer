@@ -3,7 +3,7 @@
  * left out or one added.
  */
 
-import { qwertyAnsi, type KeyboardLayout } from '@sqwer/layouts';
+import { qwertyAnsi, type KeyboardLayout } from '@squirble/layouts';
 import type { Letter } from './compare.ts';
 
 export type Slip = 'neighbor' | 'swap' | 'double' | 'missing' | 'extra' | 'changed';

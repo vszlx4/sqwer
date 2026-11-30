@@ -3,7 +3,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { sql } from 'drizzle-orm';
 import type { PgDatabase, PgQueryResultHKT } from 'drizzle-orm/pg-core';
 import { DATA_DIR } from '../config.ts';
-import { appRoleName, canManageSchema, ensureAppRole, type Query } from './roles.ts';
+import { appRoleName, canManageSchema, ensureAppRole, migrationsTable, renameLegacy, resolveAppRole, type Query } from './roles.ts';
 import * as schema from './schema.ts';
 
 export type Database = PgDatabase<PgQueryResultHKT, typeof schema>;
@@ -51,7 +51,7 @@ function tls(url: string): false | { ca?: string; rejectUnauthorized: true } {
 type Rows = { rows: Record<string, unknown>[] };
 
 /**
- * Connects and serves every request as the restricted role (DATABASE_APP_ROLE, default `sqwer_app`, roles.ts):
+ * Connects and serves every request as the restricted role (DATABASE_APP_ROLE, default `squirble_app`, roles.ts):
  * 1. Migrations run on a short-lived owner connection (MIGRATION_DATABASE_URL, or DATABASE_URL when it is
  *    the owner); the role is created and granted row access.
  * 2. Requests use DATABASE_URL, switching to the role per connection when it is the owner.
@@ -59,7 +59,7 @@ type Rows = { rows: Record<string, unknown>[] };
  */
 async function connect(): Promise<Database> {
 	const url = process.env.DATABASE_URL?.trim();
-	const role = appRoleName();
+	let role = appRoleName();
 	const manual = process.env.DATABASE_MIGRATIONS === 'manual';
 	if (url) {
 		const { default: pg } = await import('pg');
@@ -67,12 +67,16 @@ async function connect(): Promise<Database> {
 
 		// 1. Migrations and the role, with the owner credentials.
 		const ownerUrl = process.env.MIGRATION_DATABASE_URL?.trim() || url;
-		const owner = new pg.Client({ connectionString: ownerUrl, ssl: tls(ownerUrl), application_name: 'sqwer-migrate', connectionTimeoutMillis: 10_000 });
+		const owner = new pg.Client({ connectionString: ownerUrl, ssl: tls(ownerUrl), application_name: 'squirble-migrate', connectionTimeoutMillis: 10_000 });
 		await owner.connect();
 		try {
-			await migrate(drizzle(owner, { schema }) as unknown as Database);
 			const query: Query = async (text, params = []) => ((await owner.query(text, params)) as Rows).rows;
-			if (role && !manual && (await canManageSchema(query))) await ensureAppRole(query, role);
+			const manage = !manual && (await canManageSchema(query));
+			// Names an older copy made before the rename to squirble.
+			if (manage) await renameLegacy(query);
+			await migrate(drizzle(owner, { schema }) as unknown as Database);
+			if (role) role = await resolveAppRole(query, role);
+			if (role && manage) await ensureAppRole(query, role);
 		} finally {
 			await owner.end().catch(() => {});
 		}
@@ -98,6 +102,8 @@ async function connect(): Promise<Database> {
 	mkdirSync(dir, { recursive: true });
 	const pglite = new PGlite(dir);
 	const d = drizzle(pglite, { schema }) as unknown as Database;
+	// The embedded database is the app's own: rename what an older copy made before the rename to squirble.
+	await renameLegacy(async (text, params = []) => (await pglite.query<Record<string, unknown>>(text, params)).rows);
 	await migrate(d);
 	if (role) {
 		await ensureAppRole(async (text, params = []) => (await pglite.query<Record<string, unknown>>(text, params)).rows, role);
@@ -119,7 +125,7 @@ async function connectPool(
 		connectionString: url,
 		max: Number(process.env.DATABASE_POOL_SIZE ?? 5),
 		ssl: tls(url),
-		application_name: 'sqwer',
+		application_name: 'squirble',
 		// Ends slow queries, connects and idle transactions so the small pool can't be starved.
 		connectionTimeoutMillis: 10_000,
 		statement_timeout: Number(process.env.DATABASE_STATEMENT_TIMEOUT_MS ?? 15_000),
@@ -150,10 +156,11 @@ async function assertRole(query: (text: string) => Promise<Record<string, unknow
  */
 export async function migrate(db: Database) {
 	const rows = (r: unknown) => (r as { rows: Record<string, unknown>[] }).rows;
-	const [exists] = rows(await db.execute(sql`SELECT to_regclass('public.sqwer_migrations') IS NOT NULL AS present`));
+	// An older copy's record is read as is when it could not be renamed (renameLegacy needs the owner).
+	const record = await migrationsTable(async (text) => rows(await db.execute(sql.raw(text))));
 	const done = new Set<string>();
-	if (exists?.present) {
-		for (const r of rows(await db.execute(sql`SELECT name FROM sqwer_migrations`))) done.add(String(r.name));
+	if (record.present) {
+		for (const r of rows(await db.execute(sql.raw(`SELECT name FROM ${record.name}`)))) done.add(String(r.name));
 	}
 	const pending = Object.keys(MIGRATIONS)
 		.sort()
@@ -165,11 +172,9 @@ export async function migrate(db: Database) {
 				'Run `npm run db:migrate -w web` with the owner role (MIGRATION_DATABASE_URL), then restart.'
 		);
 	}
-	if (!exists?.present) {
-		await db.execute(
-			sql`CREATE TABLE IF NOT EXISTS sqwer_migrations (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`
-		);
-		await db.execute(sql`ALTER TABLE sqwer_migrations ENABLE ROW LEVEL SECURITY`);
+	if (!record.present) {
+		await db.execute(sql.raw(`CREATE TABLE IF NOT EXISTS ${record.name} (name text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())`));
+		await db.execute(sql.raw(`ALTER TABLE ${record.name} ENABLE ROW LEVEL SECURITY`));
 	}
 
 	for (const file of pending) {
@@ -179,7 +184,7 @@ export async function migrate(db: Database) {
 			.filter(Boolean);
 		await db.transaction(async (tx) => {
 			for (const statement of statements) await tx.execute(sql.raw(statement));
-			await tx.execute(sql`INSERT INTO sqwer_migrations (name) VALUES (${name})`);
+			await tx.execute(sql`INSERT INTO ${sql.raw(record.name)} (name) VALUES (${name})`);
 		});
 	}
 }

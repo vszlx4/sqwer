@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { solveCaptcha } from './human.ts';
 
-// The e2e server runs with SQWER_VOICE=pause: settings change, nothing is downloaded or made.
+// The e2e server runs with SQUIRBLE_VOICE=pause: settings change, nothing is downloaded or made.
 test.describe.configure({ mode: 'serial' });
 
 const ORIGIN = 'http://localhost:4321';
@@ -89,7 +89,7 @@ test('the Sound and voice page: the choice, one status, the run settings and the
 	await expect(enhanced).toBeChecked();
 	expect(settings()).toMatchObject({ voice: 'supertonic', paused: false, mode: 'low', battery: false });
 	await expect(page.locator('.hero')).toContainText('words ready');
-	await expect(page.locator('.hero .detail')).toContainText('SQWER_VOICE=pause');
+	await expect(page.locator('.hero .detail')).toContainText('SQUIRBLE_VOICE=pause');
 
 	await page.getByRole('button', { name: 'Pause' }).click();
 	await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible();

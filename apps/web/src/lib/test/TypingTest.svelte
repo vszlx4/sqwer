@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { claimTyping } from '#lib/ui/typing-focus.ts';
 	import { onDestroy, onMount, untrack } from 'svelte';
-	import { computeStats, liveWpm, TypingSession, type TestMode } from '@sqwer/engine';
-	import { EXAM_WORDS, WordGenerator, wordListById, type WordListId } from '@sqwer/content';
-	import { qwertyAnsi } from '@sqwer/layouts';
+	import { computeStats, liveWpm, TypingSession, type TestMode } from '@squirble/engine';
+	import { EXAM_WORDS, WordGenerator, wordListById, type WordListId } from '@squirble/content';
+	import { qwertyAnsi } from '@squirble/layouts';
 	import { fingerMap } from '#lib/fingermap/store.svelte.ts';
 	import type { Exam } from '#lib/exams.ts';
 	import { toDetail } from '#lib/results/detail.ts';

@@ -3,7 +3,7 @@ import type { ResultRecord } from '#lib/results/types.ts';
 import { emptyUsage, type ExamUsage, type Usage } from './types.ts';
 
 const KEY = 'usage';
-const DEVICE_KEY = 'sqwer:device';
+const DEVICE_KEY = 'squirble:device';
 const MAX_WORDS = 4000;
 
 const dayKey = (t: number) => {

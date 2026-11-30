@@ -1,6 +1,6 @@
-import type { TypingSession } from '@sqwer/engine';
-import { predictFinger, type FingerProfile } from '@sqwer/fingermap';
-import { FINGERS, kindOf, pressesFor, type Finger, type FingerKind, type KeyboardLayout } from '@sqwer/layouts';
+import type { TypingSession } from '@squirble/engine';
+import { predictFinger, type FingerProfile } from '@squirble/fingermap';
+import { FINGERS, kindOf, pressesFor, type Finger, type FingerKind, type KeyboardLayout } from '@squirble/layouts';
 import type { FingerScore } from './results/types.ts';
 
 export interface Stage {

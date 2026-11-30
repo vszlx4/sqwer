@@ -5,7 +5,7 @@ const values = <T extends readonly { value: string }[]>(list: T) =>
 	list.map((o) => o.value) as unknown as [T[number]['value'], ...T[number]['value'][]];
 
 export const RESERVED_USERNAMES = new Set([
-	'admin', 'administrator', 'root', 'support', 'help', 'sqwer', 'account', 'settings', 'signin', 'signup',
+	'admin', 'administrator', 'root', 'support', 'help', 'squirble', 'account', 'settings', 'signin', 'signup',
 	'login', 'logout', 'api', 'about', 'privacy', 'terms', 'cookies', 'faq', 'test', 'map', 'u', 'system', 'null'
 ]);
 
@@ -29,7 +29,7 @@ const COMMON_PASSWORDS = new Set([
 	'iloveyou12', 'iloveyou123', 'letmein123', 'welcome123', 'welcome1234', 'admin12345', 'administrator', 'changeme123',
 	'trustno1234', 'football123', 'baseball123', 'princess123', 'sunshine123', 'superman123', 'starwars123', 'monkey12345',
 	'dragon12345', 'abcdefghij', 'abcdefghijk', 'abcd123456', 'abc1234567', 'a1b2c3d4e5', 'aaaaaaaaaa', 'qwerty123456',
-	'sqwer12345', 'sqwerpassword', 'keyboard123', 'typing12345'
+	'squirble12345', 'squirblepassword', 'keyboard123', 'typing12345'
 ]);
 const RUNS = ['01234567890', 'abcdefghijklmnopqrstuvwxyz', 'qwertyuiopasdfghjklzxcvbnm'];
 
@@ -152,7 +152,7 @@ export function safeRedirect(target: string | null, fallback: string): string {
 	if (!target || target.length > 2000 || !target.startsWith('/')) return fallback;
 	// eslint-disable-next-line no-control-regex
 	if (/[\u0000-\u001F\u007F\\]/.test(target)) return fallback;
-	const base = 'https://sqwer.invalid';
+	const base = 'https://squirble.invalid';
 	let resolved: URL;
 	try {
 		resolved = new URL(target, base);

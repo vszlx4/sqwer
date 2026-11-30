@@ -28,10 +28,10 @@ export function configurationProblems(rawEnv: NodeJS.ProcessEnv = process.env, s
 	}
 	for (const name of SECRETS) {
 		const value = env[name];
-		if (!value) problems.push(`${name} is not set: a generated value in SQWER_DATA_DIR is used, which is lost if that folder is not persistent.`);
+		if (!value) problems.push(`${name} is not set: a generated value in SQUIRBLE_DATA_DIR is used, which is lost if that folder is not persistent.`);
 		else if (value.length < 32) problems.push(`${name} is shorter than 32 characters.`);
 	}
-	if (!env.DATABASE_URL) problems.push('DATABASE_URL is not set: accounts are stored in the embedded database in SQWER_DATA_DIR.');
+	if (!env.DATABASE_URL) problems.push('DATABASE_URL is not set: accounts are stored in the embedded database in SQUIRBLE_DATA_DIR.');
 	if (!!env.TURNSTILE_SITE_KEY !== !!env.TURNSTILE_SECRET_KEY) {
 		problems.push('Only one of TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY is set: Turnstile stays off.');
 	}

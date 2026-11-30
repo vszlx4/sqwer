@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { qwertyAnsi, type Finger } from '@sqwer/layouts';
+	import { qwertyAnsi, type Finger } from '@squirble/layouts';
 	import Keyboard from '#lib/keyboard/Keyboard.svelte';
 	import type { ZoneInfo } from '#lib/keyboard/types.ts';
 

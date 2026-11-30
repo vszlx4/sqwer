@@ -114,11 +114,11 @@ test('a visitor without an account leaves no usage statistics or device identifi
 	await expect(page.getByTestId('result-wpm')).toBeVisible();
 	await page.waitForTimeout(500);
 
-	expect(await page.evaluate(() => localStorage.getItem('sqwer:device'))).toBeNull();
+	expect(await page.evaluate(() => localStorage.getItem('squirble:device'))).toBeNull();
 	const usage = await page.evaluate(
 		() =>
 			new Promise((resolve) => {
-				const open = indexedDB.open('sqwer', 1);
+				const open = indexedDB.open('squirble', 1);
 				open.onsuccess = () => {
 					const req = open.result.transaction('kv').objectStore('kv').get('usage');
 					req.onsuccess = () => resolve(req.result ?? null);

@@ -10,8 +10,8 @@
 		ProfileFileError,
 		serializeProfile,
 		type FingerObservation
-	} from '@sqwer/fingermap';
-	import { FINGERS, fingerLabel, handOf, kindOf, qwertyAnsi, type Finger } from '@sqwer/layouts';
+	} from '@squirble/fingermap';
+	import { FINGERS, fingerLabel, handOf, kindOf, qwertyAnsi, type Finger } from '@squirble/layouts';
 	import Keyboard from '#lib/keyboard/Keyboard.svelte';
 	import type { ZoneInfo } from '#lib/keyboard/types.ts';
 	import Dialog from '#lib/ui/Dialog.svelte';
@@ -137,7 +137,7 @@
 		<div>
 			<h1>Your finger map</h1>
 			<p class="lede">
-				Every typist has individual habits. Indicate which finger presses each key, and sqwer will record your
+				Every typist has individual habits. Indicate which finger presses each key, and squirble will record your
 				technique, including habits that depend on the neighboring keys.
 			</p>
 		</div>

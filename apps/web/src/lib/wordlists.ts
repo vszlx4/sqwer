@@ -1,4 +1,4 @@
-import { EXAM_WORDS, parseWordList, type WordListId } from '@sqwer/content';
+import { EXAM_WORDS, parseWordList, type WordListId } from '@squirble/content';
 
 // List files are hashed assets, fetched on first use (vite.config.ts keeps them out of inlining for the CSP).
 const files = import.meta.glob<string>('../../../../packages/content/lists/*.txt', { import: 'default' });

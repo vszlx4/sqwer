@@ -5,7 +5,7 @@
  * never in one round and are kept MINUTES apart. A small pool relaxes the rules in order, so a round always fills.
  */
 
-import { editDistance, soundsAlike, type HeardData } from '@sqwer/content';
+import { editDistance, soundsAlike, type HeardData } from '@squirble/content';
 import { isSpeakable } from '#lib/voice/clip.ts';
 import { MINUTE, type WordMemory } from './memory.ts';
 

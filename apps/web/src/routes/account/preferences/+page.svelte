@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { LIST_LEVELS, WORD_LISTS, isWordListId } from '@sqwer/content';
+	import { LIST_LEVELS, WORD_LISTS, isWordListId } from '@squirble/content';
 	import PageHead from '#lib/account/PageHead.svelte';
 	import SettingRow from '#lib/account/SettingRow.svelte';
 	import SettingsSection from '#lib/account/SettingsSection.svelte';

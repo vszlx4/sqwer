@@ -54,7 +54,7 @@
 
 <Seo
 	title="Learning path"
-	description={`The sqwer typing course: ${LESSONS.length} lessons in ${CHAPTERS.length} chapters, from your first two keys to fluent typing, with games and ranks.`}
+	description={`The squirble typing course: ${LESSONS.length} lessons in ${CHAPTERS.length} chapters, from your first two keys to fluent typing, with games and ranks.`}
 />
 
 <div class="learn">

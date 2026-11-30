@@ -1,8 +1,8 @@
-# sqwer
+# squirble
 
 A typing tutor and speed test that learns **which finger you actually use for each key**.
 
-Most typing sites only count your speed and mistakes. sqwer also watches how you type, builds a map of the finger you
+Most typing sites only count your speed and mistakes. squirble also watches how you type, builds a map of the finger you
 use for every key, and points you to the habits worth fixing. The course, the practice tests and the competitive
 tiers all use that map.
 
@@ -23,7 +23,7 @@ tiers all use that map.
 | --- | --- |
 | Site (`apps/web`) | SvelteKit, TypeScript, Node.js 24 |
 | Database | PostgreSQL 15+ with Drizzle ORM; an embedded PostgreSQL (PGlite) when none is configured |
-| Bot protection | sqwer's own proof-of-work check, with optional Cloudflare Turnstile |
+| Bot protection | squirble's own proof-of-work check, with optional Cloudflare Turnstile |
 | Shared logic (`packages/*`) | Framework-free TypeScript, tested with Vitest |
 
 ## Getting started
@@ -35,7 +35,7 @@ stops on older versions; check with `node -v` and update from [nodejs.org](https
 
 ```sh
 git clone https://github.com/vszlx4/sqwer.git
-cd sqwer
+cd squirble
 npm install
 npm run dev            # http://localhost:5173
 ```
@@ -79,7 +79,7 @@ npm run voice -- limit 5                  # most disk the clips may take, in GB 
 npm run voice:sync                        # make the chosen sets now, as in active mode
 ```
 
-`SQWER_VOICE=skip` keeps the Standard voice and never makes clips ahead of time (CI uses it); `SQWER_VOICE=pause`
+`SQUIRBLE_VOICE=skip` keeps the Standard voice and never makes clips ahead of time (CI uses it); `SQUIRBLE_VOICE=pause`
 starts the generator paused.
 
 ## Scripts
@@ -119,6 +119,6 @@ public issue.
 
 The source code is released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only).
 
-The licence covers the code only. The **sqwer name and logo**, the production fonts, the illustrations, and the course
+The licence covers the code only. The **squirble name and logo**, the production fonts, the illustrations, and the course
 and word-list content are not covered by it; see [NOTICE](NOTICE). You may not use them to present another site as
-sqwer.
+squirble.

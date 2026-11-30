@@ -1,9 +1,12 @@
 import { randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { adoptLegacyEnv } from './legacy.ts';
 
-/* Settings from `.env` next to the app; environment wins. SQWER_ENV_FILE=none skips it (tests). */
-if (process.env.SQWER_ENV_FILE !== 'none') {
+/* Settings from `.env` next to the app; environment wins. SQUIRBLE_ENV_FILE=none skips it (tests). Settings named
+   before the rename to squirble are adopted from the shell and from the file (legacy.ts). */
+adoptLegacyEnv();
+if (process.env.SQUIRBLE_ENV_FILE !== 'none') {
 	for (const file of [path.resolve('.env'), path.resolve('apps/web/.env')]) {
 		if (!existsSync(file)) continue;
 		const before = { ...process.env };
@@ -14,10 +17,11 @@ if (process.env.SQWER_ENV_FILE !== 'none') {
 		if (ca && !path.isAbsolute(ca)) process.env.DATABASE_CA_FILE = path.join(path.dirname(file), ca);
 		break;
 	}
+	adoptLegacyEnv();
 }
 
 /** Where local data (embedded database, generated secrets) lives. Never committed. */
-export const DATA_DIR = path.resolve(process.env.SQWER_DATA_DIR ?? '.data');
+export const DATA_DIR = path.resolve(process.env.SQUIRBLE_DATA_DIR ?? '.data');
 
 /** Public origin, used for canonical URLs, the sitemap and social previews. */
 export const SITE_URL = (process.env.PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');

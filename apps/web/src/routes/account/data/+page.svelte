@@ -48,9 +48,9 @@
 	};
 </script>
 
-<Seo title="Your data" description="Export or delete your sqwer account data." noindex />
+<Seo title="Your data" description="Export or delete your squirble account data." noindex />
 
-<PageHead title="Your data" line="What sqwer keeps for your account. Download it, clear part of it or delete it all." />
+<PageHead title="Your data" line="What squirble keeps for your account. Download it, clear part of it or delete it all." />
 
 <div class="panels">
 	<SettingsSection title="Download" flush>

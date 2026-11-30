@@ -66,7 +66,7 @@ test('signs out and signs back in', async ({ page }) => {
 	// Signing out asks for confirmation; cancelling keeps the session.
 	await page.getByRole('button', { name: /Account menu/ }).click();
 	await page.getByRole('button', { name: 'Sign out' }).click();
-	const dialog = page.getByRole('alertdialog', { name: 'Sign out of sqwer?' });
+	const dialog = page.getByRole('alertdialog', { name: 'Sign out of squirble?' });
 	await expect(dialog).toBeVisible();
 	await expect(dialog.getByRole('button', { name: 'Stay signed in' })).toBeFocused();
 	await dialog.getByRole('button', { name: 'Stay signed in' }).click();
@@ -211,7 +211,7 @@ test('privacy switches save at once and each page saves only its own fields', as
 	await page.getByRole('radio', { name: 'Dark' }).check({ force: true });
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 	await page.getByRole('switch', { name: 'Live speed' }).uncheck();
-	expect(await page.evaluate(() => JSON.parse(localStorage.getItem('sqwer:settings')!).liveWpm)).toBe(false);
+	expect(await page.evaluate(() => JSON.parse(localStorage.getItem('squirble:settings')!).liveWpm)).toBe(false);
 	await page.getByRole('button', { name: 'Reset to defaults' }).click();
 	await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 	await expect(page.getByRole('switch', { name: 'Live speed' })).toBeChecked();
@@ -331,7 +331,7 @@ test('clears only the learning path and keeps every other kind of data', async (
 
 	await page.goto('/account/data');
 	// Listen and type word memory and clip ratings live on this device only, and go with the learning path.
-	const DEVICE_KEYS = ['sqwer:word-memory', 'sqwer:clip-ratings'];
+	const DEVICE_KEYS = ['squirble:word-memory', 'squirble:clip-ratings'];
 	await page.evaluate(([memory, ratings]) => {
 		localStorage.setItem(memory!, JSON.stringify({ cat: { seen: 1, due: 2, right: 1, misses: 0, last: 'exact' } }));
 		localStorage.setItem(ratings!, JSON.stringify({ cat: 2 }));

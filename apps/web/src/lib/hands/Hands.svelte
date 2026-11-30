@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FINGERS, fingerLabel, handOf, kindOf, type Finger } from '@sqwer/layouts';
+	import { FINGERS, fingerLabel, handOf, kindOf, type Finger } from '@squirble/layouts';
 	import { FINGER_SHAPES, OUTLINES, SHADING, SHADING_COLOURS, SHADING_STOPS, TIPS, VIEW } from './geometry.ts';
 
 	export interface LegendItem {

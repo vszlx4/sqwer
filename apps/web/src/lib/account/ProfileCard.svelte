@@ -68,7 +68,7 @@
 	.compact .banner {
 		height: 76px;
 	}
-	/* A faint key grid over every banner, so even plain colours feel made for sqwer. */
+	/* A faint key grid over every banner, so even plain colours feel made for squirble. */
 	.grain {
 		position: absolute;
 		inset: 0;

@@ -6,7 +6,7 @@
 	let { form }: PageProps = $props();
 </script>
 
-<Seo title="Confirm it is you" description="Authenticator check for sqwer administrators." noindex />
+<Seo title="Confirm it is you" description="Authenticator check for squirble administrators." noindex />
 
 <section class="mfa" aria-labelledby="mfa-title">
 	<h1 id="mfa-title">Confirm it is you</h1>

@@ -1,12 +1,13 @@
 /*
  * Which voice this copy speaks with, and how its clip generator runs. Kept in DATA_DIR/voice/settings.json.
  * Standard (Kokoro, made per word) is the default; Supertonic is opt-in and is the only voice made ahead of time.
- * SQWER_VOICE=skip keeps Standard and never generates; SQWER_VOICE=pause starts the generator paused.
+ * SQUIRBLE_VOICE=skip keeps Standard and never generates; SQUIRBLE_VOICE=pause starts the generator paused.
  */
 
 import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { adoptLegacyEnv } from '../legacy.ts';
 
 export const VOICES = ['standard', 'supertonic'] as const;
 export type VoiceId = (typeof VOICES)[number];
@@ -88,11 +89,12 @@ export function writeSettings(dataDir: string, change: Partial<VoiceSettings>): 
 export type VoiceEnv = 'skip' | 'pause' | undefined;
 
 export function voiceEnv(env: NodeJS.ProcessEnv = process.env): VoiceEnv {
-	const v = env.SQWER_VOICE?.trim().toLowerCase();
+	adoptLegacyEnv(env);
+	const v = env.SQUIRBLE_VOICE?.trim().toLowerCase();
 	return v === 'skip' || v === 'pause' ? v : undefined;
 }
 
-/** The voice clips are served in: SQWER_VOICE=skip forces Standard. */
+/** The voice clips are served in: SQUIRBLE_VOICE=skip forces Standard. */
 export function activeVoice(settings: VoiceSettings, env: VoiceEnv = voiceEnv()): VoiceId {
 	return env === 'skip' ? 'standard' : settings.voice;
 }

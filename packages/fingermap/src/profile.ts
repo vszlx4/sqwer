@@ -1,4 +1,4 @@
-import { FINGERS, handOf, type Finger, type KeyboardLayout } from '@sqwer/layouts';
+import { FINGERS, handOf, type Finger, type KeyboardLayout } from '@squirble/layouts';
 
 /** One tagged keystroke: the finger reported for `code`. */
 export interface FingerObservation {

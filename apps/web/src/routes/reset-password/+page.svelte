@@ -14,7 +14,7 @@
 	const errors = $derived((form?.errors ?? {}) as Record<string, string | undefined>);
 </script>
 
-<Seo title="Reset your password" description="Reset your sqwer password with one of your recovery codes." />
+<Seo title="Reset your password" description="Reset your squirble password with one of your recovery codes." />
 
 <AuthShell
 	title="Reset your password"
@@ -44,7 +44,7 @@
 	</form>
 	<p class="note">
 		Resetting your password signs you out on every other device. If you no longer have any recovery codes, the password
-		cannot be reset, because sqwer does not send email.
+		cannot be reset, because squirble does not send email.
 	</p>
 
 	{#snippet footer()}

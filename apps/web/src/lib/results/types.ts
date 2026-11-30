@@ -1,4 +1,4 @@
-import type { Finger } from '@sqwer/layouts';
+import type { Finger } from '@squirble/layouts';
 
 /** Examinations a result can belong to. */
 export const EXAM_IDS = ['placement', 'timed', 'words', 'symbols', 'endurance', 'finger-speed', 'competitive'] as const;

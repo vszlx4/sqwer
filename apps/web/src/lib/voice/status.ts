@@ -25,14 +25,14 @@ export interface VoiceSetStatus {
 }
 
 /**
- * Where the Enhanced voice stands, one at a time: off (Standard chosen), held by SQWER_VOICE, downloading the model,
+ * Where the Enhanced voice stands, one at a time: off (Standard chosen), held by SQUIRBLE_VOICE, downloading the model,
  * making clips, paused, waiting for the charger, stopped at the disk limit, nothing chosen, ready, or waiting to start.
  */
 export type VoicePhase = 'off' | 'skip' | 'held' | 'downloading' | 'making' | 'paused' | 'battery' | 'full' | 'empty' | 'ready' | 'starting';
 
 export interface VoiceStatus {
 	local: true;
-	/** The voice clips are served in (SQWER_VOICE=skip forces Standard). */
+	/** The voice clips are served in (SQUIRBLE_VOICE=skip forces Standard). */
 	voice: VoiceId;
 	/** The voice picked in the settings. */
 	chosen: VoiceId;
@@ -179,9 +179,9 @@ export function phaseLine(v: Pick<VoiceStatus, 'phase' | 'ready' | 'words' | 'do
 		case 'off':
 			return 'Off';
 		case 'skip':
-			return 'Off (SQWER_VOICE=skip)';
+			return 'Off (SQUIRBLE_VOICE=skip)';
 		case 'held':
-			return 'Held (SQWER_VOICE=pause)';
+			return 'Held (SQUIRBLE_VOICE=pause)';
 		case 'downloading':
 			return v.downloading ? `Downloading the model, ${percent(v.downloading.received, v.downloading.total)}%` : 'Downloading the model';
 		case 'making':

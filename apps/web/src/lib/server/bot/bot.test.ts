@@ -63,7 +63,7 @@ describe('Turnstile verification', () => {
 		return { fn, calls };
 	};
 	const ok = (extra: Record<string, unknown> = {}) =>
-		Response.json({ success: true, hostname: 'sqwer.example', action: 'signup', challenge_ts: new Date().toISOString(), ...extra });
+		Response.json({ success: true, hostname: 'squirble.example', action: 'signup', challenge_ts: new Date().toISOString(), ...extra });
 	const token = () => `token-${Math.random()}`;
 
 	it('accepts a valid token for this site and action, and sends the secret and address', async () => {

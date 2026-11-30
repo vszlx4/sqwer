@@ -29,12 +29,12 @@
 	];
 </script>
 
-<Seo title={doc.title} description="How sqwer protects the service and your data, and how to report a security vulnerability responsibly." />
+<Seo title={doc.title} description="How squirble protects the service and your data, and how to report a security vulnerability responsibly." />
 
 <Prose
 	kicker="Legal"
 	title={doc.title}
-	lede="This policy describes how sqwer protects the service and the personal data it holds, how security incidents are managed, and how security researchers can report vulnerabilities in good faith."
+	lede="This policy describes how squirble protects the service and the personal data it holds, how security incidents are managed, and how security researchers can report vulnerabilities in good faith."
 	crumbs={[{ href: '/legal', label: 'Legal center' }, { href: doc.href, label: doc.title }]}
 	{doc}
 	{toc}
@@ -51,8 +51,8 @@
 
 	<h2 id="scope">1. Purpose and scope</h2>
 	<p>
-		1.1. This policy applies to the sqwer website and its programming interfaces at the address where it is published,
-		and to the systems that store sqwer’s data. Third-party services, such as the database provider’s own platform, are
+		1.1. This policy applies to the squirble website and its programming interfaces at the address where it is published,
+		and to the systems that store squirble’s data. Third-party services, such as the database provider’s own platform, are
 		covered by their providers’ policies.
 	</p>
 	<p>
@@ -62,9 +62,9 @@
 
 	<h2 id="governance">2. Security governance</h2>
 	<p>
-		2.1. sqwer is operated by {LEGAL.operatorName}, who is responsible for its security. Security is managed using the
+		2.1. squirble is operated by {LEGAL.operatorName}, who is responsible for its security. Security is managed using the
 		approach of ISO/IEC 27001: risks are identified and assessed with reference to ISO 31000 and ISO/IEC 27005, controls
-		are selected from ISO/IEC 27002, and privacy controls from ISO/IEC 27701 and ISO/IEC 29100. sqwer is not certified
+		are selected from ISO/IEC 27002, and privacy controls from ISO/IEC 27701 and ISO/IEC 29100. squirble is not certified
 		against these standards; they are used as frameworks of good practice.
 	</p>
 	<p>2.2. Measures are reviewed when the service changes, after any incident, and at least once a year.</p>
@@ -80,10 +80,10 @@
 				<tr><th scope="row">Credentials</th><td>Passwords hashed with scrypt and a unique salt. Recovery codes and session identifiers stored only as SHA-256 hashes. Constant-time comparison of secrets.</td></tr>
 				<tr><th scope="row">Authentication</th><td>Minimum password length of 10 characters; rate limits on sign-up, sign-in and password reset; a 15-minute lock after five failed sign-ins; single-use recovery codes; all sessions ended when the password changes.</td></tr>
 				<tr><th scope="row">Sessions</th><td>A random token in an <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code> cookie, expiring after 30 days without use, revocable per device.</td></tr>
-				<tr><th scope="row">Automated abuse</th><td>sqwer’s own verification on account forms (proof of work and a human challenge), a hidden trap field and a minimum form-completion time.</td></tr>
+				<tr><th scope="row">Automated abuse</th><td>squirble’s own verification on account forms (proof of work and a human challenge), a hidden trap field and a minimum form-completion time.</td></tr>
 				<tr><th scope="row">Application</th><td>Validation and sanitization of all input; output escaping; same-origin checks against cross-site request forgery; uploaded images verified by content; no third-party scripts.</td></tr>
-				<tr><th scope="row">Browser protections</th><td>Content Security Policy restricting all resources to sqwer’s own origin, <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, a strict referrer policy and a permissions policy that disables camera, microphone and location.</td></tr>
-				<tr><th scope="row">Database</th><td>Hosted in the EU with the public data interface disabled, so it is reachable only by sqwer’s server; row-level security enabled on every table; changes to its structure applied only through versioned migrations.</td></tr>
+				<tr><th scope="row">Browser protections</th><td>Content Security Policy restricting all resources to squirble’s own origin, <code>X-Frame-Options: DENY</code>, <code>X-Content-Type-Options: nosniff</code>, a strict referrer policy and a permissions policy that disables camera, microphone and location.</td></tr>
+				<tr><th scope="row">Database</th><td>Hosted in the EU with the public data interface disabled, so it is reachable only by squirble’s server; row-level security enabled on every table; changes to its structure applied only through versioned migrations.</td></tr>
 				<tr><th scope="row">Logging</th><td>Security events recorded as structured logs with keyed hashes of IP addresses; account activity shown to each user.</td></tr>
 				<tr><th scope="row">Secrets</th><td>Secrets and connection strings kept outside the source code, in files readable only by the service.</td></tr>
 			</tbody>
@@ -148,7 +148,7 @@
 		<li>Missing security headers or cookie flags where no vulnerability results.</li>
 		<li>Self-cross-site scripting, or attacks requiring physical access to a user’s device.</li>
 		<li>Clickjacking on pages without sensitive actions.</li>
-		<li>Email configuration such as SPF, DKIM or DMARC: sqwer does not send email.</li>
+		<li>Email configuration such as SPF, DKIM or DMARC: squirble does not send email.</li>
 		<li>Rate limits on pages that do not affect accounts or data.</li>
 		<li>Vulnerabilities in outdated browsers or in third-party platforms, which should be reported to their vendors.</li>
 	</ul>
@@ -176,7 +176,7 @@
 
 	<h2 id="recognition">11. Recognition</h2>
 	<p>
-		11.1. sqwer does not offer monetary rewards. With your permission, we will
+		11.1. squirble does not offer monetary rewards. With your permission, we will
 		gladly acknowledge your contribution publicly once the issue is resolved.
 	</p>
 </Prose>

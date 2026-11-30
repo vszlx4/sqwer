@@ -3,9 +3,9 @@ import { localDay, nextLessonId, rankFor, streak, totalPoints } from './progress
 import { LEVELS, type Level } from './state.ts';
 import type { LessonProgress } from './types.ts';
 
-const LEVEL_KEY = 'sqwer:level';
-const START_KEY = 'sqwer:start';
-const PENDING_KEY = 'sqwer:pending-lesson';
+const LEVEL_KEY = 'squirble:level';
+const START_KEY = 'squirble:start';
+const PENDING_KEY = 'squirble:pending-lesson';
 
 interface Snapshot {
 	progress: Record<string, LessonProgress>;

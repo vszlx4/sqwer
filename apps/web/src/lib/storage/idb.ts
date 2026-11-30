@@ -1,5 +1,5 @@
 // Minimal IndexedDB key-value store. Data stays in this browser only.
-const DB_NAME = 'sqwer';
+const DB_NAME = 'squirble';
 const STORE = 'kv';
 
 let dbPromise: Promise<IDBDatabase> | null = null;

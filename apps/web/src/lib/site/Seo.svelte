@@ -13,7 +13,7 @@
 	let { title, description, noindex = false, jsonLd }: Props = $props();
 
 	const site = $derived((page.data.siteUrl as string | undefined) ?? '');
-	const fullTitle = $derived(title ? `${title} · sqwer` : 'sqwer · Learn to type, test and map your fingers');
+	const fullTitle = $derived(title ? `${title} · squirble` : 'squirble · Learn to type, test and map your fingers');
 	const canonical = $derived(`${site}${page.url.pathname}`);
 	const image = $derived(`${site}/og.png`);
 	const ogLocale = $derived(LOCALES[page.data.locale ?? DEFAULT_LOCALE].og);
@@ -27,7 +27,7 @@
 	<link rel="canonical" href={canonical} />
 	{#if noindex}<meta name="robots" content="noindex, nofollow" />{/if}
 	<meta property="og:type" content="website" />
-	<meta property="og:site_name" content="sqwer" />
+	<meta property="og:site_name" content="squirble" />
 	<meta property="og:locale" content={ogLocale} />
 	<meta property="og:title" content={fullTitle} />
 	<meta property="og:description" content={description} />
@@ -35,7 +35,7 @@
 	<meta property="og:image" content={image} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="sqwer · learn to type, test and map your fingers" />
+	<meta property="og:image:alt" content="squirble · learn to type, test and map your fingers" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={fullTitle} />
 	<meta name="twitter:description" content={description} />

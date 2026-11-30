@@ -24,7 +24,7 @@
 	);
 	const intro = $derived(
 		mode === 'reset'
-			? 'sqwer does not send email, so the recovery codes you saved when you signed up are the way back into your account.'
+			? 'squirble does not send email, so the recovery codes you saved when you signed up are the way back into your account.'
 			: mode === 'done'
 				? 'Recovery codes are the only way to reset your password. Each works once; store them like a spare key.'
 				: 'Free, with no email. Your address is used only to sign in.'
@@ -32,7 +32,7 @@
 </script>
 
 <section class="auth" aria-labelledby="auth-title">
-	<aside class="panel" aria-label="About sqwer accounts">
+	<aside class="panel" aria-label="About squirble accounts">
 		<p class="panel-title">{heading}</p>
 		<p class="panel-intro">{intro}</p>
 		{#if mode === 'signin' || mode === 'signup'}
@@ -57,7 +57,7 @@
 				{/if}
 			</ol>
 		{/if}
-		<p class="panel-foot"><Icon name="shield" size={15} /> Passwords are stored only as salted hashes. Verification runs on sqwer itself, with no third party and no cookie.</p>
+		<p class="panel-foot"><Icon name="shield" size={15} /> Passwords are stored only as salted hashes. Verification runs on squirble itself, with no third party and no cookie.</p>
 	</aside>
 
 	<div class="main">

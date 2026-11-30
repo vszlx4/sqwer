@@ -52,7 +52,7 @@ export type GuardResult =
 			/** Where to show the message: the whole form, or the verification. */
 			field: 'form' | 'captcha';
 			message: string;
-			/** The page should show a challenge (and, with `fallback`, sqwer's own one). */
+			/** The page should show a challenge (and, with `fallback`, squirble's own one). */
 			challenge: boolean;
 			fallback: boolean;
 	  };

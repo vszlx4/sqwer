@@ -1,4 +1,4 @@
-import { replaySession, type Keystroke, type TestStats, type TypingSession } from '@sqwer/engine';
+import { replaySession, type Keystroke, type TestStats, type TypingSession } from '@squirble/engine';
 import type { ReplayEvent, ResultDetail } from './types.ts';
 
 const DELETE = '\b';

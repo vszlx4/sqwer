@@ -1,4 +1,4 @@
-import type { WordListId } from '@sqwer/content';
+import type { WordListId } from '@squirble/content';
 import type { IconName } from '#lib/ui/Icon.svelte';
 import { letterWords } from '#lib/wordlists.ts';
 import { difficultyOf, migrateChoice, ratingOf, START, step, TIERS, type TierId } from './levels.ts';
@@ -55,7 +55,7 @@ export async function wordsForLevel(difficulty: number, source: WordSource = 'le
 	if (level >= 14) return letterWords('english-450k', (w) => w.length >= 10 && w.length <= 16);
 	if (level >= 12) return letterWords('english-450k', (w) => w.length >= 8 && w.length <= 14);
 	if (level >= 11) return letterWords('english-25k', (w) => w.length >= 6 && w.length <= 12);
-	const { STARTER_WORDS, EVERYDAY_WORDS, FLUENT_WORDS, ADVANCED_WORDS } = await import('@sqwer/content/sets');
+	const { STARTER_WORDS, EVERYDAY_WORDS, FLUENT_WORDS, ADVANCED_WORDS } = await import('@squirble/content/sets');
 	if (level <= 2) return [...STARTER_WORDS];
 	if (level <= 4) return [...STARTER_WORDS.filter((w) => w.length >= 3), ...EVERYDAY_WORDS];
 	if (level <= 6) return [...EVERYDAY_WORDS, ...FLUENT_WORDS.filter((w) => w.length <= 7)];
@@ -101,7 +101,7 @@ export function roundSettings(game: GameId, level: number): RoundSettings {
 	}
 }
 
-const KEY = 'sqwer:endless';
+const KEY = 'squirble:endless';
 
 export interface EndlessRecord {
 	/** Highest score of a run. */

@@ -26,10 +26,10 @@ else
 	export PGSSLMODE=require
 fi
 
-file="$BACKUP_DIR/sqwer-$(date -u +%Y-%m-%dT%H%M%SZ).dump"
+file="$BACKUP_DIR/squirble-$(date -u +%Y-%m-%dT%H%M%SZ).dump"
 "$PG_DUMP" --format=custom --no-owner --no-privileges --schema=public --file="$file.partial" "$DATABASE_URL"
 mv "$file.partial" "$file"
 chmod 600 "$file"
 echo "Backup written: $file ($(du -h "$file" | cut -f1))"
 
-find "$BACKUP_DIR" -name 'sqwer-*.dump' -type f -mtime +"$KEEP_DAYS" -print -delete
+find "$BACKUP_DIR" -name 'squirble-*.dump' -type f -mtime +"$KEEP_DAYS" -print -delete

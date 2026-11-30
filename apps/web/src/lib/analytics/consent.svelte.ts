@@ -1,8 +1,8 @@
 /* Analytics consent, localStorage only. GPC/DNT count as refusal. Withdrawal deletes analytics ids. */
 
-const KEY = 'sqwer:analytics-consent';
-export const VISITOR_KEY = 'sqwer:analytics-id';
-export const SESSION_KEY = 'sqwer:analytics-session';
+const KEY = 'squirble:analytics-consent';
+export const VISITOR_KEY = 'squirble:analytics-id';
+export const SESSION_KEY = 'squirble:analytics-session';
 /** Raised when what is collected changes, so that everyone is asked again. */
 const VERSION = 1;
 

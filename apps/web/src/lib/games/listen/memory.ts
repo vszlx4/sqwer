@@ -17,7 +17,7 @@ const MISSED = 10 * MINUTE;
 const CLOSE = DAY;
 
 export const LIMIT = 5000;
-const KEY = 'sqwer:word-memory';
+const KEY = 'squirble:word-memory';
 
 export interface WordRecord {
 	/** Last heard, ms since the epoch. */

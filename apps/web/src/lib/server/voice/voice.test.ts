@@ -11,7 +11,7 @@ import { CLIP_DISK_BYTES, DEFAULT_SETTINGS, activeVoice, maxClips, readSettings,
 import { FLAG_LIMIT, readFlagged, setFlagged } from './flagged.ts';
 import { gaussian, hasModel, prepareText, readStyle, untar } from './supertonic.ts';
 
-const tmp = () => mkdtempSync(path.join(tmpdir(), 'sqwer-voice-'));
+const tmp = () => mkdtempSync(path.join(tmpdir(), 'squirble-voice-'));
 
 describe('voice settings', () => {
 	it('start on the Standard voice, with nothing to generate', () => {
@@ -58,7 +58,7 @@ describe('voice settings', () => {
 		expect(await setFlagged(dir, null)).toEqual([]);
 	});
 
-	it('generate only with Supertonic chosen, not paused and no SQWER_VOICE', async () => {
+	it('generate only with Supertonic chosen, not paused and no SQUIRBLE_VOICE', async () => {
 		const data = tmp();
 		const s = await writeSettings(data, { voice: 'supertonic' });
 		expect(shouldGenerate(s, undefined)).toBe(true);

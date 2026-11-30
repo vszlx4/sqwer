@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { claimTyping, releaseFocus } from '#lib/ui/typing-focus.ts';
 	import { onDestroy, untrack } from 'svelte';
-	import { COURSE_WORDS, ENGLISH_WORDS, EXAM_WORDS } from '@sqwer/content';
-	import { pressesFor, qwertyAnsi } from '@sqwer/layouts';
+	import { COURSE_WORDS, ENGLISH_WORDS, EXAM_WORDS } from '@squirble/content';
+	import { pressesFor, qwertyAnsi } from '@squirble/layouts';
 	import Keyboard from '#lib/keyboard/Keyboard.svelte';
 	import { resolvedPlatform } from '#lib/settings.svelte.ts';
 	import { LANE_NOTES, tone } from '#lib/voice/audio.svelte.ts';
@@ -34,7 +34,7 @@
 	const layout = qwertyAnsi(resolvedPlatform());
 	const rand = seeded(Date.now() % 100000);
 	const keys = untrack(() => [...new Set([...pool])].filter((c) => c.trim()));
-	const SOUND_KEY = 'sqwer:sound';
+	const SOUND_KEY = 'squirble:sound';
 	let sound = $state(true);
 	try {
 		sound = localStorage.getItem(SOUND_KEY) !== 'off';

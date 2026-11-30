@@ -1,5 +1,5 @@
 {
-	"name": "@sqwer/fingermap",
+	"name": "@squirble/fingermap",
 	"version": "0.1.0",
 	"private": true,
 	"license": "GPL-3.0-only",
@@ -8,6 +8,6 @@
 		".": "./src/index.ts"
 	},
 	"dependencies": {
-		"@sqwer/layouts": "*"
+		"@squirble/layouts": "*"
 	}
 }

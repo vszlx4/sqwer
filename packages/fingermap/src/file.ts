@@ -1,9 +1,9 @@
-import { FINGERS, type Finger, type KeyboardLayout } from '@sqwer/layouts';
+import { FINGERS, type Finger, type KeyboardLayout } from '@squirble/layouts';
 import { buildProfile, type FingerObservation } from './profile.ts';
 
-export const FILE_FORMAT = 'sqwer-fingers';
+export const FILE_FORMAT = 'squirble-fingers';
 export const FILE_VERSION = 1;
-export const FILE_EXTENSION = '.sqwer-fingers.json';
+export const FILE_EXTENSION = '.squirble-fingers.json';
 
 /** Largest file accepted on import. */
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
@@ -88,7 +88,7 @@ export function parseProfileFile(text: string): { observations: FingerObservatio
 		throw new ProfileFileError('The file does not contain valid JSON.');
 	}
 	const d = data as Partial<ProfileFile> | null;
-	if (!d || d.format !== FILE_FORMAT) throw new ProfileFileError('The file is not a sqwer finger profile.');
+	if (!d || d.format !== FILE_FORMAT) throw new ProfileFileError('The file is not a squirble finger profile.');
 	if (d.version !== FILE_VERSION) throw new ProfileFileError(`Unsupported profile version: ${String(d.version)}.`);
 	if (!Array.isArray(d.observations)) throw new ProfileFileError('The profile does not contain any entries.');
 	const observations = d.observations.filter(isObservation).map((o) => ({

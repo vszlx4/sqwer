@@ -17,7 +17,7 @@
 	const values = $derived((form && 'values' in form ? form.values : { email: '' }) as { email: string });
 </script>
 
-<Seo title="Create an account" description="Create a free sqwer account to save your finger map and build your typing profile." noindex={!!form?.created} />
+<Seo title="Create an account" description="Create a free squirble account to save your finger map and build your typing profile." noindex={!!form?.created} />
 
 {#if form?.created}
 	<AuthShell title="Your account has been created" lede="Thank you for registering. Before you continue, please save your recovery codes." mode="done">

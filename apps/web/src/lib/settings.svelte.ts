@@ -1,6 +1,6 @@
 import { browser } from '$app/env';
-import { DEFAULT_WORD_LIST, isWordListId, type WordListId } from '@sqwer/content';
-import type { Platform } from '@sqwer/layouts';
+import { DEFAULT_WORD_LIST, isWordListId, type WordListId } from '@squirble/content';
+import type { Platform } from '@squirble/layouts';
 
 export type ThemePref = 'system' | 'light' | 'dark';
 
@@ -51,7 +51,7 @@ export const DEFAULTS: Settings = {
 	fastMode: false
 };
 
-const KEY = 'sqwer:settings';
+const KEY = 'squirble:settings';
 
 function load(): Settings {
 	if (!browser) return { ...DEFAULTS };
@@ -61,7 +61,7 @@ function load(): Settings {
 		for (const key of Object.keys(ranked) as (keyof Settings['ranked'])[]) if (typeof saved.ranked?.[key] === 'boolean') ranked[key] = saved.ranked[key];
 		const wordList = isWordListId(saved.wordList) ? saved.wordList : DEFAULTS.wordList;
 		// Volume moved here from its own key.
-		const old = Number(localStorage.getItem('sqwer:volume') ?? NaN);
+		const old = Number(localStorage.getItem('squirble:volume') ?? NaN);
 		const volume = Number(saved.voiceVolume ?? (Number.isFinite(old) ? old : DEFAULTS.voiceVolume));
 		const voiceVolume = Number.isFinite(volume) ? Math.min(1, Math.max(0, volume)) : DEFAULTS.voiceVolume;
 		return { ...DEFAULTS, ...saved, ranked, wordList, voiceVolume, showWords: saved.showWords === true, fastMode: saved.fastMode === true };
@@ -84,7 +84,7 @@ export function saveSettings() {
 	if (!browser) return;
 	try {
 		localStorage.setItem(KEY, JSON.stringify(settings));
-		localStorage.setItem('sqwer:theme', settings.theme);
+		localStorage.setItem('squirble:theme', settings.theme);
 		if (settings.theme === 'system') delete document.documentElement.dataset.theme;
 		else document.documentElement.dataset.theme = settings.theme;
 		syncThemeColor(settings.theme);

@@ -4,8 +4,11 @@ import { sequence, type Handle, type HandleServerError, type ServerInit } from '
 import { checkConfiguration } from '#lib/server/config-check.ts';
 import { checkBody } from '#lib/server/body-limits.ts';
 import {
+	clearLegacySessionCookies,
 	clearSessionCookie,
 	deleteExpiredSessions,
+	LEGACY_SESSION_COOKIE,
+	PLAIN_SESSION_COOKIE,
 	SESSION_COOKIE,
 	setSessionCookie,
 	validateSession
@@ -88,16 +91,20 @@ const authenticate: Handle = async ({ event, resolve }) => {
 	event.locals.user = null;
 	event.locals.sessionId = null;
 	event.locals.sessionMfaAt = null;
-	const token = event.cookies.get(SESSION_COOKIE);
-	// The unprefixed cookie of earlier versions is no longer read on HTTPS sites, and is removed.
-	if (SESSION_COOKIE !== 'sqwer_session' && event.cookies.get('sqwer_session')) event.cookies.delete('sqwer_session', { path: '/' });
+	let token = event.cookies.get(SESSION_COOKIE);
+	// The plain cookie is never read on HTTPS sites, and is removed.
+	if (SESSION_COOKIE !== PLAIN_SESSION_COOKIE && event.cookies.get(PLAIN_SESSION_COOKIE)) event.cookies.delete(PLAIN_SESSION_COOKIE, { path: '/' });
+	// A session from before the rename to squirble is read once, then moved to the new cookie.
+	const legacy = token ? undefined : event.cookies.get(LEGACY_SESSION_COOKIE);
+	token ??= legacy;
+	clearLegacySessionCookies(event.cookies);
 	if (token) {
 		const result = await validateSession(token);
 		if (result) {
 			event.locals.user = result.user;
 			event.locals.sessionId = result.session.id;
 			event.locals.sessionMfaAt = result.session.mfaVerifiedAt;
-			if (result.renewed) setSessionCookie(event.cookies, token, result.session.expiresAt, event.url.protocol === 'https:');
+			if (result.renewed || legacy) setSessionCookie(event.cookies, token, result.session.expiresAt, event.url.protocol === 'https:');
 		} else {
 			clearSessionCookie(event.cookies);
 		}
@@ -113,9 +120,9 @@ const locale: Handle = async ({ event, resolve }) => {
 		transformPageChunk: ({ html }) => {
 			const area = areaFor(event.url.pathname);
 			return html
-				.replace('%sqwer.lang%', event.locals.locale)
-				.replace('%sqwer.dir%', dir)
-				.replace('%sqwer.area%', area ? ` data-area="${area}"` : '');
+				.replace('%squirble.lang%', event.locals.locale)
+				.replace('%squirble.dir%', dir)
+				.replace('%squirble.area%', area ? ` data-area="${area}"` : '');
 		}
 	});
 };

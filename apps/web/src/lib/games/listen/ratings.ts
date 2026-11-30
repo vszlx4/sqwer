@@ -3,7 +3,7 @@
  * Voice page of the computer running this copy (ListenType).
  */
 
-const KEY = 'sqwer:clip-ratings';
+const KEY = 'squirble:clip-ratings';
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 const local = (): Store | null => (typeof localStorage === 'undefined' ? null : localStorage);
