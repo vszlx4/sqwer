@@ -14,15 +14,19 @@
 
 	let menu: StaggeredMenu | undefined = $state();
 	let bar: HTMLElement;
-	// Frosted over the first section ([data-hero], or the page top), solid once the page scrolls past it. Over the
-	// home hero, which is always dark, the header takes the dark tokens too.
-	let solid = $state(false);
-	// The home page opens on its hero, so the first paint is already dark there.
-	let overHero = $state(page.url.pathname === '/');
+	// The header follows the part of the page under it. Over a [data-surface="dark"] part it is frosted near-black;
+	// over a [data-surface="light"] part, plain white. Elsewhere it is frosted at the page top and solid once scrolled.
+	let surface = $state<'dark' | 'light' | null>(page.url.pathname === '/' ? 'dark' : null);
+	let scrolled = $state(false);
+	const solid = $derived(surface === 'light' || (surface === null && scrolled));
 	function measure() {
-		const hero = document.querySelector('[data-hero]');
-		solid = hero ? hero.getBoundingClientRect().bottom <= bar.offsetHeight : window.scrollY > 0;
-		overHero = !!hero && !solid;
+		const middle = bar.offsetHeight / 2;
+		const under = [...document.querySelectorAll<HTMLElement>('[data-surface]')].find((el) => {
+			const r = el.getBoundingClientRect();
+			return r.top <= middle && r.bottom > middle;
+		});
+		surface = (under?.dataset.surface as 'dark' | 'light' | undefined) ?? null;
+		scrolled = window.scrollY > 0;
 	}
 	onMount(() => {
 		let frame = 0;
@@ -73,7 +77,7 @@
 	);
 </script>
 
-<header class={['site-header', overHero && 'theme-dark']} data-solid={solid || undefined}>
+<header class={['site-header', surface && `theme-${surface}`]} data-solid={solid || undefined}>
 	<div class="bar" bind:this={bar}>
 		<a href="/" class="brand" aria-label="squirble home">
 			<LogoWordmark class="wordmark" />
@@ -108,7 +112,7 @@
 <!-- Outside the header: its view-transition-name would trap a fixed descendant. -->
 <StaggeredMenu
 	bind:this={menu}
-	class="site-menu {overHero ? 'theme-dark' : ''}"
+	class="site-menu {surface ? `theme-${surface}` : ''}"
 	isFixed
 	items={menuItems}
 	socialItems={HELP_LINKS}
@@ -151,11 +155,11 @@
 			background-color var(--dur-fast) var(--ease-out),
 			box-shadow var(--dur-fast) var(--ease-out);
 	}
-	/* Over the home hero: frosted in the hero's own charcoal. */
+	/* Over a dark surface: frosted, close to black. */
 	.site-header:global(.theme-dark):not([data-solid]) .bar {
 		background: var(--hero-glass);
 	}
-	/* Past the first section: plain solid, nothing else. */
+	/* Over a light surface, or a scrolled page without surfaces: plain solid, nothing else. */
 	[data-solid] .bar {
 		background: var(--header-solid);
 		box-shadow: none;

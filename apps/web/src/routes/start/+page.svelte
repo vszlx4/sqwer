@@ -52,7 +52,7 @@
 <div class="start">
 	<header class="intro">
 		<p class="kicker">Getting started</p>
-		<h1>Welcome. Let us find where you begin.</h1>
+		<h1>Welcome, let us find where you begin</h1>
 		<p class="lede">
 			sqwer is a course: a long road of short lessons, from your first two keys to fluent typing. It takes a minute to find
 			the right place to start, and you only do this once.
@@ -89,7 +89,7 @@
 			</p>
 
 			{#if level === 'new'}
-				<h2 id="path-title">You begin with two keys: F and J.</h2>
+				<h2 id="path-title">You begin with two keys: F and J</h2>
 				<p class="body">
 					The first lesson shows where your fingers rest and why F and J have small bumps. Each lesson then adds one or two
 					keys, with games along the way. Lessons take about five minutes.
@@ -107,7 +107,7 @@
 					<p class="note">The first lesson works without an account. <a href="/signup">Create a free account</a> to save your progress and continue the course.</p>
 				{/if}
 			{:else if !placement}
-				<h2 id="path-title">One minute of typing shows your level.</h2>
+				<h2 id="path-title">One minute of typing shows your level</h2>
 				<p class="body">
 					The placement test measures your speed and accuracy. sqwer then recommends the chapter where the course will
 					stretch you without repeating what you already know.
@@ -117,7 +117,7 @@
 				</div>
 				<p class="note">Prefer to decide yourself? <a href="/learn/start">Choose a chapter</a> with a short description of who it suits.</p>
 			{:else if chapter}
-				<h2 id="path-title">Begin at chapter&nbsp;{chapter.number}: {chapter.title}.</h2>
+				<h2 id="path-title">Begin at chapter&nbsp;{chapter.number}: {chapter.title}</h2>
 				<p class="body">
 					Your placement test: <b>{Math.round(placement.wpm)}&nbsp;WPM at {Math.round(placement.accuracy)}%&nbsp;accuracy</b>.
 					{chapter.summary} It suits typists who can say: “{chapter.readyIf}”

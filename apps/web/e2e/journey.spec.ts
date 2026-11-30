@@ -26,7 +26,7 @@ test('getting started leads a typist through the placement test to a recommended
 	test.setTimeout(120_000);
 	await page.goto('/start');
 	await page.getByRole('button', { name: /I type, but not properly/ }).click();
-	await expect(page.getByRole('heading', { name: 'One minute of typing shows your level.' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'One minute of typing shows your level' })).toBeVisible();
 	await page.getByRole('link', { name: 'Take the placement test' }).click();
 	await expect(page).toHaveURL(/\/practice\/test\/placement$/);
 	await expect(page.getByText('Establishes your starting speed')).toBeVisible();

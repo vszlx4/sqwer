@@ -61,7 +61,7 @@
 	<header class="top">
 		<div class="title">
 			<p class="kicker">Learning path</p>
-			<h1>From your first two keys to fluent typing.</h1>
+			<h1>From your first two keys to fluent typing</h1>
 			<p class="lede">{LESSONS.length} lessons of five to eight minutes in {CHAPTERS.length} chapters: one a day, with drills and six games.</p>
 		</div>
 

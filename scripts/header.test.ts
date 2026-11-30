@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// The navbar is frosted over the first section and plain solid once the page scrolls past it (v2, #261).
+// The navbar follows the surface under it: frosted near-black over dark parts, plain solid over light ones (v2).
 const SRC = fileURLToPath(new URL('../apps/web/src', import.meta.url));
 const HEADER = join(SRC, 'lib/site/SiteHeader.svelte');
 

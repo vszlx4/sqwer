@@ -45,7 +45,7 @@ test('later lessons need an account, but show what they teach', async ({ page })
 
 test('the course offers three ways to start, and chapters say who they suit', async ({ page }) => {
 	await page.goto('/learn');
-	await expect(page.getByRole('heading', { name: 'From your first two keys to fluent typing.' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'From your first two keys to fluent typing' })).toBeVisible();
 	for (const name of ['Start from the beginning', 'Choose a chapter', 'Find my level']) {
 		await expect(page.getByRole('link', { name: new RegExp(name) })).toBeVisible();
 	}
