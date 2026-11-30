@@ -7,7 +7,7 @@
 	window so content can sit above the canvas; still frame under reduced motion; loop stops offscreen and in hidden
 	tabs; elapsed time instead of THREE.Clock; container aria-hidden; waveColors blends up to five colors across
 	the field through a slow low-frequency noise; `clouds={false}` swaps the noise clouds for an edge field with a slow drifting grain;
-	the loop only runs while something moves (time or pointer).
+	`falloff` sets how much that edge field fades behind the centre (0 = even all over); the loop only runs while something moves (time or pointer).
 -->
 <script lang="ts">
 	import { onMount } from 'svelte';
@@ -27,6 +27,8 @@
 		mouseRadius?: number;
 		/** Noise clouds; off draws an edge field with a slow drifting grain instead. */
 		clouds?: boolean;
+		/** Without clouds: how much the field fades behind the centre, 0 (even) to 1. */
+		falloff?: number;
 	};
 
 	let {
@@ -40,13 +42,14 @@
 		disableAnimation = false,
 		enableMouseInteraction = true,
 		mouseRadius = 1,
-		clouds = true
+		clouds = true,
+		falloff = 1
 	}: Props = $props();
 
 	let containerRef: HTMLDivElement;
 	const current = $derived({
 		waveSpeed, waveFrequency, waveAmplitude, waveColor, waveColors, colorNum, pixelSize,
-		disableAnimation, enableMouseInteraction, mouseRadius, clouds
+		disableAnimation, enableMouseInteraction, mouseRadius, clouds, falloff
 	});
 
 	const waveVertexShader = `
@@ -71,6 +74,7 @@ uniform vec2 mousePos;
 uniform int enableMouseInteraction;
 uniform float mouseRadius;
 uniform int clouds;
+uniform float falloff;
 vec4 mod289(vec4 x) { return x - floor(x * (1.0/289.0)) * 289.0; }
 vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
 vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
@@ -127,7 +131,7 @@ void main() {
   float edge = smoothstep(0.12, 0.85, length(uv * vec2(0.7, 1.0)));
   float breathe = 0.92 + 0.08 * sin(time * waveSpeed * 12.0);
   float grain = cnoise(uv * 1.6 + vec2(time * waveSpeed, -time * waveSpeed * 0.6));
-  float f = clouds == 1 ? pattern(uv) : (0.22 + 0.78 * edge) * (0.82 + 0.36 * grain) * breathe * waveAmplitude * 3.2;
+  float f = clouds == 1 ? pattern(uv) : mix(1.0, 0.22 + 0.78 * edge, falloff) * (0.82 + 0.36 * grain) * breathe * waveAmplitude * 3.2;
   if (enableMouseInteraction == 1) {
     vec2 mouseNDC = (mousePos / resolution - 0.5) * vec2(1.0, -1.0);
     mouseNDC.x *= resolution.x / resolution.y;
@@ -218,7 +222,8 @@ void main() { vUv = uv; gl_Position = vec4(position, 1.0); }`;
 			mousePos: { value: new THREE.Vector2(0, 0) },
 			enableMouseInteraction: { value: enableMouseInteraction ? 1 : 0 },
 			mouseRadius: { value: mouseRadius },
-			clouds: { value: clouds ? 1 : 0 }
+			clouds: { value: clouds ? 1 : 0 },
+			falloff: { value: falloff }
 		};
 		const waveMat = new THREE.ShaderMaterial({
 			vertexShader: waveVertexShader,
@@ -293,6 +298,7 @@ void main() { vUv = uv; gl_Position = vec4(position, 1.0); }`;
 			waveUniforms.enableMouseInteraction.value = current.enableMouseInteraction ? 1 : 0;
 			waveUniforms.mouseRadius.value = current.mouseRadius;
 			waveUniforms.clouds.value = current.clouds ? 1 : 0;
+			waveUniforms.falloff.value = current.falloff;
 			if (current.enableMouseInteraction && !reduced.matches) waveUniforms.mousePos.value.copy(mouse);
 			compUniforms.colorNum.value = current.colorNum;
 			compUniforms.pixelSize.value = current.pixelSize;

@@ -1,95 +1,19 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
 
-/* ---------- Fonts: PP Altera Serif (titles), PP Neue Montreal (everything else) ---------- */
+/* ---------- Fonts: GitLab Sans (everything), Atkinson Hyperlegible Next (titles); both SIL OFL 1.1 ---------- */
 @font-face {
-	font-family: 'PP Altera Serif';
-	src: url('./lib/assets/fonts/PPAlteraSerif-Thin.woff2') format('woff2');
-	font-weight: 100;
+	font-family: 'GitLab Sans';
+	src: url('@gitlab/fonts/gitlab-sans/GitLabSans.woff2') format('woff2');
+	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
 }
 @font-face {
-	font-family: 'PP Altera Serif';
-	src: url('./lib/assets/fonts/PPAlteraSerif-Regular.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Altera Serif';
-	src: url('./lib/assets/fonts/PPAlteraSerif-Extrabold.woff2') format('woff2');
-	font-weight: 800;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-Hairline.woff2') format('woff2');
-	font-weight: 100;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-HairlineItalic.woff2') format('woff2');
-	font-weight: 100;
-	font-style: italic;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-Light.woff2') format('woff2');
-	font-weight: 300;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-LightItalic.woff2') format('woff2');
-	font-weight: 300;
-	font-style: italic;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-Regular.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-Italic.woff2') format('woff2');
-	font-weight: 400;
-	font-style: italic;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-Semibold.woff2') format('woff2');
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-SemiboldItalic.woff2') format('woff2');
-	font-weight: 600;
-	font-style: italic;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-Extrabold.woff2') format('woff2');
-	font-weight: 800;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'PP Neue Montreal';
-	src: url('./lib/assets/fonts/PPNeueMontreal-ExtraboldItalic.woff2') format('woff2');
-	font-weight: 800;
+	font-family: 'GitLab Sans';
+	src: url('@gitlab/fonts/gitlab-sans/GitLabSans-Italic.woff2') format('woff2');
+	font-weight: 100 900;
 	font-style: italic;
 	font-display: swap;
 }
@@ -284,6 +208,34 @@
 	--shadow-lg: 0 1px 0 rgb(20 20 20 / 0.04), 0 24px 60px -24px rgb(20 20 20 / 0.3);
 	--lift: 0 1px 0 rgb(20 20 20 / 0.04), 0 14px 32px -18px rgb(20 20 20 / 0.28);
 
+	/* Header: frosted with a small shade under it over the first section, solid once the page scrolls past it. */
+	--header-glass: color-mix(in srgb, var(--bg) 62%, transparent);
+	--header-shade: 0 1px 0 rgb(20 20 20 / 0.06), 0 6px 14px -10px rgb(20 20 20 / 0.28);
+	--header-solid: var(--white);
+
+	/* The home hero: neutral near-black in either theme, with its own lines, ink and tiles. The dither's unlit pixels
+	   darken --hero-bg a little further. */
+	--hero-bg: #19191a;
+	--hero-line: #303032;
+	--hero-ink: #fbfafb;
+	--hero-ink-2: #dcdbe0;
+	--hero-ink-3: #9d9ca2;
+	--hero-ink-4: #79787d;
+	--hero-strip: #18171c;
+	--hero-tile: #36353a;
+	--hero-tile-2: #2f2e34;
+	/* The header over the hero: frosted, close to black. */
+	--hero-glass: color-mix(in srgb, #0a0a0b 82%, transparent);
+
+	/* The gradient action (.btn-gradient): the site's violet, deep into the hero charcoal and lighter toward the arrow;
+	   the white label holds 6.6:1 at the light end. The same in both themes. */
+	--cta-from: color-mix(in srgb, var(--violet) 26%, var(--hero-bg));
+	--cta-via: color-mix(in srgb, var(--violet) 38%, var(--hero-bg));
+	--cta-to: color-mix(in srgb, var(--violet) 52%, var(--hero-bg));
+	/* A faint hairline: the violet only just above the fill. */
+	--cta-edge: color-mix(in srgb, var(--violet) 60%, var(--hero-bg));
+	--on-cta: var(--white);
+
 	/* ===== 3. Bands: sections set off from the page, one step off --bg in each theme ===== */
 	--band-bg: #efefeb;
 	--band-bg-deep: #e8e8e3;
@@ -355,6 +307,9 @@
 		--shadow: 0 1px 0 rgb(255 255 255 / 0.03), 0 10px 30px -14px rgb(0 0 0 / 0.9);
 		--shadow-lg: 0 1px 0 rgb(255 255 255 / 0.04), 0 28px 70px -24px rgb(0 0 0 / 1);
 		--lift: 0 1px 0 rgb(255 255 255 / 0.05), 0 16px 36px -18px rgb(0 0 0 / 1);
+		--header-shade: 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 18px -10px rgb(0 0 0 / 0.9);
+		--header-glass: color-mix(in srgb, var(--bg) 62%, transparent);
+		--header-solid: var(--bg);
 		--band-bg: #0b0b0b;
 		--band-bg-deep: #070707;
 		--band-surface: #121212;
@@ -370,7 +325,9 @@
 	}
 }
 
-:root[data-theme='dark'] {
+/* .theme-dark: a part of the page that stays dark in either theme (the home hero, and the header over it). */
+:root[data-theme='dark'],
+.theme-dark {
 	color-scheme: dark;
 	--bg: #000000;
 	--surface: #0e0e0e;
@@ -407,6 +364,9 @@
 	--shadow: 0 1px 0 rgb(255 255 255 / 0.03), 0 10px 30px -14px rgb(0 0 0 / 0.9);
 	--shadow-lg: 0 1px 0 rgb(255 255 255 / 0.04), 0 28px 70px -24px rgb(0 0 0 / 1);
 	--lift: 0 1px 0 rgb(255 255 255 / 0.05), 0 16px 36px -18px rgb(0 0 0 / 1);
+	--header-shade: 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 18px -10px rgb(0 0 0 / 0.9);
+	--header-glass: color-mix(in srgb, var(--bg) 62%, transparent);
+	--header-solid: var(--bg);
 	--band-bg: #0b0b0b;
 	--band-bg-deep: #070707;
 	--band-surface: #121212;
@@ -422,8 +382,9 @@
 }
 
 @theme inline {
-	--font-sans: 'PP Neue Montreal', ui-sans-serif, system-ui, sans-serif;
-	--font-serif: 'PP Altera Serif', ui-serif, Georgia, serif;
+	--font-sans: 'GitLab Sans', ui-sans-serif, system-ui, sans-serif;
+	/* Titles. Kept as --font-serif so every title rule picks it up. */
+	--font-serif: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
 	/* Examination text uses the monospaced cut of Neue Montreal. */
 	--font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 	--font-hand: var(--font-sans);
@@ -472,7 +433,7 @@ dd {
 
 /* Layout: the header floats over the page; main starts below it. */
 :root {
-	--header-h: 70px;
+	--header-h: 64px;
 	--main-top: clamp(20px, 4vh, 44px);
 	--main-bottom: 48px;
 }
@@ -520,11 +481,16 @@ dd {
 	--fs-title: clamp(28px, 3.2vw, 36px);
 	--fs-display: clamp(32px, 4vw, 48px);
 	--fs-hero: clamp(42px, 6vw, 84px);
+	/* The home slogan: two lines that always fit their container. The longer line is 10.42em in GitLab Sans 800 at --tr-display,
+	   from the container's start edge with a --space-32 inset at the end; never under --fs-28. */
+	--fs-slogan: max(var(--fs-28), calc((100cqi - var(--space-32)) / 10.75));
 	--lh-tight: 1;
 	--lh-snug: 1.1;
 	--lh-base: 1.3;
 	--lh-body: 1.55;
 	--tr-tight: -0.02em;
+	/* Large display type, set close (the home slogan). */
+	--tr-display: -0.035em;
 	--tr-wide: 0.06em;
 	--tr-caps: 0.12em;
 	/* The sans ships 100/300/400/600/800 only; 500 and 700 would fall back to 400 and 800. */
@@ -708,6 +674,31 @@ body {
 	min-height: 52px;
 	padding: 0 24px;
 	font-size: 16px;
+}
+/* Gradient action: a flat bar with square corners, label at the start, arrow at the end. */
+.btn-gradient {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-16);
+	padding: var(--space-20) var(--space-24);
+	border: 0.5px solid var(--cta-edge);
+	background: linear-gradient(90deg, var(--cta-from), var(--cta-via) 66%, var(--cta-to));
+	color: var(--on-cta);
+	font-size: var(--fs-18);
+	font-weight: var(--fw-semibold);
+	text-decoration: none;
+	transition: filter var(--dur-fast) var(--ease-out);
+}
+.btn-gradient:hover {
+	filter: brightness(1.15);
+}
+.btn-gradient:active {
+	filter: brightness(0.95);
+}
+.btn-gradient:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 2px;
 }
 .link-arrow {
 	display: inline-flex;

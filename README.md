@@ -45,9 +45,8 @@ Without `DATABASE_URL`, an embedded PostgreSQL is created in `apps/web/.data/`.
 
 ### Fonts
 
-The production fonts are not included in this repository. `npm install` puts the open-source
-[Roboto Flex](https://github.com/googlefonts/roboto-flex) in their place, so the site builds and runs but looks slightly
-different from the live version.
+All fonts are open source (SIL Open Font License 1.1) and come with `npm install`: GitLab Sans for text, Atkinson
+Hyperlegible Next for titles and Geist Mono for code-like text. Nothing else to download.
 
 ### Voices for Listen and type
 

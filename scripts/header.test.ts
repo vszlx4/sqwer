@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-// The navbar is a solid pill in the theme surface (#108). No glass, frost or see-through bar, in either theme.
+// The navbar is frosted over the first section and plain solid once the page scrolls past it (v2, #261).
 const SRC = fileURLToPath(new URL('../apps/web/src', import.meta.url));
 const HEADER = join(SRC, 'lib/site/SiteHeader.svelte');
 
@@ -16,12 +16,17 @@ function files(dir: string): string[] {
 }
 
 describe('site header', () => {
-	it('has no glass: no backdrop filter, blur or see-through background', () => {
+	it('is frosted over the first section and plain solid past it', () => {
 		const css = readFileSync(HEADER, 'utf8');
-		expect(css).not.toMatch(/glass/i);
-		expect(css).not.toMatch(/backdrop-filter/);
-		expect(css).not.toMatch(/blur\(/);
-		// Every background in the header is a plain token; mixes with transparent would let the page show through.
+		// The frost and the shade come from the header tokens only.
+		expect(css).toMatch(/background: var\(--header-glass\);/);
+		expect(css).toMatch(/box-shadow: var\(--header-shade\);/);
+		// Past the first section: a solid token and nothing else.
+		const solid = css.match(/\[data-solid\] \.bar \{([^}]*)\}/)?.[1] ?? '';
+		expect(solid).toMatch(/background: var\(--header-solid\);/);
+		expect(solid).toMatch(/box-shadow: none;/);
+		expect(solid).toMatch(/(^|\s)backdrop-filter: none;/);
+		// Every background in the header is a plain token, never a literal or a mix.
 		const backgrounds = [...css.matchAll(/^\s*background(?:-color)?:\s*([^;]+);/gm)].map((m) => m[1]!.trim());
 		expect(backgrounds.length).toBeGreaterThan(0);
 		for (const value of backgrounds) expect(value).toMatch(/^var\(--[a-z0-9-]+\)$/);

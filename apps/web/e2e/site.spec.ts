@@ -1,44 +1,19 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
-
-/** Resolves once the window has held its scroll position for ten frames. */
-const settled = (page: Page) =>
-	page.evaluate(
-		() =>
-			new Promise<void>((done) => {
-				let last = -1;
-				let still = 0;
-				const frame = () => {
-					still = window.scrollY === last ? still + 1 : 0;
-					last = window.scrollY;
-					if (still >= 10) done();
-					else requestAnimationFrame(frame);
-				};
-				requestAnimationFrame(frame);
-			})
-	);
+import { expect, test } from '@playwright/test';
 
 test('home page: one primary action above the fold, leading to getting started', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.getByRole('heading', { level: 1 })).toContainText('Stop looking down');
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('Speed with confidence');
 	const main = page.getByRole('main');
 	const hero = main.locator('.hero');
-	// A single, specific primary action; the course is explained on the page itself.
-	await expect(hero.locator('.btn-primary')).toHaveCount(1);
+	// A single, specific primary action in the hero; the tiles beside it are secondary links.
+	await expect(main.locator('.btn-gradient')).toHaveCount(1);
 	const cta = hero.getByRole('link', { name: 'Get started' });
 	await expect(cta).toBeInViewport();
-	await expect(main.locator('.btn-primary')).toHaveCount(1);
-
-	await main.getByRole('link', { name: 'See the whole course' }).click();
-	await expect(page).toHaveURL(/#road$/);
-	await expect(page.getByRole('heading', { name: /One long road/ })).toBeInViewport();
-	// The heading is in view before the glide ends; a scroll to the top before then gets overwritten.
-	await settled(page);
-
-	// Past the top the takeover stands in for the button; back at the top it is the real link again.
-	await page.evaluate(() => window.scrollTo(0, 0));
-	await settled(page);
-	await expect(cta).toBeInViewport();
+	await expect(hero.getByRole('link', { name: /How squirble teaches touch typing/ })).toHaveAttribute('href', '/how-it-works');
+	await expect(hero.getByRole('link', { name: /What's new in squirble/ })).toHaveAttribute('href', /\/releases\/tag\/v/);
+	// The banner waits below the first screen.
+	await expect(main.locator('.hero-banner')).not.toBeInViewport();
 	await cta.click();
 	await expect(page).toHaveURL(/\/start$/);
 	await expect(page.getByRole('heading', { name: 'How would you describe your typing today?' })).toBeVisible();

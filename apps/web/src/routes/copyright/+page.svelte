@@ -208,7 +208,7 @@
 
 	<h2 id="third">12. Third-party materials in sqwer</h2>
 	<ul>
-		<li><strong>Typefaces:</strong> PP Neue Montreal and PP Altera are typefaces by Pangram Pangram Foundry, used under license. Geist Mono, by Vercel, is used under the SIL Open Font License 1.1.</li>
+		<li><strong>Typefaces:</strong> GitLab Sans, by GitLab, Atkinson Hyperlegible Next, by the Braille Institute, and Geist Mono, by Vercel, are used under the SIL Open Font License 1.1.</li>
 		<li><strong>Software:</strong> sqwer is built with open-source software, including Svelte and SvelteKit (MIT), Tailwind CSS (MIT), Drizzle ORM (Apache 2.0), node-postgres (MIT) and the ALTCHA library (MIT), each used under its license.</li>
 		<li><strong>Word lists and course texts:</strong> the lessons and leveled practice words are written or compiled for sqwer from common vocabulary and English word-frequency data. The exam list and the selectable word lists come from <a href={MONKEYTYPE.url} rel="noopener">Monkeytype</a>, used under the GNU General Public License version 3; each list and its author are credited in section 13.6. Individual words are not protected works.</li>
 		<li><strong>Illustrations:</strong> the hand and keyboard illustrations were created for sqwer.</li>
