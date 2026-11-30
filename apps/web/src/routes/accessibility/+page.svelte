@@ -19,26 +19,26 @@
 	];
 </script>
 
-<Seo title={doc.title} description="The accessibility standard sqwer aims to meet, the features it provides, known limitations and how to ask for help." />
+<Seo title={doc.title} description="The accessibility standard squirble aims to meet, the features it provides, known limitations and how to ask for help." />
 
 <Prose
 	kicker="Legal"
 	title={doc.title}
-	lede="sqwer is meant to help everyone learn to type. This statement describes the accessibility standard we work to, the features available, the limitations we know of, and how to tell us about a barrier."
+	lede="squirble is meant to help everyone learn to type. This statement describes the accessibility standard we work to, the features available, the limitations we know of, and how to tell us about a barrier."
 	crumbs={[{ href: '/legal', label: 'Legal center' }, { href: doc.href, label: doc.title }]}
 	{doc}
 	{toc}
 >
 	<h2 id="commitment">1. Our commitment</h2>
 	<p>
-		1.1. We aim to make sqwer usable by as many people as possible, including people who use a keyboard only, screen
+		1.1. We aim to make squirble usable by as many people as possible, including people who use a keyboard only, screen
 		readers, screen magnification, high contrast or reduced motion, and people with cognitive or learning differences.
 		Accessibility is considered when every feature is designed and is tested before release.
 	</p>
 
 	<h2 id="standard">2. Standard applied</h2>
 	<p>
-		2.1. sqwer aims to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA</strong>,
+		2.1. squirble aims to conform to the <strong>Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA</strong>,
 		published by the World Wide Web Consortium. An earlier version of these guidelines, WCAG 2.0, is also published as
 		the international standard ISO/IEC 40500. The requirements of WCAG are incorporated in the European standard EN 301
 		549 for the accessibility of information and communication technology.
@@ -46,7 +46,7 @@
 
 	<h2 id="status">3. Conformance status</h2>
 	<p>
-		3.1. sqwer is <strong>partially conformant</strong> with WCAG 2.2 Level AA: most of the content conforms, but the
+		3.1. squirble is <strong>partially conformant</strong> with WCAG 2.2 Level AA: most of the content conforms, but the
 		exceptions listed in section 5 apply. Those exceptions arise mainly where timing or quick reactions are the essential
 		purpose of an exercise.
 	</p>
@@ -93,7 +93,7 @@
 
 	<h2 id="technology">6. Technical specifications</h2>
 	<p>
-		6.1. sqwer relies on HTML, CSS, JavaScript, SVG and WAI-ARIA, and works with current versions of Chrome, Edge,
+		6.1. squirble relies on HTML, CSS, JavaScript, SVG and WAI-ARIA, and works with current versions of Chrome, Edge,
 		Firefox and Safari, together with the assistive technologies they support, such as VoiceOver, NVDA and JAWS.
 	</p>
 

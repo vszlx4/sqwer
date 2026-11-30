@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for testing sqwer. No coding knowledge needed: answer in your own words, and skip anything you don't know.
+        Thanks for testing squirble. No coding knowledge needed: answer in your own words, and skip anything you don't know.
 
         - **Title:** say what went wrong in a few words, e.g. *Streak shows 1 day after three days of practice*.
         - **One problem per report.** Two problems? Send two reports.

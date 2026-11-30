@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { buildProfile } from '@sqwer/fingermap';
-	import { fingerLabel, qwertyAnsi } from '@sqwer/layouts';
+	import { buildProfile } from '@squirble/fingermap';
+	import { fingerLabel, qwertyAnsi } from '@squirble/layouts';
 	import { standouts } from '#lib/assessment.ts';
 	import ExamVisual from '#lib/exams/ExamVisual.svelte';
 	import { ASSESSMENT_COVERAGE, CATEGORIES, EXAMS, type Exam } from '#lib/exams.ts';

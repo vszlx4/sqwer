@@ -11,7 +11,7 @@
 	let { data }: PageProps = $props();
 </script>
 
-<Seo title="Sound and voice" description="Volume, Listen and type options and the voice that reads words on sqwer." noindex />
+<Seo title="Sound and voice" description="Volume, Listen and type options and the voice that reads words on squirble." noindex />
 
 <PageHead title="Sound and voice" line="How words sound in Listen and type." />
 

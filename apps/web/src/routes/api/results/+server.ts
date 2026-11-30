@@ -2,7 +2,7 @@ import { error, json } from '@sveltejs/kit';
 import { track } from '#lib/server/analytics/track.ts';
 import { and, desc, eq, gt, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { FINGERS } from '@sqwer/layouts';
+import { FINGERS } from '@squirble/layouts';
 import { categoryOfExam } from '#lib/data/categories.ts';
 import { clearedAt } from '#lib/server/data.ts';
 import { db, schema } from '#lib/server/db/index.ts';

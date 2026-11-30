@@ -32,12 +32,12 @@
 	];
 </script>
 
-<Seo title={doc.title} description="The terms that govern the use of sqwer, its courses, examinations and accounts." />
+<Seo title={doc.title} description="The terms that govern the use of squirble, its courses, examinations and accounts." />
 
 <Prose
 	kicker="Legal"
 	title={doc.title}
-	lede="These Terms and Conditions form a binding agreement between you and the operator of sqwer. They set out your rights and obligations when you use the website, with or without an account. Please read them carefully."
+	lede="These Terms and Conditions form a binding agreement between you and the operator of squirble. They set out your rights and obligations when you use the website, with or without an account. Please read them carefully."
 	crumbs={[{ href: '/legal', label: 'Legal center' }, { href: doc.href, label: doc.title }]}
 	{doc}
 	{toc}
@@ -46,17 +46,17 @@
 		<h2 id="summary-title">Summary</h2>
 		<p>This summary is for convenience. It does not replace the full Terms below.</p>
 		<ul>
-			<li>sqwer is a free, non-commercial typing education service run by an individual. Nothing is sold and no payment details are ever requested.</li>
+			<li>squirble is a free, non-commercial typing education service run by an individual. Nothing is sold and no payment details are ever requested.</li>
 			<li>Accounts are for people aged 16 or older. You are responsible for keeping your password and recovery codes safe.</li>
 			<li>You keep ownership of everything you provide. You must have the right to any picture you upload.</li>
-			<li>Use sqwer fairly: do not disrupt it, attack it, automate it, or copy its materials.</li>
+			<li>Use squirble fairly: do not disrupt it, attack it, automate it, or copy its materials.</li>
 			<li>You can download your data and delete your account at any time. The mandatory consumer protections of your country always apply.</li>
 		</ul>
 	</section>
 
 	<h2 id="introduction">1. Introduction and acceptance</h2>
 	<p>
-		1.1. These Terms and Conditions (the “Terms”) govern your access to and use of the sqwer website and every feature
+		1.1. These Terms and Conditions (the “Terms”) govern your access to and use of the squirble website and every feature
 		offered through it (together, the “Service”).
 	</p>
 	<p>
@@ -88,7 +88,7 @@
 		<dt>“Your Content”</dt>
 		<dd>Any material you provide to the Service, namely your display name, username, headline, pronouns, biography and profile picture.</dd>
 		<dt>“we”, “us”, “our”</dt>
-		<dd>The operator of sqwer identified in section 3.</dd>
+		<dd>The operator of squirble identified in section 3.</dd>
 		<dt>“you”, “your”</dt>
 		<dd>The person using the Service, whether or not they hold an Account.</dd>
 	</dl>
@@ -225,7 +225,7 @@
 
 	<h2 id="verification">10. Verification and security measures</h2>
 	<p>
-		10.1. To protect Accounts and the Service, account forms use a verification check operated by sqwer itself, which
+		10.1. To protect Accounts and the Service, account forms use a verification check operated by squirble itself, which
 		combines a background proof-of-work computation with a challenge to be answered by a person. Requests are also
 		subject to rate limits, and an Account is locked temporarily after repeated failed sign-in attempts.
 	</p>
@@ -233,7 +233,7 @@
 
 	<h2 id="ip">11. Intellectual property</h2>
 	<p>
-		11.1. The Service, including the sqwer name and logo, the website’s design, layout, illustrations, hand and keyboard
+		11.1. The Service, including the squirble name and logo, the website’s design, layout, illustrations, hand and keyboard
 		artwork, software, Course Materials, word lists and text, is owned by the operator or used under license, and is
 		protected by copyright, trade mark and other intellectual property laws.
 	</p>
@@ -245,7 +245,7 @@
 	<p>
 		11.3. Typefaces are used under license from their foundries, and open-source software is used under its respective
 		license. Those licenses take precedence over these Terms for the components they cover. Where the source code of
-		sqwer is published under an open-source license, that license governs the code only; it does not extend to the sqwer
+		squirble is published under an open-source license, that license governs the code only; it does not extend to the squirble
 		name and logo, the typefaces, the illustrations or the Course Materials.
 	</p>
 	<p>

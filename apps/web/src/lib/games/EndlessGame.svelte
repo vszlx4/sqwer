@@ -16,7 +16,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import SkeletonRegion from '#lib/ui/SkeletonRegion.svelte';
-	import { isWordListId, WORD_LISTS } from '@sqwer/content';
+	import { isWordListId, WORD_LISTS } from '@squirble/content';
 	import {
 		DIFFICULTIES,
 		LETTERS,

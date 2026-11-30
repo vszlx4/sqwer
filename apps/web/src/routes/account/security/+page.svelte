@@ -32,7 +32,7 @@
 	});
 </script>
 
-<Seo title="Security" description="Manage your sqwer password, recovery codes and signed-in devices." noindex />
+<Seo title="Security" description="Manage your squirble password, recovery codes and signed-in devices." noindex />
 
 <PageHead title="Security" line="How you sign in, how you get back in, and where you are signed in." />
 

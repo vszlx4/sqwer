@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { and, eq, isNull, sql } from 'drizzle-orm';
-import { buildProfile } from '@sqwer/fingermap';
-import { qwertyAnsi, type Platform } from '@sqwer/layouts';
+import { buildProfile } from '@squirble/fingermap';
+import { qwertyAnsi, type Platform } from '@squirble/layouts';
 import { lessonPoints, rankFor, streakAnyZone } from '#lib/courses/progression.ts';
 import { avatarUrl } from '#lib/server/avatar.ts';
 import { db, schema } from '#lib/server/db/index.ts';

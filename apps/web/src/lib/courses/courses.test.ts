@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { qwertyAnsi } from '@sqwer/layouts';
+import { qwertyAnsi } from '@squirble/layouts';
 import { CHAPTERS, FIRST_LESSON, LESSONS, keyList } from './catalog.ts';
 import { drillTokens, patternGroups, seeded } from './generate.ts';
 import {

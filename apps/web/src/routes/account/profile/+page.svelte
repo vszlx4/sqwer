@@ -54,7 +54,7 @@
 	}
 </script>
 
-<Seo title="Profile" description="Edit your sqwer profile." noindex />
+<Seo title="Profile" description="Edit your squirble profile." noindex />
 
 <PageHead title="Profile" line="How you appear on your profile and the leaderboards.">
 	{#snippet action()}

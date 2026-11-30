@@ -13,8 +13,8 @@
 //   npm run voice -- check [<set>]            health check: remove broken clips (made again) and, for all, unused ones
 //
 // install, dev and build run `sync --check`: one status line, nothing made. While Enhanced is chosen and not paused,
-// the running site makes the chosen sets in the background, then stops. SQWER_VOICE=skip keeps Standard;
-// SQWER_VOICE=pause holds clips.
+// the running site makes the chosen sets in the background, then stops. SQUIRBLE_VOICE=skip keeps Standard;
+// SQUIRBLE_VOICE=pause holds clips.
 import { setPriority } from 'node:os';
 import { DATA_DIR } from '../src/lib/server/config.ts';
 import { SPEEDS, fingerprint, type Speed } from '../src/lib/server/voice/clips.ts';
@@ -144,7 +144,7 @@ function setArg(usage: string): string {
 switch (command) {
 	case 'status': {
 		const s = readSettings(DATA_DIR);
-		console.log(`Voice: ${NAME[activeVoice(s)]}${voiceEnv() ? ` (SQWER_VOICE=${voiceEnv()})` : ''}`);
+		console.log(`Voice: ${NAME[activeVoice(s)]}${voiceEnv() ? ` (SQUIRBLE_VOICE=${voiceEnv()})` : ''}`);
 		if (s.voice === 'supertonic') {
 			console.log(`Generator: ${s.paused ? 'paused' : 'on'}, ${s.mode} mode${s.battery ? ', also on battery' : ''}. Model ${hasModel(VOICE_DIR) ? 'downloaded' : 'not downloaded yet'}.`);
 			for (const line of progressLines()) console.log(line);

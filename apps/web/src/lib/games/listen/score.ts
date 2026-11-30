@@ -4,7 +4,7 @@
  * Time to answer and replays are kept with the answer and shown, never scored.
  */
 
-import { checkHeard, type HeardData, type HeardKind, type HeardResult } from '@sqwer/content';
+import { checkHeard, type HeardData, type HeardKind, type HeardResult } from '@squirble/content';
 
 export type Outcome = HeardKind;
 

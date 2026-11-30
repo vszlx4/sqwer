@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { TypingSession } from '@sqwer/engine';
-import { buildProfile, type FingerObservation } from '@sqwer/fingermap';
-import { kindOf, qwertyAnsi } from '@sqwer/layouts';
+import { TypingSession } from '@squirble/engine';
+import { buildProfile, type FingerObservation } from '@squirble/fingermap';
+import { kindOf, qwertyAnsi } from '@squirble/layouts';
 import { fingerForChar, fingerScores, stagesFor, stageWords, standouts } from './assessment.ts';
 
 const layout = qwertyAnsi('pc');

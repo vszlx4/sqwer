@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { claimTyping } from '#lib/ui/typing-focus.ts';
 	import { onDestroy, onMount, untrack } from 'svelte';
-	import { computeStats, TypingSession } from '@sqwer/engine';
-	import { pressesFor, qwertyAnsi, type Finger } from '@sqwer/layouts';
+	import { computeStats, TypingSession } from '@squirble/engine';
+	import { pressesFor, qwertyAnsi, type Finger } from '@squirble/layouts';
 	import Hands from '#lib/hands/Hands.svelte';
 	import Keyboard from '#lib/keyboard/Keyboard.svelte';
 	import { resolvedPlatform } from '#lib/settings.svelte.ts';

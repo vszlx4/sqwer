@@ -12,7 +12,7 @@
 	<div class="inner">
 		<div class="top">
 			<div class="intro">
-				<a href="/" class="logo" aria-label="sqwer home"><LogoWordmark class="footer-wordmark" /></a>
+				<a href="/" class="logo" aria-label="squirble home"><LogoWordmark class="footer-wordmark" /></a>
 				<p class="tagline">Learn to touch type, measure every finger and improve with purpose.</p>
 			</div>
 
@@ -22,7 +22,7 @@
 		</div>
 
 		<div class="bottom">
-			<p class="owner">© {year} <span translate="no">sqwer</span> · A free project by {LEGAL.operatorName}</p>
+			<p class="owner">© {year} <span translate="no">squirble</span> · A free project by {LEGAL.operatorName}</p>
 			{#if page.data.analytics !== false}
 				<button type="button" class="prefs" onclick={() => ((consent.ready || consent.load()), (consent.open = true))}>Analytics preferences</button>
 			{/if}

@@ -23,7 +23,7 @@
 	]);
 </script>
 
-<Seo title={`${p.displayName} (@${p.username})`} description={`The sqwer typing profile of ${p.displayName}.`} noindex />
+<Seo title={`${p.displayName} (@${p.username})`} description={`The squirble typing profile of ${p.displayName}.`} noindex />
 
 <div class="profile">
 	<div use:enter>

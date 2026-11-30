@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { redirectFor } from './redirects.ts';
 
-const to = (path: string) => redirectFor(new URL(path, 'https://sqwer.invalid'));
+const to = (path: string) => redirectFor(new URL(path, 'https://squirble.invalid'));
 
 describe('redirectFor', () => {
 	it('sends old addresses to their place in the area, keeping the rest', () => {

@@ -1,4 +1,4 @@
-import { wordsUsing } from '@sqwer/content';
+import { wordsUsing } from '@squirble/content';
 import type { DrillSource } from './types.ts';
 
 /** A small seeded random number generator, so a drill can be reproduced in tests. */

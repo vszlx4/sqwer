@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FINGERS, kindOf, type Finger } from '@sqwer/layouts';
+	import { FINGERS, kindOf, type Finger } from '@squirble/layouts';
 	import Hands from '#lib/hands/Hands.svelte';
 
 	/** A small illustration of what each examination measures. Decorative: the card text carries the meaning. */

@@ -26,7 +26,7 @@
 	const PRESETS = [30, 50, 70, 90, 120] as const;
 </script>
 
-<Seo title="Course" description="Your typing level, goal and target speed on sqwer." noindex />
+<Seo title="Course" description="Your typing level, goal and target speed on squirble." noindex />
 
 <PageHead title="Course" line="What you are learning for. The learning path and your profile use it." />
 

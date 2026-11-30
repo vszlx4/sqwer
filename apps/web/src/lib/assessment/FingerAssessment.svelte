@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { claimTyping, releaseFocus } from '#lib/ui/typing-focus.ts';
 	import { onDestroy, onMount } from 'svelte';
-	import { TypingSession } from '@sqwer/engine';
-	import { ENGLISH_WORDS, MAPPING_WORDS } from '@sqwer/content';
-	import { buildProfile } from '@sqwer/fingermap';
-	import { FINGERS, fingerLabel, kindOf, qwertyAnsi, type Finger } from '@sqwer/layouts';
+	import { TypingSession } from '@squirble/engine';
+	import { ENGLISH_WORDS, MAPPING_WORDS } from '@squirble/content';
+	import { buildProfile } from '@squirble/fingermap';
+	import { FINGERS, fingerLabel, kindOf, qwertyAnsi, type Finger } from '@squirble/layouts';
 	import { fingerScores, STAGE_SECONDS, STAGES, stagesFor, stageWords, standouts, type Stage } from '#lib/assessment.ts';
 	import { ASSESSMENT_COVERAGE } from '#lib/exams.ts';
 	import { fingerMap } from '#lib/fingermap/store.svelte.ts';

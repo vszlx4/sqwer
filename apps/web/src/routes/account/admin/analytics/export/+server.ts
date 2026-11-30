@@ -44,7 +44,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(`${lines.join('\r\n')}\r\n`, {
 		headers: {
 			'content-type': 'text/csv; charset=utf-8',
-			'content-disposition': `attachment; filename="sqwer-analytics-${period.fromDay}-to-${period.toDay}.csv"`,
+			'content-disposition': `attachment; filename="squirble-analytics-${period.fromDay}-to-${period.toDay}.csv"`,
 			'cache-control': 'no-store',
 			'x-content-type-options': 'nosniff'
 		}

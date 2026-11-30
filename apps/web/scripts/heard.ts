@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { setPriority } from 'node:os';
 import { DatabaseSync } from 'node:sqlite';
-import { WORD_LISTS, americanSpelling, type HeardData } from '@sqwer/content';
+import { WORD_LISTS, americanSpelling, type HeardData } from '@squirble/content';
 import { buildManifest, findListsDir, loadList } from '../src/lib/server/voice/manifest.ts';
 import { DATA_DIR } from '../src/lib/server/config.ts';
 

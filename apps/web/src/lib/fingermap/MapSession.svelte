@@ -2,9 +2,9 @@
 	import { claimTyping, releaseFocus } from '#lib/ui/typing-focus.ts';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { buildProfile, pickPrompt, predictFinger, type FingerObservation } from '@sqwer/fingermap';
-	import { ENGLISH_WORDS, MAPPING_WORDS } from '@sqwer/content';
-	import { FINGERS, fingerLabel, fingerShortcut, kindOf, qwertyAnsi, type Finger } from '@sqwer/layouts';
+	import { buildProfile, pickPrompt, predictFinger, type FingerObservation } from '@squirble/fingermap';
+	import { ENGLISH_WORDS, MAPPING_WORDS } from '@squirble/content';
+	import { FINGERS, fingerLabel, fingerShortcut, kindOf, qwertyAnsi, type Finger } from '@squirble/layouts';
 	import Hands from '#lib/hands/Hands.svelte';
 	import Keyboard from '#lib/keyboard/Keyboard.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -221,7 +221,7 @@
 		</h2>
 		<p class="hint">
 			{#if phase === 'type'}
-				Type the character as you normally would. sqwer will then ask which finger you used.
+				Type the character as you normally would. squirble will then ask which finger you used.
 			{:else}
 				Select the finger below, or press <kbd>1</kbd>–<kbd>5</kbd> for the left hand and <kbd>6</kbd>–<kbd>0</kbd> for the right hand.
 				{#if suggestion}Press <kbd>Space</kbd> to confirm the <b>{fingerLabel(suggestion).toLowerCase()}</b>.{/if}

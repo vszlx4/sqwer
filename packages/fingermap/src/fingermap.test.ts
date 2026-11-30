@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { qwertyAnsi, type Finger } from '@sqwer/layouts';
+import { qwertyAnsi, type Finger } from '@squirble/layouts';
 import {
 	buildProfile,
 	CORE_KEYS,
@@ -116,10 +116,10 @@ describe('profile file', () => {
 
 	it('rejects foreign or damaged files', () => {
 		expect(() => parseProfileFile('nope')).toThrow(ProfileFileError);
-		expect(() => parseProfileFile('{"format":"other"}')).toThrow(/not a sqwer/);
-		const bad = JSON.stringify({ format: 'sqwer-fingers', version: 1, observations: [{ code: 'KeyA', finger: 'xx', prev: null, next: null, at: 1 }] });
+		expect(() => parseProfileFile('{"format":"other"}')).toThrow(/not a squirble/);
+		const bad = JSON.stringify({ format: 'squirble-fingers', version: 1, observations: [{ code: 'KeyA', finger: 'xx', prev: null, next: null, at: 1 }] });
 		expect(() => parseProfileFile(bad)).toThrow(/invalid entries/);
-		const injected = JSON.stringify({ format: 'sqwer-fingers', version: 1, observations: [{ code: '<script>', finger: 'lp', prev: null, next: null, at: 1 }] });
+		const injected = JSON.stringify({ format: 'squirble-fingers', version: 1, observations: [{ code: '<script>', finger: 'lp', prev: null, next: null, at: 1 }] });
 		expect(() => parseProfileFile(injected)).toThrow(/invalid entries/);
 	});
 });

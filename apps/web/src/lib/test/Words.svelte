@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import type { TypingSession } from '@sqwer/engine';
+	import type { TypingSession } from '@squirble/engine';
 
 	interface Props {
 		session: TypingSession;

@@ -1,4 +1,4 @@
-import { computeStats, replaySession } from '@sqwer/engine';
+import { computeStats, replaySession } from '@squirble/engine';
 import { MAX_WPM } from '#lib/progress/competitive.ts';
 import { decodeKeystrokes } from '#lib/results/detail.ts';
 import type { ResultDetail } from '#lib/results/types.ts';

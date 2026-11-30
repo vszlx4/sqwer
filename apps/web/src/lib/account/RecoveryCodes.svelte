@@ -3,7 +3,7 @@
 	let copied = $state(false);
 
 	const text = $derived(
-		`sqwer recovery codes for ${email}\nEach code can be used once to reset your password.\n\n${codes.join('\n')}\n`
+		`squirble recovery codes for ${email}\nEach code can be used once to reset your password.\n\n${codes.join('\n')}\n`
 	);
 
 	async function copy() {
@@ -20,7 +20,7 @@
 		const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
 		const a = document.createElement('a');
 		a.href = url;
-		a.download = 'sqwer-recovery-codes.txt';
+		a.download = 'squirble-recovery-codes.txt';
 		a.click();
 		setTimeout(() => URL.revokeObjectURL(url), 1000);
 	}

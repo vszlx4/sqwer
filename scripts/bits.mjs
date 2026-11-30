@@ -83,7 +83,7 @@ export function licenceText(notices) {
 }
 
 async function get(url, as = 'text') {
-	const res = await fetch(url, { headers: { 'user-agent': 'sqwer-bits' } });
+	const res = await fetch(url, { headers: { 'user-agent': 'squirble-bits' } });
 	if (!res.ok) fail(`${res.status} ${url}`);
 	return res[as]();
 }

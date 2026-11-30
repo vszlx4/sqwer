@@ -15,7 +15,7 @@ import { MP3_KBPS, encodeMp3 } from './mp3.ts';
 import { DEFAULT_SETTINGS, readSettings, voiceDir, writeSettings } from './settings.ts';
 import { forgetCounts, phaseOf, voiceBrief, voiceStatus } from './status.ts';
 
-const tmp = () => mkdtempSync(path.join(tmpdir(), 'sqwer-voice-screens-'));
+const tmp = () => mkdtempSync(path.join(tmpdir(), 'squirble-voice-screens-'));
 
 /** A real MP3 of about half a second. */
 const clip = () => encodeMp3(new Float32Array(11025).map((_, i) => 0.3 * Math.sin(i / 8)));
@@ -31,7 +31,7 @@ describe('who may change the voice', () => {
 	it('only the machine running the copy, on a local host name', () => {
 		for (const ip of ['127.0.0.1', '127.8.0.1', '::1', '::ffff:127.0.0.1']) expect(isLoopback(ip)).toBe(true);
 		for (const ip of [undefined, '', '10.0.0.2', '192.168.1.5', '::ffff:10.0.0.2', '1127.0.0.1', 'fe80::1']) expect(isLoopback(ip)).toBe(false);
-		for (const host of ['localhost', 'localhost:5173', 'sqwer.localhost:3000', '127.0.0.1:5173', '[::1]:5173']) expect(isLocalHost(host)).toBe(true);
+		for (const host of ['localhost', 'localhost:5173', 'squirble.localhost:3000', '127.0.0.1:5173', '[::1]:5173']) expect(isLocalHost(host)).toBe(true);
 		for (const host of [null, 'example.com', 'localhost.example.com', 'evil.test:5173', '[2001:db8::1]:80']) expect(isLocalHost(host)).toBe(false);
 	});
 

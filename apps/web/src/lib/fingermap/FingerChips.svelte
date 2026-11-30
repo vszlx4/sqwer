@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FINGERS, fingerShortcut, handOf, kindOf, type Finger } from '@sqwer/layouts';
+	import { FINGERS, fingerShortcut, handOf, kindOf, type Finger } from '@squirble/layouts';
 
 	interface Props {
 		disabled?: boolean;

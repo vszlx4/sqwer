@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { qwertyAnsi } from '@sqwer/layouts';
+	import { qwertyAnsi } from '@squirble/layouts';
 	import Keyboard from '#lib/keyboard/Keyboard.svelte';
 	import { resolvedPlatform } from '#lib/settings.svelte.ts';
 	import Words from '#lib/test/Words.svelte';

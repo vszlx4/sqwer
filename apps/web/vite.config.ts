@@ -4,11 +4,14 @@ import tailwindcss from '@tailwindcss/vite';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
+import { adoptLegacyEnv } from './src/lib/server/legacy.ts';
+
+adoptLegacyEnv();
 
 const { version } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
-// Short commit of the build; SQWER_COMMIT when built without git.
+// Short commit of the build; SQUIRBLE_COMMIT when built without git.
 function commit() {
-	if (process.env.SQWER_COMMIT) return process.env.SQWER_COMMIT.slice(0, 7);
+	if (process.env.SQUIRBLE_COMMIT) return process.env.SQUIRBLE_COMMIT.slice(0, 7);
 	try {
 		return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
 	} catch {

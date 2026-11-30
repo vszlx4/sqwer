@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FINGERS, handOf, kindOf, type Finger } from '@sqwer/layouts';
+	import { FINGERS, handOf, kindOf, type Finger } from '@squirble/layouts';
 	import { standouts } from '#lib/assessment.ts';
 	import Hands, { type LegendItem } from '#lib/hands/Hands.svelte';
 	import type { FingerScore } from '#lib/results/types.ts';

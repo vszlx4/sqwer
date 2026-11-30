@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { claimTyping, releaseFocus } from '#lib/ui/typing-focus.ts';
 	import { onDestroy } from 'svelte';
-	import { pressesFor, qwertyAnsi, type Finger } from '@sqwer/layouts';
+	import { pressesFor, qwertyAnsi, type Finger } from '@squirble/layouts';
 	import Hands from '#lib/hands/Hands.svelte';
 	import Keyboard from '#lib/keyboard/Keyboard.svelte';
 	import { resolvedPlatform } from '#lib/settings.svelte.ts';

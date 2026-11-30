@@ -55,10 +55,10 @@ test.describe('signed in as a player', () => {
 
 	test('the session cookie is HttpOnly and SameSite=Lax', async ({ page, context }) => {
 		await signIn(page, PLAYER);
-		const cookie = (await context.cookies()).find((c) => c.name === 'sqwer_session' || c.name === '__Host-sqwer_session');
+		const cookie = (await context.cookies()).find((c) => c.name === 'squirble_session' || c.name === '__Host-squirble_session');
 		expect(cookie).toBeTruthy();
 		// Plain HTTP (this test server) keeps the plain name; HTTPS sites use the __Host- prefix (unit test).
-		expect(cookie!.name).toBe('sqwer_session');
+		expect(cookie!.name).toBe('squirble_session');
 		expect(cookie!).toMatchObject({ httpOnly: true, sameSite: 'Lax', path: '/' });
 		expect(cookie!.domain).toBe('localhost');
 	});

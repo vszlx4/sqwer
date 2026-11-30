@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="%sqwer.lang%" dir="%sqwer.dir%"%sqwer.area%>
+<html lang="%squirble.lang%" dir="%squirble.dir%"%squirble.area%>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,10 +8,22 @@
 		<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
 		<script nonce="%sveltekit.nonce%">
+			// Keys an older copy saved before the rename to squirble move to their new names once, before any
+			// other script reads them (the old name lives only here and in lib/server/legacy.ts).
+			try {
+				for (const store of [localStorage, sessionStorage]) {
+					for (const key of Object.keys(store)) {
+						if (!key.startsWith('sqwer:')) continue;
+						const next = 'squirble:' + key.slice(6);
+						if (store.getItem(next) === null) store.setItem(next, store.getItem(key));
+						store.removeItem(key);
+					}
+				}
+			} catch {}
 			// Apply the theme before first paint to avoid a flash. Light is the default;
 			// "system" follows the operating system setting.
 			try {
-				const t = localStorage.getItem('sqwer:theme');
+				const t = localStorage.getItem('squirble:theme');
 				if (t !== 'system') {
 					const theme = t === 'dark' ? 'dark' : 'light';
 					document.documentElement.dataset.theme = theme;

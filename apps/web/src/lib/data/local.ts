@@ -13,7 +13,7 @@ import { categoryOfExam, type DataCategory, type DataResets } from './categories
  * Other devices compare clear times on their next visit.
  */
 
-const SEEN_KEY = 'sqwer:resets';
+const SEEN_KEY = 'squirble:resets';
 
 function seen(): DataResets {
 	try {

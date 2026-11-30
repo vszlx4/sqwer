@@ -85,7 +85,7 @@ export const GET: RequestHandler = async (event) => {
 	return new Response(JSON.stringify(body, null, 2), {
 		headers: {
 			'Content-Type': 'application/json; charset=utf-8',
-			'Content-Disposition': `attachment; filename="sqwer-account-data-${new Date().toISOString().slice(0, 10)}.json"`,
+			'Content-Disposition': `attachment; filename="squirble-account-data-${new Date().toISOString().slice(0, 10)}.json"`,
 			'Cache-Control': 'private, no-store'
 		}
 	});

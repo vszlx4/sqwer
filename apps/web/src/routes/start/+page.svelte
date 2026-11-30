@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { FINGERS } from '@sqwer/layouts';
+	import { FINGERS } from '@squirble/layouts';
 	import { CHAPTERS, FIRST_LESSON } from '#lib/courses/catalog.ts';
 	import { pathInput } from '#lib/courses/learner.svelte.ts';
 	import { recommendedChapter } from '#lib/courses/progression.ts';
@@ -47,14 +47,14 @@
 	}
 </script>
 
-<Seo title="Get started" description="Answer one question and sqwer recommends where your typing course should begin." />
+<Seo title="Get started" description="Answer one question and squirble recommends where your typing course should begin." />
 
 <div class="start">
 	<header class="intro">
 		<p class="kicker">Getting started</p>
 		<h1>Welcome, let us find where you begin</h1>
 		<p class="lede">
-			sqwer is a course: a long road of short lessons, from your first two keys to fluent typing. It takes a minute to find
+			squirble is a course: a long road of short lessons, from your first two keys to fluent typing. It takes a minute to find
 			the right place to start, and you only do this once.
 		</p>
 		<ol class="steps" aria-label="Getting started steps">
@@ -109,7 +109,7 @@
 			{:else if !placement}
 				<h2 id="path-title">One minute of typing shows your level</h2>
 				<p class="body">
-					The placement test measures your speed and accuracy. sqwer then recommends the chapter where the course will
+					The placement test measures your speed and accuracy. squirble then recommends the chapter where the course will
 					stretch you without repeating what you already know.
 				</p>
 				<div class="actions">

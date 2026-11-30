@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
-	import { isWordListId, LIST_LEVELS, WORD_LISTS } from '@sqwer/content';
+	import { isWordListId, LIST_LEVELS, WORD_LISTS } from '@squirble/content';
 	import { settings, saveSettings, TIME_OPTIONS, WORD_OPTIONS } from '#lib/settings.svelte.ts';
 
 	let { onchange }: { onchange: () => void } = $props();

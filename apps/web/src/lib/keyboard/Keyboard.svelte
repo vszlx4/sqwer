@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { kindOf, type Finger, type KeyboardLayout, type KeyDef } from '@sqwer/layouts';
+	import { kindOf, type Finger, type KeyboardLayout, type KeyDef } from '@squirble/layouts';
 	import type { ZoneInfo } from './types.ts';
 
 	interface Props {

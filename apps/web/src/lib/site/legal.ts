@@ -16,7 +16,7 @@ export const LEGAL_DOCUMENTS = {
 		href: '/terms',
 		version: '2.2',
 		effectiveIso: '2026-10-16',
-		summary: 'The agreement between you and sqwer: accounts, acceptable use, intellectual property, liability and disputes.'
+		summary: 'The agreement between you and squirble: accounts, acceptable use, intellectual property, liability and disputes.'
 	},
 	privacy: {
 		ref: 'SQW-LGL-002',
@@ -24,7 +24,7 @@ export const LEGAL_DOCUMENTS = {
 		href: '/privacy',
 		version: '2.9',
 		effectiveIso: '2026-11-15',
-		summary: 'What personal data sqwer processes, why, on what legal basis, for how long, with whom, and your rights.'
+		summary: 'What personal data squirble processes, why, on what legal basis, for how long, with whom, and your rights.'
 	},
 	cookies: {
 		ref: 'SQW-LGL-003',
@@ -32,7 +32,7 @@ export const LEGAL_DOCUMENTS = {
 		href: '/cookies',
 		version: '2.6',
 		effectiveIso: '2026-11-14',
-		summary: 'The single strictly necessary cookie, the analytics identifiers kept only with your consent, and every item sqwer keeps in your browser.'
+		summary: 'The single strictly necessary cookie, the analytics identifiers kept only with your consent, and every item squirble keeps in your browser.'
 	},
 	copyright: {
 		ref: 'SQW-LGL-004',
@@ -48,7 +48,7 @@ export const LEGAL_DOCUMENTS = {
 		href: '/accessibility',
 		version: '1.1',
 		effectiveIso: '2026-11-14',
-		summary: 'The accessibility standard sqwer aims to meet, known limitations and how to request help.'
+		summary: 'The accessibility standard squirble aims to meet, known limitations and how to request help.'
 	},
 	security: {
 		ref: 'SQW-LGL-006',
@@ -56,7 +56,7 @@ export const LEGAL_DOCUMENTS = {
 		href: '/security',
 		version: '1.1',
 		effectiveIso: '2026-11-03',
-		summary: 'How sqwer protects the service and your data, and how to report a vulnerability.'
+		summary: 'How squirble protects the service and your data, and how to report a vulnerability.'
 	}
 } as const satisfies Record<string, LegalDocument>;
 

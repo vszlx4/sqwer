@@ -5,7 +5,7 @@ import type { StepResult } from './types.ts';
  * and picked up again, and finished steps can be redone. Browser only.
  */
 
-const KEY = 'sqwer:lesson-runs';
+const KEY = 'squirble:lesson-runs';
 
 /** One slot per step: its latest finished result, or null. */
 export type Run = (StepResult | null)[];

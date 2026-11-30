@@ -54,7 +54,7 @@
 	);
 </script>
 
-<Seo title="Analytics events" description="Individual analytics events for sqwer administrators." noindex />
+<Seo title="Analytics events" description="Individual analytics events for squirble administrators." noindex />
 
 <header class="head">
 	<div>

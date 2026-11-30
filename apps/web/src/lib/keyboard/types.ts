@@ -1,4 +1,4 @@
-import type { Finger } from '@sqwer/layouts';
+import type { Finger } from '@squirble/layouts';
 
 /** Finger colouring for one key on a finger map. */
 export interface ZoneInfo {

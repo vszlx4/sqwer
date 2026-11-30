@@ -44,7 +44,7 @@ export type IncomingEvent = z.infer<typeof eventSchema>;
 
 const ownHost = new URL(SITE_URL).hostname;
 
-/** The referring site's host name, or null for direct visits and links within sqwer. */
+/** The referring site's host name, or null for direct visits and links within squirble. */
 export function referrerHost(referrer: string | undefined): string | null {
 	if (!referrer) return null;
 	try {

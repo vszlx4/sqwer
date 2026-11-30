@@ -13,7 +13,7 @@
 	import { flagWord } from '#lib/voice/status.ts';
 	import type { ClipShape } from '#lib/voice/shape.ts';
 	import { describe, plain, spoken, type Part, type Slot } from '../align.ts';
-	import { COURSE_WORDS, compareLetters, loadHeardData, type HeardData, type HeardResult, type HeardSetId } from '@sqwer/content';
+	import { COURSE_WORDS, compareLetters, loadHeardData, type HeardData, type HeardResult, type HeardSetId } from '@squirble/content';
 	import { activityWords, seeded } from '../generate.ts';
 	import { BATCH, LOOKAHEAD, batchLevel } from '#lib/games/listen/run.ts';
 	import { grade, pointsOf, type Answer, type Outcome } from '#lib/games/listen/score.ts';

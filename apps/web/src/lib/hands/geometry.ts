@@ -1,5 +1,5 @@
 // Hand and finger shapes from ./assets/in-rgb.svg (viewBox 0 0 300 197), seen from above.
-import type { Finger, FingerKind } from '@sqwer/layouts';
+import type { Finger, FingerKind } from '@squirble/layouts';
 
 export const VIEW = { width: 300, height: 197 };
 
