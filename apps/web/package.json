@@ -50,7 +50,7 @@
 		"@sqwer/engine": "*",
 		"@sqwer/fingermap": "*",
 		"@sqwer/layouts": "*",
-		"altcha-lib": "^2.8.0",
+		"altcha-lib": "^2.10.0",
 		"drizzle-orm": "^0.45.4",
 		"gsap": "^3.15.1",
 		"onnxruntime-node": "^1.31.1",
