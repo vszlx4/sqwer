@@ -27,7 +27,7 @@
 		"voice:sync": "npm run voice -w web -- sync"
 	},
 	"devDependencies": {
-		"@sveltejs/kit": "^3.4.0",
+		"@sveltejs/kit": "^3.4.1",
 		"vitest": "^5.1.2"
 	},
 	"overrides": {
