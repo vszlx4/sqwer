@@ -24,20 +24,20 @@
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
-		"@playwright/test": "^1.65.1",
+		"@playwright/test": "^1.65.2",
 		"@sveltejs/adapter-node": "^6.0.6",
-		"@sveltejs/kit": "^3.4.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/node": "^26.6.11",
 		"@types/pg": "^8.23.1",
 		"@types/three": "^0.187.0",
 		"drizzle-kit": "^0.31.11",
-		"svelte": "^5.59.1",
-		"svelte-check": "^4.7.8",
+		"svelte": "^5.59.2",
+		"svelte-check": "^4.7.9",
 		"tailwindcss": "^4.3.3",
 		"typescript": "^7.0.2",
-		"vite": "^8.3.8"
+		"vite": "^8.4.0"
 	},
 	"imports": {
 		"#lib/*": "./src/lib/*"
